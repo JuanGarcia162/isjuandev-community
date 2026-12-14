@@ -12,7 +12,6 @@ import {
   CarouselNext,
   type CarouselApi,
 } from '@/components/ui/carousel'
-import { Reveal } from '@/components/motion/reveal'
 import type { SubscriptionTier } from '@/lib/data/pricing'
 import { SITE_CONFIG } from '@/lib/config'
 import { cn } from '@/lib/utils'
@@ -27,20 +26,20 @@ function TierCard({ tier }: { tier: SubscriptionTier }) {
       className={cn(
         'card-editorial flex flex-col w-full h-full p-5 sm:p-8 rounded-2xl border',
         tier.highlight
-          ? 'border-primary/80 bg-card shadow-xl shadow-primary/5 ring-1 ring-primary/30'
-          : 'border-border/80 bg-card/60'
+          ? 'border-primary bg-background ring-2 ring-primary'
+          : 'border-border bg-background'
       )}
     >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 mb-3">
           <h3 className="font-display font-bold text-xl text-foreground">{tier.name}</h3>
           {tier.highlight && (
-            <span className="whitespace-nowrap text-xs font-mono px-2 py-0.5 rounded bg-secondary/10 text-secondary border border-secondary/30 font-semibold uppercase tracking-wider">
+            <span className="whitespace-nowrap text-sm px-3 py-1 rounded-full bg-secondary text-secondary-foreground font-semibold">
               Incluido en el asistente
             </span>
           )}
           {tier.id === 'esencial' && (
-            <span className="whitespace-nowrap text-xs font-mono px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20 font-semibold uppercase tracking-wider">
+            <span className="whitespace-nowrap text-sm px-3 py-1 rounded-full bg-background text-foreground border border-border font-semibold">
               Va con tu web
             </span>
           )}
@@ -51,18 +50,18 @@ function TierCard({ tier }: { tier: SubscriptionTier }) {
             <span
               className={cn(
                 'font-display font-bold text-2xl tracking-tight',
-                tier.highlight ? 'text-secondary' : 'text-foreground'
+                'text-foreground'
               )}
             >
               {tier.priceDisplay.split(' / ')[0]}
             </span>
-            <span className="text-xs font-mono text-muted-foreground">/ mes</span>
+            <span className="text-sm text-muted-foreground">/ mes</span>
           </div>
         </div>
         <ul className="space-y-2">
           {tier.features.map((item) => (
             <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-foreground/90">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
               <span>{item}</span>
             </li>
           ))}
@@ -88,7 +87,7 @@ export function MonthlyPlans({ tiers }: MonthlyPlansProps) {
   return (
     <div className="mt-8 sm:mt-12 max-w-4xl">
       {/* Carrusel en móvil; desde md embla se desactiva y quedan las tarjetas en 2 columnas */}
-      <Reveal delay={180}>
+      <div>
         <Carousel
           setApi={setApi}
           opts={{
@@ -99,7 +98,7 @@ export function MonthlyPlans({ tiers }: MonthlyPlansProps) {
         >
           <div className="flex items-center justify-between gap-4 mb-4 text-xs text-muted-foreground md:hidden">
             <span>Desliza para ver los {tiers.length} planes</span>
-            <span className="font-mono font-semibold text-foreground">
+            <span className="font-semibold text-foreground">
               {current + 1} / {tiers.length}
             </span>
           </div>
@@ -113,8 +112,8 @@ export function MonthlyPlans({ tiers }: MonthlyPlansProps) {
           </CarouselContent>
 
           {/* Flechas centradas sobre el carrusel, solo mientras hay carrusel */}
-          <CarouselPrevious className="-left-4 top-1/2 -translate-y-1/2 z-10 md:hidden h-9 w-9 border-border bg-card/95 text-foreground shadow-lg shadow-black/40 backdrop-blur hover:bg-card before:absolute before:-inset-1 before:content-['']" />
-          <CarouselNext className="-right-4 top-1/2 -translate-y-1/2 z-10 md:hidden h-9 w-9 border-border bg-card/95 text-foreground shadow-lg shadow-black/40 backdrop-blur hover:bg-card before:absolute before:-inset-1 before:content-['']" />
+          <CarouselPrevious className="-left-4 top-1/2 -translate-y-1/2 z-10 md:hidden h-9 w-9 border-border bg-card/95 text-foreground shadow-md shadow-foreground/10 backdrop-blur hover:bg-card before:absolute before:-inset-1 before:content-['']" />
+          <CarouselNext className="-right-4 top-1/2 -translate-y-1/2 z-10 md:hidden h-9 w-9 border-border bg-card/95 text-foreground shadow-md shadow-foreground/10 backdrop-blur hover:bg-card before:absolute before:-inset-1 before:content-['']" />
         </Carousel>
 
         <div className="flex justify-center items-center gap-1 mt-2 md:hidden">
@@ -143,7 +142,7 @@ export function MonthlyPlans({ tiers }: MonthlyPlansProps) {
             size="lg"
             variant="outline"
             asChild
-            className="w-full sm:w-auto gap-2 border-border hover:bg-card text-foreground min-h-11 h-auto whitespace-normal"
+            className="w-full sm:w-auto gap-2 rounded-full border-foreground/25 bg-transparent hover:bg-background text-foreground min-h-12 h-auto px-6 whitespace-normal font-semibold"
           >
             <a
               href={SITE_CONFIG.getWhatsAppUrl('¡Hola Juan! Quiero saber más sobre qué incluye la mensualidad.')}
@@ -155,7 +154,7 @@ export function MonthlyPlans({ tiers }: MonthlyPlansProps) {
             </a>
           </Button>
         </div>
-      </Reveal>
+      </div>
     </div>
   )
 }

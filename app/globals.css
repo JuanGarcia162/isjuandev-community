@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 body {
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
   background: hsl(var(--background));
   color: hsl(var(--foreground));
   -webkit-font-smoothing: antialiased;
@@ -41,52 +41,46 @@ button:focus-visible {
 
 @layer base {
   :root {
-    /* Fondos base - dark editorial */
-    --background: 210 55% 6%;       /* hsl(210, 55%, 6%) - Azul muy oscuro (fondo principal) */
-    --foreground: 0 0% 100%;        /* hsl(0, 0%, 100%) - Blanco puro, mayor contraste */
-    
-    /* Cards y popovers */
-    --card: 210 45% 11%;            /* hsl(210, 45%, 11%) - Cards con azul oscuro */
-    --card-foreground: 0 0% 100%;   /* hsl(0, 0%, 100%) */
-    --surface-2: 210 40% 14%;       /* hsl(210, 40%, 14%) - Superficie elevada (terminal-bar, mockups) */
-    --popover: 210 45% 11%;         /* hsl(210, 45%, 11%) */
-    --popover-foreground: 0 0% 100%; /* hsl(0, 0%, 100%) */
-    
-    /* 3 COLORES PRINCIPALES - AZUL CYAN Y DORADO */
-    
-    /* 1. Azul Cyan - Botones y acciones primarias */
-    --primary: 190 95% 62%;         /* hsl(190, 95%, 62%) - Cyan más brillante (protagonista) */
-    --primary-foreground: 210 55% 6%; /* hsl(210, 55%, 6%) - Texto sobre cyan = fondo */
-    
-    /* 2. Dorado/Naranja - Badges y elementos destacados */
-    --secondary: 35 95% 68%;        /* hsl(35, 95%, 68%) - Dorado vibrante (mockup) */
-    --secondary-foreground: 210 55% 6%; /* hsl(210, 55%, 6%) - Azul oscuro para contraste */
-    
-    /* 3. Azul Suave - Bordes y elementos sutiles */
-    --accent: 210 40% 20%;          /* hsl(210, 40%, 20%) - Superficie neutra elevada para hovers */
-    --accent-foreground: 0 0% 100%; /* hsl(0, 0%, 100%) - Texto claro sobre la superficie */
-    
-    /* Muted - tonos apagados con tinte azul */
-    --muted: 210 28% 17%;           /* hsl(210, 28%, 17%) - Más apagado para contraste */
-    --muted-foreground: 200 20% 74%; /* hsl(200, 20%, 74%) - Más legible */
-    
-    /* Destructive - rojo para errores */
-    --destructive: 0 72% 60%;       /* hsl(0, 72%, 60%) - Rojo balanceado */
-    --destructive-foreground: 0 0% 100%; /* hsl(0, 0%, 100%) */
-    
-    /* Bordes e inputs - usando azul sutil */
-    --border: 210 35% 26%;          /* hsl(210, 35%, 26%) - Bordes más visibles */
-    --input: 210 35% 26%;           /* hsl(210, 35%, 26%) */
-    --ring: 190 95% 62%;            /* hsl(190, 95%, 62%) - Focus ring = primary */
-    
-    /* Charts - usando azul cyan, dorado y variaciones */
-    --chart-1: 190 90% 60%;         /* hsl(190, 90%, 60%) - Cyan brillante */
-    --chart-2: 35 95% 68%;          /* hsl(35, 95%, 68%) - Dorado */
-    --chart-3: 200 65% 55%;         /* hsl(200, 65%, 55%) - Azul medio */
-    --chart-4: 195 75% 58%;         /* hsl(195, 75%, 58%) - Cyan intermedio */
-    --chart-5: 30 85% 60%;          /* hsl(30, 85%, 60%) - Naranja suave */
-    
-    --radius: 0.75rem;
+    /* Identidad 2027 — cálida y cercana. Ver design.md */
+    --background: 40 100% 99%;        /* Papel #FFFDF9 */
+    --foreground: 145 22% 12%;        /* Tinta #17241D */
+
+    --card: 107 18% 94%;              /* Salvia #EEF3EC */
+    --card-foreground: 145 22% 12%;
+    --surface-2: 107 16% 90%;         /* Salvia un tono más profundo */
+    --popover: 40 100% 99%;
+    --popover-foreground: 145 22% 12%;
+
+    /* Verde respuesta — todas las acciones (van a WhatsApp) */
+    --primary: 158 83% 26%;           /* #0B7A53 */
+    --primary-foreground: 40 100% 99%;
+
+    /* Mango — bandas e insignias; nunca como color de texto */
+    --secondary: 41 100% 62%;         /* #FFC23D */
+    --secondary-foreground: 145 22% 12%;
+
+    --accent: 107 18% 90%;
+    --accent-foreground: 145 22% 12%;
+
+    --muted: 107 18% 94%;
+    --muted-foreground: 144 10% 34%;  /* #4E5F55 */
+
+    --destructive: 2 70% 45%;
+    --destructive-foreground: 40 100% 99%;
+
+    --border: 110 14% 86%;            /* #D7E0D5 */
+    --input: 110 14% 80%;
+    --ring: 158 83% 26%;
+
+    --bubble: 99 72% 87%;             /* Burbuja #D9F5C9 */
+
+    --chart-1: 158 83% 26%;
+    --chart-2: 41 100% 62%;
+    --chart-3: 158 40% 45%;
+    --chart-4: 30 85% 55%;
+    --chart-5: 145 22% 30%;
+
+    --radius: 1.25rem;
   }
 }
 
@@ -96,13 +90,12 @@ button:focus-visible {
 @layer components {
   /* Secciones */
   .section {
-    padding: 48px 0;
-    border-bottom: 1px solid hsl(var(--border) / 0.6);
+    padding: 64px 0;
   }
 
   @media (min-width: 768px) {
     .section {
-      padding: 80px 0;
+      padding: 104px 0;
     }
   }
 
@@ -112,10 +105,8 @@ button:focus-visible {
 
   /* Section label — categoría editorial */
   .section-label {
-    font-size: 0.8rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     color: hsl(var(--primary));
     margin-bottom: 16px;
     display: inline-flex;
@@ -125,31 +116,32 @@ button:focus-visible {
 
   .section-title {
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(2rem, 4.4vw, 3.4rem);
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    font-size: clamp(2rem, 4.6vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    font-variation-settings: 'wdth' 92;
     margin: 0 0 20px;
+    text-wrap: balance;
   }
 
-  /* Eyebrow — etiqueta corta encima del título de sección */
+  /* Eyebrow — etiqueta corta en minúsculas, solo donde aporta contexto */
   .eyebrow {
     display: block;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     color: hsl(var(--primary));
   }
 
   .section-title .dot {
-    color: hsl(var(--primary));
+    color: inherit;
   }
 
   .section-lead {
-    max-width: 640px;
-    font-size: 1.05rem;
+    max-width: 620px;
+    font-size: 1.125rem;
+    line-height: 1.6;
     color: hsl(var(--muted-foreground));
   }
 
@@ -169,7 +161,7 @@ button:focus-visible {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.78rem;
     color: hsl(var(--muted-foreground));
     border: 1px solid hsl(var(--border));
@@ -212,7 +204,7 @@ button:focus-visible {
   .hero-title .hero-stack {
     display: block;
     margin-top: 14px;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: clamp(1rem, 2vw, 1.35rem);
     line-height: 1.2;
     color: hsl(var(--muted-foreground));
@@ -236,7 +228,7 @@ button:focus-visible {
     flex-wrap: wrap;
     gap: 18px;
     margin-top: 28px;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.78rem;
     color: hsl(var(--muted-foreground));
   }
@@ -254,7 +246,7 @@ button:focus-visible {
     align-items: center;
     gap: 6px;
     margin-top: 24px;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.82rem;
     color: hsl(var(--primary));
   }
@@ -274,7 +266,7 @@ button:focus-visible {
     border-radius: 10px;
     padding: 22px;
     background: hsl(var(--card) / 0.72);
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.78rem;
   }
 
@@ -319,7 +311,7 @@ button:focus-visible {
     display: flex;
     gap: 44px;
     flex-wrap: wrap;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.82rem;
     color: hsl(var(--muted-foreground));
   }
@@ -327,9 +319,11 @@ button:focus-visible {
   .hero-meta b {
     display: block;
     font-family: var(--font-display);
-    font-size: 1.6rem;
-    color: hsl(var(--foreground));
-    font-weight: 600;
+    font-size: 2.4rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: hsl(var(--primary));
+    font-weight: 800;
   }
 
   /* Bento */
@@ -343,16 +337,10 @@ button:focus-visible {
   .card-editorial {
     background: hsl(var(--card));
     border: 1px solid hsl(var(--border));
-    border-radius: 10px;
+    border-radius: 20px;
     padding: 26px;
     position: relative;
     overflow: hidden;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .card-editorial:hover {
-    border-color: hsl(var(--primary) / 0.5);
-    transform: translateY(-2px);
   }
 
   .c-a {
@@ -375,18 +363,19 @@ button:focus-visible {
 
   .card-tag {
     display: inline-block;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.7rem;
-    color: hsl(var(--secondary));
-    border: 1px solid hsl(var(--secondary) / 0.35);
-    padding: 3px 9px;
+    color: hsl(var(--secondary-foreground));
+    background: hsl(var(--secondary));
+    font-weight: 600;
+    padding: 4px 12px;
     border-radius: 999px;
     margin-bottom: 16px;
   }
 
   .card-mock {
     height: 120px;
-    border-radius: 8px;
+    border-radius: 14px;
     margin-bottom: 18px;
     background:
       repeating-linear-gradient(135deg, hsl(var(--primary) / 0.07) 0 2px, transparent 2px 14px),
@@ -395,7 +384,7 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.72rem;
     color: hsl(var(--muted-foreground));
   }
@@ -417,15 +406,16 @@ button:focus-visible {
     gap: 8px;
     margin-top: 16px;
     flex-wrap: wrap;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
     color: hsl(var(--muted-foreground));
   }
 
   .card-stack span {
+    background: hsl(var(--background));
     border: 1px solid hsl(var(--border));
-    padding: 3px 8px;
-    border-radius: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
   }
 
   .project-card {
@@ -438,7 +428,7 @@ button:focus-visible {
     justify-content: space-between;
     gap: 14px;
     margin-bottom: 18px;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.7rem;
   }
 
@@ -487,7 +477,7 @@ button:focus-visible {
     flex-wrap: wrap;
     gap: 18px;
     margin-top: 18px;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.72rem;
     color: hsl(var(--muted-foreground));
   }
@@ -508,7 +498,7 @@ button:focus-visible {
     align-items: center;
     gap: 18px;
     margin-top: 22px;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.78rem;
   }
 
@@ -606,7 +596,7 @@ button:focus-visible {
   }
 
   .current-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.75rem;
     color: hsl(var(--primary));
   }
@@ -734,7 +724,7 @@ button:focus-visible {
   }
 
   .commit .meta {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.76rem;
     color: hsl(var(--muted-foreground));
     text-align: right;
@@ -768,7 +758,7 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-weight: 600;
   }
 
@@ -786,7 +776,7 @@ button:focus-visible {
   }
 
   .platform .num-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.72rem;
     color: hsl(var(--muted-foreground));
   }

@@ -10,7 +10,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer data-line="footer" className="border-t border-border bg-card/40">
+    <footer data-line="footer" className="border-t border-border bg-card">
       <div className="container mx-auto pt-14 pb-12 md:pt-16">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-12 gap-x-6 gap-y-10 lg:gap-8 pb-12 border-b border-border/60">
           {/* Brand & Value Prop (5 columnas) */}
@@ -24,16 +24,16 @@ export function Footer() {
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
-              <Button size="sm" asChild>
+              <Button size="sm" asChild className="rounded-full px-5">
                 <a href={SITE_CONFIG.getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon className="h-4 w-4" />
                   Cotizar por WhatsApp
                 </a>
               </Button>
 
-              <Button size="sm" variant="outline" asChild>
+              <Button size="sm" variant="outline" asChild className="rounded-full px-5 bg-transparent">
                 <Link href="/#auditoria">
-                  Auditoría Gratuita
+                  Auditoría gratis
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </Button>
@@ -42,7 +42,7 @@ export function Footer() {
 
           {/* Columna 1: Soluciones (3 columnas) */}
           <div className="col-span-2 sm:col-span-1 lg:col-span-3 space-y-3.5">
-            <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold">
+            <p className="text-sm font-semibold text-foreground">
               Soluciones
             </p>
             <ul className="space-y-0 text-sm text-muted-foreground">
@@ -76,7 +76,7 @@ export function Footer() {
 
           {/* Columna 2: Ecosistema & Recursos (2 columnas) */}
           <div className="lg:col-span-2 space-y-3.5">
-            <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold">
+            <p className="text-sm font-semibold text-foreground">
               Ecosistema
             </p>
             <ul className="space-y-0 text-sm text-muted-foreground">
@@ -115,7 +115,7 @@ export function Footer() {
 
           {/* Columna 3: Canales Directos (2 columnas) */}
           <div className="lg:col-span-2 space-y-3.5">
-            <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold">
+            <p className="text-sm font-semibold text-foreground">
               Canales
             </p>
             <ul className="space-y-0 text-sm text-muted-foreground">

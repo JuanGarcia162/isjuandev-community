@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ArrowUpRight } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/platform-icons'
 import { Button } from '@/components/ui/button'
 import { Wordmark } from '@/components/wordmark'
@@ -16,16 +15,16 @@ export function Navigation() {
 
   // Exactamente 3 enlaces principales en el header
   const primaryNavLinks = [
-    { href: '/#servicios', label: 'Soluciones' },
-    { href: '/#auditoria', label: 'Auditoría Gratis' },
+    { href: '/#servicios', label: 'Precios' },
+    { href: '/#auditoria', label: 'Auditoría gratis' },
     { href: '/about', label: 'Sobre mí' },
   ]
 
   // Enlaces del ecosistema para el menú móvil
   const ecosystemLinks = [
-    { href: '/blog', label: 'Aprendizajes (Blog)' },
-    { href: '/tips', label: 'Tips de Código' },
-    { href: '/projects', label: 'Archivo de Proyectos' },
+    { href: '/projects', label: 'Proyectos' },
+    { href: '/blog', label: 'Blog' },
+    { href: '/tips', label: 'Tips' },
   ]
 
   const isActive = (href: string) => {
@@ -34,7 +33,7 @@ export function Navigation() {
   }
 
   return (
-    <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-md border-b border-border">
+    <header className="sticky top-0 z-30 bg-background/90 backdrop-blur-md border-b border-border/70">
       <div className="container mx-auto px-7">
         <div className="flex items-center justify-between h-[64px]">
           <Link href="/" className="inline-flex items-center min-h-11">
@@ -64,10 +63,10 @@ export function Navigation() {
             >
               Contacto
             </Link>
-            <Button size="sm" asChild className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-sm">
+            <Button size="sm" asChild className="gap-2 rounded-full px-5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
               <a href={SITE_CONFIG.getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon className="h-4 w-4" />
-                Cotizar Proyecto
+                Escríbeme
               </a>
             </Button>
           </div>
@@ -75,7 +74,7 @@ export function Navigation() {
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-sm font-medium text-muted-foreground hover:text-foreground border border-border/80 px-4 min-h-11 rounded-lg"
+            className="lg:hidden text-sm font-semibold text-foreground hover:bg-card border border-border px-5 min-h-11 rounded-full"
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? 'Cerrar' : 'Menú'}
@@ -89,7 +88,7 @@ export function Navigation() {
           <div className="container mx-auto px-7 py-6 flex flex-col gap-5">
             {/* Principales de Venta */}
             <div className="flex flex-col gap-3">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">Navegación</span>
+              <span className="text-sm text-muted-foreground font-medium">Navegación</span>
               <Link
                 href="/"
                 className="text-[0.95rem] text-foreground font-medium hover:text-primary transition-colors"
@@ -118,7 +117,7 @@ export function Navigation() {
 
             {/* Ecosistema */}
             <div className="flex flex-col gap-2.5 pt-4 border-t border-border/50">
-              <span className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">Recursos &amp; Archivo</span>
+              <span className="text-sm text-muted-foreground font-medium">Más contenido</span>
               {ecosystemLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -127,17 +126,16 @@ export function Navigation() {
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   <span>{link.label}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground/60" />
                 </Link>
               ))}
             </div>
 
             {/* Acciones */}
             <div className="flex flex-col gap-2.5 pt-4 border-t border-border/50">
-              <Button className="w-full gap-2 bg-primary text-primary-foreground font-semibold" asChild>
+              <Button className="w-full gap-2 rounded-full min-h-12 bg-primary text-primary-foreground font-semibold" asChild>
                 <a href={SITE_CONFIG.getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon className="h-4 w-4" />
-                  Cotizar por WhatsApp
+                  Escríbeme por WhatsApp
                 </a>
               </Button>
             </div>

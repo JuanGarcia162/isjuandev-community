@@ -1,53 +1,16 @@
-'use client'
-
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { cn } from '@/lib/utils'
+import type { ReactNode } from 'react'
 
 interface RevealProps {
   children: ReactNode
   className?: string
+  /** Se conserva por compatibilidad; la identidad 2027 no anima entradas por sección (ver design.md). */
   delay?: number
 }
 
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) {
-      setVisible(true)
-      return
-    }
-
-    const el = ref.current
-    if (!el) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.05, rootMargin: '0px 0px 15% 0px' }
-    )
-
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${Math.min(delay, 200)}ms` }}
-      className={cn(
-        'transition-all duration-[600ms] ease-out motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none',
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[18px]',
-        className
-      )}
-    >
-      {children}
-    </div>
-  )
+/**
+ * Antes animaba la entrada de cada bloque al hacer scroll. La identidad nueva reserva el
+ * movimiento para un solo momento (el chat del hero), así que ahora solo agrupa el contenido.
+ */
+export function Reveal({ children, className }: RevealProps) {
+  return <div className={className}>{children}</div>
 }

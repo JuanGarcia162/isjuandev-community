@@ -24,34 +24,34 @@ export default function AutomatizacionN8nPage() {
       <main className="container mx-auto px-6 lg:px-8 py-16 max-w-4xl">
         <Link 
           href="/" 
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary transition-colors mb-8"
+          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors mb-8"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Volver al Inicio
+          Volver al inicio
         </Link>
 
         {/* Banner de Borrador */}
-        <div className="p-4 rounded-xl border border-border bg-card/60 text-xs font-mono text-muted-foreground mb-10 flex items-center gap-2.5">
+        <div className="p-4 rounded-xl border border-border bg-card/60 text-xs text-muted-foreground mb-10 flex items-center gap-2.5">
           <AlertCircle className="h-4 w-4 text-primary shrink-0" />
           <span>[BORRADOR / DRAFT] — Página de servicio dedicada basada únicamente en el catálogo actual de la home. No indexada en sitemap ni buscadores.</span>
         </div>
 
         <div className="space-y-4 mb-12">
-          <span className="text-xs font-mono uppercase tracking-wider text-secondary font-semibold">
+          <span className="text-[0.95rem] font-semibold text-primary">
             Integraciones &amp; Automatización
           </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground">
-            Automatización con n8n e IA<span className="text-secondary">.</span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold tracking-[-0.03em] leading-[1.05] text-foreground">
+            Automatización con n8n e IA
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
             Conectamos tus canales de venta, pasarelas de pago y CRM con flujos inteligentes en n8n. Sin fricción, sin ataduras y con código 100% bajo tu propiedad.
           </p>
         </div>
 
-        <div className="card-editorial p-8 rounded-2xl border border-border/80 bg-card/50 mb-8 space-y-6">
+        <div className="rounded-[20px] bg-card p-6 sm:p-8 mb-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-secondary/10 text-secondary border border-secondary/20 font-semibold">
+              <span className="inline-block text-sm px-3 py-1 rounded-full bg-secondary text-secondary-foreground font-semibold">
                 SPRINT A MEDIDA
               </span>
               <h2 className="text-2xl font-display font-bold text-foreground mt-2">
@@ -60,7 +60,7 @@ export default function AutomatizacionN8nPage() {
             </div>
             <div className="text-right">
               <div className="text-2xl font-display font-bold text-foreground">{CUSTOM_SYSTEM.priceDisplay}</div>
-              <div className="text-xs font-mono text-muted-foreground">Presupuesto cerrado por alcance</div>
+              <div className="text-xs text-muted-foreground">Presupuesto cerrado por alcance</div>
             </div>
           </div>
 
@@ -69,7 +69,7 @@ export default function AutomatizacionN8nPage() {
           </p>
 
           <div className="space-y-3 pt-4 border-t border-border/60">
-            <p className="text-xs font-mono uppercase tracking-wider text-foreground font-semibold">Casos de integración frecuentes:</p>
+            <p className="text-sm font-semibold text-foreground">Casos de integración frecuentes:</p>
             <div className="grid sm:grid-cols-2 gap-3">
               {[
                 'Captura y sincronización de leads de WhatsApp directo a Notion o Google Sheets',
@@ -79,7 +79,7 @@ export default function AutomatizacionN8nPage() {
                 'Agendamiento sincronizado con Google Calendar sin colisiones de horario'
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-foreground/90">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -87,7 +87,7 @@ export default function AutomatizacionN8nPage() {
           </div>
 
           <div className="pt-6 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <Button size="lg" asChild className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
+            <Button size="lg" asChild className="h-auto min-h-12 gap-2 rounded-full px-6 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
               <a href={SITE_CONFIG.getWhatsAppUrl('¡Hola Juan! Me gustaría evaluar una automatización con n8n para mi negocio.')} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon className="h-4 w-4" />
                 <span>Evaluar Caso de Automatización</span>

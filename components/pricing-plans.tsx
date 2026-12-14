@@ -23,7 +23,6 @@ import {
 import { Solution } from '@/lib/data/content'
 import { SITE_CONFIG } from '@/lib/config'
 import { cn } from '@/lib/utils'
-import { Reveal } from '@/components/motion/reveal'
 
 interface PricingPlansProps {
   solutions: Solution[]
@@ -36,7 +35,7 @@ function DeliverablesList({ items }: { items: string[] }) {
     <div className="space-y-2.5">
       {items.map((item, idx) => (
         <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground/90 leading-relaxed">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+          <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
           <span>{item}</span>
         </div>
       ))}
@@ -49,10 +48,10 @@ function PlanCta({ solution }: { solution: Solution }) {
     <Button
       size="lg"
       className={cn(
-        'w-full gap-2 font-semibold py-5 text-sm transition-all whitespace-normal h-auto min-h-11',
+        'w-full gap-2 rounded-full font-semibold py-4 text-[0.95rem] transition-colors whitespace-normal h-auto min-h-12',
         solution.popular
-          ? 'bg-primary hover:bg-primary/90 text-primary-foreground shadow-md shadow-primary/20'
-          : 'border-border hover:bg-card text-foreground'
+          ? 'bg-primary hover:bg-primary/90 text-primary-foreground'
+          : 'border-foreground/25 bg-transparent hover:bg-card text-foreground'
       )}
       variant={solution.popular ? 'default' : 'outline'}
       asChild
@@ -78,12 +77,12 @@ function PlanPrice({ solution, showMonthlyNote = false }: { solution: Solution; 
         <span
           className={cn(
             'font-display font-bold text-2xl sm:text-3xl tracking-tight',
-            solution.popular ? 'text-secondary' : 'text-foreground'
+            'text-foreground'
           )}
         >
           {price}
         </span>
-        <span className="text-xs sm:text-sm font-mono text-muted-foreground font-medium">
+        <span className="text-xs sm:text-sm text-muted-foreground font-medium">
           / {usdRef}
         </span>
       </div>
@@ -131,22 +130,22 @@ function PlanDetailsDialog({ solution }: { solution: Solution }) {
 
         <div className="space-y-2 border-y border-border/60 py-4">
           <PlanPrice solution={solution} showMonthlyNote />
-          <div className="flex items-center gap-1.5 text-xs font-mono text-secondary">
+          <div className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
             <Clock className="h-3.5 w-3.5 shrink-0" />
             <span>{solution.timeframe}</span>
           </div>
         </div>
 
         <div className="space-y-3">
-          <p className="text-xs font-mono text-foreground font-semibold uppercase tracking-wider">
-            Lo que incluye:
+          <p className="text-sm text-foreground font-semibold">
+            Lo que incluye
           </p>
           <DeliverablesList items={solution.deliverables} />
           {solution.notIncluded && solution.notIncluded.length > 0 && (
             <div className="pt-2 space-y-2 border-t border-border/40">
               {solution.notIncluded.map((item, idx) => (
                 <div key={`not-${idx}`} className="flex items-start gap-2.5 text-xs text-muted-foreground leading-relaxed">
-                  <span className="font-mono text-muted-foreground/80 font-bold shrink-0">✕</span>
+                  <span className="text-muted-foreground/80 font-bold shrink-0">✕</span>
                   <span>{item}</span>
                 </div>
               ))}
@@ -170,17 +169,17 @@ function PricingCard({ solution }: { solution: Solution }) {
       className={cn(
         'card-editorial flex flex-col w-full h-full p-5 sm:p-6 rounded-2xl border transition-all',
         solution.popular
-          ? 'border-primary/80 bg-card shadow-xl shadow-primary/5 ring-1 ring-primary/30'
-          : 'border-border/80 bg-card/60 hover:border-border'
+          ? 'border-primary bg-background ring-2 ring-primary'
+          : 'border-border bg-background'
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <span className="whitespace-nowrap text-xs font-mono px-2.5 py-0.5 rounded bg-primary/10 text-primary border border-primary/20 font-semibold">
+        <span className="whitespace-nowrap text-sm px-3 py-1 rounded-full bg-background text-foreground border border-border font-semibold">
           {solution.badge}
         </span>
         {solution.popular && (
-          <span className="whitespace-nowrap text-xs font-mono px-2 py-0.5 rounded bg-secondary/10 text-secondary border border-secondary/30 font-semibold uppercase tracking-wider">
-            Más Vendido
+          <span className="whitespace-nowrap text-sm px-3 py-1 rounded-full bg-secondary text-secondary-foreground font-semibold">
+            El más elegido
           </span>
         )}
       </div>
@@ -193,7 +192,7 @@ function PricingCard({ solution }: { solution: Solution }) {
 
       <div className="pt-4 border-t border-border/60 mb-5 space-y-3">
         <PlanPrice solution={solution} />
-        <div className="flex items-center gap-1.5 text-xs font-mono text-secondary">
+        <div className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
           <Clock className="h-3.5 w-3.5 shrink-0" />
           <span>{solution.timeframe}</span>
         </div>
@@ -201,8 +200,8 @@ function PricingCard({ solution }: { solution: Solution }) {
       </div>
 
       <div className="space-y-3">
-        <p className="text-xs font-mono text-foreground font-semibold uppercase tracking-wider">
-          Lo que incluye:
+        <p className="text-sm text-foreground font-semibold">
+          Lo que incluye
         </p>
         <DeliverablesList items={visible} />
         <PlanDetailsDialog solution={solution} />
@@ -235,7 +234,7 @@ export function PricingPlans({ solutions: rawSolutions }: PricingPlansProps) {
   return (
     <div className="w-full mt-8">
       {/* ── Carrusel en móvil y tablet; en lg+ embla se desactiva y queda una grilla de 3 ── */}
-      <Reveal delay={120}>
+      <div>
         <Carousel
           setApi={setApi}
           opts={{
@@ -248,7 +247,7 @@ export function PricingPlans({ solutions: rawSolutions }: PricingPlansProps) {
           {/* Contador (solo cuando hay carrusel) */}
           <div className="flex items-center justify-between gap-4 mb-4 text-xs text-muted-foreground lg:hidden">
             <span>Desliza para ver los {solutions.length} planes</span>
-            <span className="font-mono font-semibold text-foreground">
+            <span className="font-semibold text-foreground">
               {current + 1} / {count || solutions.length}
             </span>
           </div>
@@ -265,8 +264,8 @@ export function PricingPlans({ solutions: rawSolutions }: PricingPlansProps) {
           </CarouselContent>
 
           {/* Flechas centradas verticalmente sobre el carrusel; en móvil quedan en el borde exterior para no tapar el texto de la tarjeta */}
-          <CarouselPrevious className="-left-4 md:-left-3 top-1/2 -translate-y-1/2 z-10 lg:hidden h-9 w-9 md:h-10 md:w-10 border-border bg-card/95 text-foreground shadow-lg shadow-black/40 backdrop-blur hover:bg-card before:absolute before:-inset-1 before:content-['']" />
-          <CarouselNext className="-right-4 md:-right-3 top-1/2 -translate-y-1/2 z-10 lg:hidden h-9 w-9 md:h-10 md:w-10 border-border bg-card/95 text-foreground shadow-lg shadow-black/40 backdrop-blur hover:bg-card before:absolute before:-inset-1 before:content-['']" />
+          <CarouselPrevious className="-left-4 md:-left-3 top-1/2 -translate-y-1/2 z-10 lg:hidden h-9 w-9 md:h-10 md:w-10 border-border bg-card/95 text-foreground shadow-md shadow-foreground/10 backdrop-blur hover:bg-card before:absolute before:-inset-1 before:content-['']" />
+          <CarouselNext className="-right-4 md:-right-3 top-1/2 -translate-y-1/2 z-10 lg:hidden h-9 w-9 md:h-10 md:w-10 border-border bg-card/95 text-foreground shadow-md shadow-foreground/10 backdrop-blur hover:bg-card before:absolute before:-inset-1 before:content-['']" />
         </Carousel>
 
         {/* Indicadores de paginación */}
@@ -290,7 +289,7 @@ export function PricingPlans({ solutions: rawSolutions }: PricingPlansProps) {
             </button>
           ))}
         </div>
-      </Reveal>
+      </div>
     </div>
   )
 }

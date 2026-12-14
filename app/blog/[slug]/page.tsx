@@ -107,17 +107,17 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Hero */}
       <section className="section" data-line="post">
         <div className="container mx-auto max-w-3xl">
-          <Button asChild variant="ghost" className="mb-8 gap-2 -ml-3">
+          <Button asChild variant="ghost" className="mb-8 gap-2 -ml-3 rounded-full">
             <Link href="/blog">
               <ArrowLeft className="h-4 w-4" />
-              Volver a aprendizajes
+              Volver al blog
             </Link>
           </Button>
 
-          <div className="section-label">{post.category}</div>
+          <span className="inline-block rounded-full bg-card px-3 py-1 text-sm font-semibold">{post.category}</span>
 
-          <h1 className="font-display font-bold text-[clamp(2rem,5vw,3.4rem)] leading-tight mb-6">
-            {post.title}<span className="text-primary">.</span>
+          <h1 className="mt-5 mb-6 font-display font-extrabold tracking-[-0.03em] text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.05] text-balance">
+            {post.title}
           </h1>
 
           <p className="text-lg text-muted-foreground leading-relaxed mb-8">
@@ -140,7 +140,7 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Article body */}
       <article className="px-4 pb-24">
         <div className="container mx-auto max-w-3xl">
-          <div className="space-y-6 text-base sm:text-lg leading-relaxed text-foreground/90">
+          <div className="max-w-[68ch] space-y-6 text-lg sm:text-[1.2rem] leading-[1.75] text-foreground/90">
             {paragraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
@@ -151,10 +151,10 @@ export default async function BlogPostPage({ params }: Props) {
             <p className="text-muted-foreground text-sm">
               ¿Te gustó este artículo? Compártelo con alguien que lo necesite.
             </p>
-            <Button asChild variant="outline" className="gap-2">
+            <Button asChild variant="outline" className="gap-2 rounded-full bg-transparent border-foreground/25">
               <Link href="/blog">
                 <ArrowLeft className="h-4 w-4" />
-                Ver todos los aprendizajes
+                Ver todos los artículos
               </Link>
             </Button>
           </div>

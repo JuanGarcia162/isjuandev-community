@@ -25,17 +25,17 @@ export default function TerminosPage() {
       <main className="container mx-auto px-6 lg:px-8 py-16 max-w-4xl">
         <Link 
           href="/" 
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary transition-colors mb-8"
+          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors mb-8"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Volver al Inicio
         </Link>
 
         {/* Banner de Aviso de Revisión Legal */}
-        <div className="p-4 sm:p-5 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs sm:text-sm leading-relaxed mb-10 flex items-start gap-3">
-          <AlertTriangle className="h-5 w-5 shrink-0 text-amber-400 mt-0.5" />
+        <div className="p-4 sm:p-5 rounded-xl border border-secondary bg-secondary/25 text-foreground text-xs sm:text-sm leading-relaxed mb-10 flex items-start gap-3">
+          <AlertTriangle className="h-5 w-5 shrink-0 text-foreground mt-0.5" />
           <div>
-            <strong className="font-semibold block text-amber-200 mb-1">
+            <strong className="font-semibold block text-foreground mb-1">
               AVISO DE REVISIÓN LEGAL PENDIENTE (TODO)
             </strong>
             El presente documento constituye una versión base para los términos y condiciones de contratación de servicios de desarrollo de software y consultoría tecnológica. Se encuentra sujeto a revisión y validación legal definitiva antes de su entrada en vigor vinculante.
@@ -43,13 +43,13 @@ export default function TerminosPage() {
         </div>
 
         <div className="space-y-4 mb-12">
-          <div className="text-xs font-mono uppercase tracking-wider text-primary font-semibold">
+          <div className="text-[0.95rem] font-semibold text-primary">
             Condiciones de Contratación &amp; Uso
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-foreground">
-            Términos y Condiciones de Servicio<span className="text-primary">.</span>
+            Términos y Condiciones de Servicio
           </h1>
-          <p className="text-sm text-muted-foreground font-mono">
+          <p className="text-sm text-muted-foreground">
             Última actualización referencial: Octubre 2026 · Versión preliminar
           </p>
         </div>

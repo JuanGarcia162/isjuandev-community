@@ -1,6 +1,6 @@
 import React from "react"
 import type { Metadata, Viewport } from 'next'
-import { Inter, Space_Grotesk, Spline_Sans_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, Figtree, Spline_Sans_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Footer } from '@/components/footer'
@@ -10,16 +10,17 @@ import { getRootJsonLd, SITE_URL } from '@/lib/schema'
 
 import './globals.css'
 
-const inter = Inter({ 
+const figtree = Figtree({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-body',
 })
 
-const spaceGrotesk = Space_Grotesk({ 
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-display',
+  axes: ['wdth', 'opsz'],
 })
 
 const splineSansMono = Spline_Sans_Mono({ 
@@ -91,8 +92,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#060b14',
-  colorScheme: 'dark',
+  themeColor: '#FFFDF9',
+  colorScheme: 'light',
 }
 
 export default function RootLayout({
@@ -103,7 +104,7 @@ export default function RootLayout({
   const jsonLd = getRootJsonLd()
 
   return (
-    <html lang="es-CO" className={`${inter.variable} ${spaceGrotesk.variable} ${splineSansMono.variable}`}>
+    <html lang="es-CO" className={`${figtree.variable} ${bricolage.variable} ${splineSansMono.variable}`}>
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"

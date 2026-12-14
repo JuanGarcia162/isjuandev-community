@@ -1,177 +1,69 @@
-# Design System — IsJuanDev
+# Sistema de diseño — IsJuanDev (identidad 2027)
 
-> Documento de referencia del sistema de diseño **actual** de `isjuandev-community`.
-> Línea base para el proceso de rebranding de la marca personal.
+> Reemplaza la identidad oscura cyan/dorado ("tech/dev"). `rebranding-propuesta.md` queda como histórico.
+> Hecho con la skill `frontend-design` (`.claude/skills/frontend-design`).
 
----
+## Brief
 
-## 1. Identidad de Marca
+- **Qué se vende:** páginas web y asistentes de WhatsApp con IA para pymes en Colombia (salones, consultorios, restaurantes, tiendas), con instalación + mensualidad.
+- **Para quién:** dueños de negocio que viven en WhatsApp, no desarrolladores. No les importa el stack; les importa no perder clientes.
+- **Trabajo principal de la página:** que pidan la **auditoría gratis de 90 s por WhatsApp**. Todo CTA termina en WhatsApp.
+- **Tono:** cálido y cercano. Primera persona ("yo reviso tu caso"), frases cortas, sin jerga.
 
-| Atributo | Valor |
-|---|---|
-| Marca | `<IsJuanDev />` |
-| Descripción | Dev Community Hub |
-| Tagline | "Construyendo en público, un stream a la vez" |
-| Posicionamiento | Comunidad de desarrolladores: streams en vivo, blog, consejos y proyectos |
-| Autor | Juan Diego García Castaño |
-| Rol | Desarrollador FullStack \| React & .NET |
+## Idea central
 
-**Propuesta de valor:** Únete mientras construimos proyectos en vivo, compartimos consejos de desarrollo y hacemos crecer nuestra comunidad.
+El momento más característico del mundo del cliente: **son las 9:41 pm, el negocio está cerrado y entra un mensaje de un cliente**. El hero cuenta esa escena: el titular plantea la hora y el chat la resuelve en vivo (única animación orquestada de la página). Todo lo demás es tranquilo y ordenado.
 
-**Canales / Redes:**
-| Plataforma | Handle |
-|---|---|
-| Kick | [@isjuandev](https://kick.com/isjuandev) |
-| TikTok | [@isjuandev](https://tiktok.com/@isjuandev) |
-| Instagram | [@isjuandev](https://instagram.com/isjuandev) |
-| GitHub | [isjuandev](https://github.com/isjuandev) |
+## Color
 
----
-
-## 2. Paleta de Color
-
-Tema **único oscuro** (sin modo claro). Los colores se definen como tokens CSS en formato HSL en `app/globals.css` y se consumen vía `hsl(var(--token))` desde `tailwind.config.ts`.
-
-### 2.1 Tokens base
-
-| Token | HSL | Hex aprox. | Uso |
+| Nombre | Hex | Token | Uso |
 |---|---|---|---|
-| `--background` | `210 50% 8%` | `#0a121e` | Fondo principal (azul muy oscuro) |
-| `--foreground` | `200 10% 95%` | `#f1f4f6` | Texto principal claro |
-| `--card` / `--popover` | `210 45% 12%` | `#111a29` | Fondos de tarjetas/popovers |
-| `--card-foreground` | `200 10% 95%` | `#f1f4f6` | Texto sobre tarjetas |
+| Papel | `#FFFDF9` | `--background` | Fondo principal |
+| Salvia | `#EEF3EC` | `--card` / `--muted` | Secciones alternas, tarjetas |
+| Tinta | `#17241D` | `--foreground` | Texto. Verde casi negro, no `#111` |
+| Verde respuesta | `#0B7A53` | `--primary` | Acciones (todas van a WhatsApp), enlaces, foco |
+| Mango | `#FFC23D` | `--secondary` | Banda de la auditoría, insignias. Siempre con texto Tinta encima, nunca como color de texto |
+| Burbuja | `#D9F5C9` | `--bubble` | Mensajes del asistente en el chat |
 
-### 2.2 Colores de marca (3 principales)
+Texto secundario `#4E5F55`, bordes `#D7E0D5`. Contraste: Verde sobre Papel ≈5.2:1, Tinta sobre Mango ≈10:1.
 
-| Token | HSL | Hex aprox. | Rol |
-|---|---|---|---|
-| `--primary` | `190 85% 55%` | `#1ecbe8` | **Azul cyan** — botones, acciones y CTAs |
-| `--secondary` | `35 90% 60%` | `#f2b244` | **Dorado/naranja** — badges y elementos destacados |
-| `--accent` | `200 60% 45%` | `#2e91b8` | **Azul suave** — bordes y elementos sutiles |
+## Tipografía
 
-Foregrounds de marca:
-| Token | HSL | Uso |
-|---|---|---|
-| `--primary-foreground` | `210 50% 8%` | Texto sobre cyan (azul oscuro para contraste) |
-| `--secondary-foreground` | `210 50% 8%` | Texto sobre dorado |
-| `--accent-foreground` | `0 0% 100%` | Texto sobre accent |
+- **Bricolage Grotesque** (titulares, 700–800, tracking −0.02em): grotesca con trazos de pincel y ink-traps; recuerda los letreros pintados a mano de los negocios de barrio sin caer en lo rústico.
+- **Figtree** (texto, 400–600): redonda y amable, muy legible en celular.
+- Spline Sans Mono solo para bloques de código del blog/tips.
+- Escala: 16 · 18 · 22 · 28 · 40 · 56/72 (hero). Líneas de texto ≤ 70 caracteres.
 
-### 2.3 Estados y utilitarios
+## Forma
 
-| Token | HSL | Uso |
-|---|---|---|
-| `--muted` | `210 30% 18%` | Fondos apagados con tinte azul |
-| `--muted-foreground` | `200 15% 60%` | Texto secundario |
-| `--destructive` | `0 72% 55%` | Rojo para errores |
-| `--destructive-foreground` | `0 0% 100%` | Texto sobre rojo |
-| `--border` / `--input` | `210 35% 22%` | Bordes e inputs |
-| `--ring` | `190 85% 55%` | Focus ring (= primary cyan) |
-| `--radius` | `0.75rem` | Radio de esquinas base |
+- Botones en píldora (como un chat), tarjetas a 20 px, el chat a 28 px: el radio comunica jerarquía.
+- Sin sombras grises genéricas; las tarjetas se separan por color (Salvia sobre Papel), no por sombra.
+- Sin etiquetas en mayúsculas, sin "eyebrows" sobre cada título, sin flechas añadidas al texto de botones.
+- Numeración solo donde hay secuencia real: los días del proceso y los pasos de la auditoría.
 
-### 2.4 Charts
+## Layout (alineado a la izquierda)
 
-| Token | HSL | Descripción |
-|---|---|---|
-| `--chart-1` | `190 85% 55%` | Cyan brillante |
-| `--chart-2` | `35 90% 60%` | Dorado |
-| `--chart-3` | `200 60% 45%` | Azul medio |
-| `--chart-4` | `195 70% 50%` | Cyan intermedio |
-| `--chart-5` | `30 85% 55%` | Naranja suave |
+```
+[nav: marca · Precios · Auditoría · Sobre mí ············ (Escríbeme por WhatsApp)]
 
----
+HERO  ┌──────────────────────────┐  ┌──────────────┐
+      │ Son las 9:41 pm y un     │  │  chat vivo   │
+      │ cliente te escribe.      │  │  (anima 1 vez)│
+      │ ¿Quién le responde?      │  │              │
+      │ [Pedir auditoría gratis] │  └──────────────┘
+      └──────────────────────────┘
+AUDITORÍA (banda Mango) — 3 pasos reales: envías link → grabo → recibes en 24 h
+PRECIOS — planes (carrusel en móvil, 3 columnas en escritorio)
+MENSUALIDAD — Esencial / Crecimiento
+PROCESO — Día 1 / Días 2–5 / Días 6–7
+SOBRE MÍ — foto de Juan + 3 compromisos
+ALGO MÁS GRANDE — lista compacta
+FAQ
+CIERRE — titular grande + CTA WhatsApp
+```
 
-## 3. Tipografía
+## Revisión contra el brief (antes de construir)
 
-Fuentes cargadas vía `next/font/google` en `app/layout.tsx`:
-
-| Fuente | Variable CSS | Uso |
-|---|---|---|
-| **Inter** | `--font-inter` | Sans-serif, texto general |
-| **JetBrains Mono** | `--font-jetbrains` | Monoespaciada, código (`font-mono`) |
-
-El body usa `font-sans antialiased` y clases `font-mono` para bloques de código en Tips.
-
-### 3.1 Jerarquía tipográfica
-
-| Nivel | Clases | Uso |
-|---|---|---|
-| Hero h1 | `text-5xl sm:text-6xl md:text-7xl font-bold` + gradiente | Página de inicio |
-| Título página | `text-4xl font-bold` | Encabezados de sección |
-| Título de tarjeta | `text-xl` / `text-3xl font-bold` | Cards y posts |
-| Body | `text-lg leading-relaxed text-muted-foreground` | Texto de apoyo |
-| Texto | `text-sm text-muted-foreground` | Metadatos, badges |
-
-Los títulos con marca usan el patrón:
-`bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent`
-
----
-
-## 4. UI / Componentes
-
-Stack: **shadcn/ui** (estilo `default`, `baseColor: neutral`, `cssVariables: true`, iconos **lucide**).
-
-### 4.1 Patrones visuales recurrentes
-
-| Patrón | Clases |
-|---|---|
-| Tarjeta con blur | `border-border bg-card/50 backdrop-blur` |
-| Hover de tarjeta | `hover:border-primary/50 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-1` |
-| Badge secundario | `Badge variant="secondary"` + `text-xs` |
-| Botón primario | `Button size="lg"` + icono lucide |
-| Gradiente de fondo | `bg-gradient-to-br from-primary/20 to-secondary/20` |
-| Decoración hero | `bg-gradient-to-br from-primary/20 via-background to-secondary/20 animate-gradient` |
-| Grid pattern | `bg-[url('/grid.svg')] opacity-20` |
-
-### 4.2 Componentes en uso
-- `Navigation` — navbar fija, móvil/desktop, estado activo por ruta
-- `SocialButton` — botones de red (Kick, TikTok, Instagram) con SVGs inline
-- `Button`, `Card`, `Badge`, `Input`, `Textarea`, `Label`
-- Biblioteca completa shadcn/ui bajo `components/ui/` (50+ componentes: dialog, sheet, sidebar, accordion, etc.)
-
----
-
-## 5. Layout & Spacing
-
-| Elemento | Especificación |
-|---|---|
-| Navbar | Fija, `h-16`, `backdrop-blur-xl bg-background/80`, `border-b border-border`, `z-50` |
-| Secciones | `py-32 px-4` |
-| Contenedor | `container mx-auto` |
-| Padding responsivo | `px-4 sm:px-6 lg:px-8` |
-| Grids | `grid-cols-1 md:grid-cols-2 lg:grid-cols-3` (gap-6) |
-| Hero | `min-h-screen`, centrado, `pt-32 pb-20` |
-| Max-widths | `max-w-3xl`, `max-w-4xl`, `max-w-6xl` según contexto |
-
----
-
-## 6. Motion
-
-| Animación | Uso |
-|---|---|
-| `animate-gradient` | Gradientes animados (8s ease infinite, `background-size 200%`) en héroes y títulos |
-| `animate-float` | Definida en globals.css (translateY -10px), reservada |
-| `animate-pulse` | Orbes decorativos de fondo (blur-3xl) en About |
-| `animate-bounce` | Flecha de scroll (ChevronDown) en el hero |
-| Transiciones hover | `transition-all duration-300`, `hover:scale-105`, `hover:scale-110`, sombras con glow |
-
----
-
-## 7. Tono de Voz y Contenido
-
-- **Idioma:** Español.
-- **Persona:** Primera persona, cercana y directa.
-- **Registro:** Educativo y accesible; explica decisiones técnicas y consejos accionables.
-- **Contenido:** Proyectos, posts de blog (trayectoria, reseñas tech), consejos rápidos con snippets de código.
-- **Llamados a la acción:** "Únete a la Comunidad", "Ver Streams", "Leer artículo".
-
----
-
-## 8. Notas para el Rebranding
-
-Sección de referencia para el futuro rediseño. Puntos críticos a revisar:
-
-- [ ] Nombre/logo (`<IsJuanDev />`) y tagline
-- [ ] Paleta: ¿se mantienen cyan + dorado sobre azul oscuro?
-- [ ] Tipografías: ¿Inter + JetBrains Mono siguen siendo las de marca?
-- [ ] Tono de voz y metadata (title/description)
-- [ ] Patrones de UI y animaciones a conservar o reemplazar
+- Primer plan: fondo crema + acento terracota + serif display. **Descartado**: es la estética "por defecto" de páginas generadas y no dice nada de WhatsApp ni de pymes. Se cambió a Papel casi blanco + Verde respuesta + Mango, que salen del propio mundo del cliente (WhatsApp, letreros de barrio).
+- Primer hero: número grande + estadísticas. **Descartado**: no tenemos cifras reales que mostrar. Se cambió a la escena de las 9:41 pm, que es verdad para cualquier negocio.
+- Animaciones de entrada por sección: **eliminadas** en la home; solo el chat del hero se anima, y respeta `prefers-reduced-motion`.
