@@ -13,16 +13,16 @@ const config: Config = {
     container: {
       center: true,
       padding: {
-        DEFAULT: '16px',
-        sm: '24px',
-        lg: '28px',
+        DEFAULT: '1rem',
+        sm: '1.5rem',
+        lg: '1.75rem',
       },
       screens: {
-        sm: '1180px',
-        md: '1180px',
-        lg: '1180px',
-        xl: '1180px',
-        '2xl': '1180px',
+        sm: '73.75rem',
+        md: '73.75rem',
+        lg: '73.75rem',
+        xl: '73.75rem',
+        '2xl': '73.75rem',
       },
     },
     extend: {

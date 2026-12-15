@@ -21,7 +21,7 @@ export function Hero() {
               <WhatsAppCta message={AUDIT_MESSAGE}>Pedir mi auditoría gratis</WhatsAppCta>
               <Link
                 href="#precios"
-                className="inline-flex min-h-11 items-center justify-center font-semibold underline decoration-border decoration-2 underline-offset-[6px] hover:decoration-primary"
+                className="inline-flex min-h-11 items-center justify-center font-semibold underline decoration-border decoration-2 underline-offset-[0.375rem] hover:decoration-primary"
               >
                 Ver precios
               </Link>

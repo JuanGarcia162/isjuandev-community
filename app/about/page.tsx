@@ -81,8 +81,8 @@ export default function AboutPage() {
       {/* Perfil */}
       <section className="section" id="sobre-mi">
         <div className="container mx-auto">
-          <div className="grid gap-10 md:grid-cols-[minmax(0,340px)_1fr] md:gap-16 items-center">
-            <div className="relative w-full max-w-[300px] md:max-w-none aspect-[4/5] overflow-hidden rounded-[28px] bg-card">
+          <div className="grid gap-10 md:grid-cols-[minmax(0,21.25rem)_1fr] md:gap-16 items-center">
+            <div className="relative w-full max-w-[18.75rem] md:max-w-none aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-card">
               <Image
                 src="/profile.png"
                 alt="Juan Diego García Castaño"
@@ -148,7 +148,7 @@ export default function AboutPage() {
 
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
             {stack.map((group) => (
-              <div key={group.title} className="rounded-[20px] bg-background p-6">
+              <div key={group.title} className="rounded-[1.25rem] bg-background p-6">
                 <h3 className="font-display text-lg font-bold">{group.title}</h3>
                 <div className="card-stack">
                   {group.items.map((tech) => (

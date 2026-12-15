@@ -45,7 +45,7 @@ export default function BlogPage() {
           </p>
           <Link
             href="/tips"
-            className="mt-6 mb-10 inline-flex min-h-11 items-center font-semibold underline decoration-primary decoration-[3px] underline-offset-[6px] hover:decoration-primary"
+            className="mt-6 mb-10 inline-flex min-h-11 items-center font-semibold underline decoration-primary decoration-[3px] underline-offset-[0.375rem] hover:decoration-primary"
           >
             ¿Buscas algo rápido? Ver tips cortos
           </Link>
@@ -99,7 +99,7 @@ export default function BlogPage() {
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
-                className="group grid gap-3 py-8 md:grid-cols-[200px_1fr] md:gap-10"
+                className="group grid gap-3 py-8 md:grid-cols-[12.5rem_1fr] md:gap-10"
               >
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground md:flex-col md:items-start">
                   <span className="rounded-full bg-card px-3 py-1 font-semibold text-foreground">{post.category}</span>

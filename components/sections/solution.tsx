@@ -48,7 +48,7 @@ export function Solution() {
               </ul>
               <Link
                 href={part.href}
-                className="mt-7 inline-flex min-h-11 items-center font-semibold underline decoration-border decoration-2 underline-offset-[6px] hover:decoration-primary"
+                className="mt-7 inline-flex min-h-11 items-center font-semibold underline decoration-border decoration-2 underline-offset-[0.375rem] hover:decoration-primary"
               >
                 {part.link}
               </Link>

@@ -44,11 +44,11 @@ export function HeroChatMockup({ className }: { className?: string }) {
   const typingNow = TYPING_FROM.some((t, i) => t !== null && elapsed >= t && elapsed < SHOW_AT[i])
 
   return (
-    <figure className={cn('w-full max-w-[400px] mx-auto lg:mx-0 lg:ml-auto', className)}>
+    <figure className={cn('w-full max-w-[25rem] mx-auto lg:mx-0 lg:ml-auto', className)}>
       <div
         role="img"
         aria-label="Ejemplo ilustrativo de un chat de WhatsApp: a las 9:41 p. m. un cliente pide una cita y el asistente le ofrece horarios y la agenda en segundos."
-        className="rounded-[28px] bg-card border border-border overflow-hidden"
+        className="rounded-[1.75rem] bg-card border border-border overflow-hidden"
       >
         {/* Cabecera del chat */}
         <div className="flex items-center gap-3 px-5 py-4 bg-[hsl(var(--surface-2))] text-foreground">
@@ -76,7 +76,7 @@ export function HeroChatMockup({ className }: { className?: string }) {
               >
                 <div
                   className={cn(
-                    'max-w-[84%] rounded-[18px] px-3.5 py-2 text-[0.9rem] leading-snug text-foreground transition-all duration-300 ease-out',
+                    'max-w-[84%] rounded-[1.125rem] px-3.5 py-2 text-[0.9rem] leading-snug text-foreground transition-all duration-300 ease-out',
                     m.from === 'client' ? 'rounded-tl-md bg-[hsl(var(--surface-2))]' : 'rounded-tr-md bg-[hsl(var(--bubble))]',
                     visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
                   )}
@@ -88,7 +88,7 @@ export function HeroChatMockup({ className }: { className?: string }) {
                   </div>
                 </div>
                 {typing && (
-                  <div className="absolute right-0 top-0 flex gap-1 rounded-[18px] rounded-tr-md bg-[hsl(var(--bubble))] px-4 py-3">
+                  <div className="absolute right-0 top-0 flex gap-1 rounded-[1.125rem] rounded-tr-md bg-[hsl(var(--bubble))] px-4 py-3">
                     {[0, 1, 2].map((d) => (
                       <span
                         key={d}

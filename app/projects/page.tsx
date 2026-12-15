@@ -88,7 +88,7 @@ export default function ProjectsPage() {
           </div>
 
           {/* Project grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[1.125rem]">
             {filteredProjects.map((project) => (
               <div key={project.id} className="h-full">
                 <a

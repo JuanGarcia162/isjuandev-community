@@ -65,7 +65,7 @@ export default function ContactPage() {
             {/* Formulario Comercial */}
             <div className="lg:col-span-7">
               <div>
-                <div className="rounded-[20px] bg-card p-6 md:p-9">
+                <div className="rounded-[1.25rem] bg-card p-6 md:p-9">
                   <div className="flex items-center gap-3 mb-6">
                     <div>
                       <h2 className="font-display font-bold text-xl text-foreground">
@@ -182,7 +182,7 @@ export default function ContactPage() {
                         />
                       </div>
 
-                      <Button type="submit" size="lg" className="w-full h-auto min-h-[52px] gap-2 rounded-full bg-primary text-primary-foreground text-base font-semibold mt-4">
+                      <Button type="submit" size="lg" className="w-full h-auto min-h-[3.25rem] gap-2 rounded-full bg-primary text-primary-foreground text-base font-semibold mt-4">
                         <WhatsAppIcon className="h-4 w-4" />
                         Enviar por WhatsApp
                       </Button>
@@ -196,7 +196,7 @@ export default function ContactPage() {
             <div className="lg:col-span-5 space-y-6">
               {/* WhatsApp Direct Card */}
               <div>
-                <div className="rounded-[20px] bg-primary p-7 text-primary-foreground">
+                <div className="rounded-[1.25rem] bg-primary p-7 text-primary-foreground">
                   <div className="flex items-center gap-3 mb-4">
                     <div>
                       <h3 className="font-display font-bold text-lg text-foreground">
@@ -213,7 +213,7 @@ export default function ContactPage() {
                     mi WhatsApp directo es el canal más rápido.
                   </p>
 
-                  <Button size="lg" className="w-full h-auto min-h-[52px] gap-2 bg-background hover:bg-background/90 text-foreground rounded-full font-semibold" asChild>
+                  <Button size="lg" className="w-full h-auto min-h-[3.25rem] gap-2 bg-background hover:bg-background/90 text-foreground rounded-full font-semibold" asChild>
                     <a href={SITE_CONFIG.getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
                       <WhatsAppIcon className="h-5 w-5" />
                       Escribirme por WhatsApp
@@ -224,7 +224,7 @@ export default function ContactPage() {
 
               {/* Garantías y Confianza */}
               <div>
-                <div className="rounded-[20px] border border-border p-7 space-y-5">
+                <div className="rounded-[1.25rem] border border-border p-7 space-y-5">
                   <p className="font-display text-lg font-bold">
                     Cómo trabajo
                   </p>

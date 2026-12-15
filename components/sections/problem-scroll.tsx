@@ -75,8 +75,8 @@ export function ProblemScroll() {
       {/* Escritorio: celular fijo y frases que cambian con el scroll */}
       <div ref={ref} className="relative hidden lg:block" style={{ height: `${STAGES.length * 85}vh` }}>
         <div className="sticky top-0 flex h-screen items-center">
-          <div className="container mx-auto grid grid-cols-[1fr_380px] items-center gap-20">
-            <div className="relative min-h-[320px]">
+          <div className="container mx-auto grid grid-cols-[1fr_23.75rem] items-center gap-20">
+            <div className="relative min-h-[20rem]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={stage}
@@ -142,11 +142,11 @@ function Phone({ bubbles, answered, lost }: { bubbles: Bubble[]; answered: boole
     <div
       aria-hidden
       className={cn(
-        'mx-auto w-full max-w-[360px] rounded-[44px] border-[10px] border-[hsl(var(--surface-2))] bg-card p-1 transition-colors duration-700',
+        'mx-auto w-full max-w-[22.5rem] rounded-[2.75rem] border-[0.625rem] border-[hsl(var(--surface-2))] bg-card p-1 transition-colors duration-700',
         answered ? 'border-[hsl(var(--bubble))]' : lost ? 'border-destructive/30' : ''
       )}
     >
-      <div className="flex items-center gap-3 rounded-t-[32px] bg-[hsl(var(--surface-2))] px-5 py-4">
+      <div className="flex items-center gap-3 rounded-t-[2rem] bg-[hsl(var(--surface-2))] px-5 py-4">
         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary font-display font-semibold text-secondary-foreground">T</div>
         <div className="leading-tight">
           <div className="font-semibold">Tu negocio</div>
@@ -155,7 +155,7 @@ function Phone({ bubbles, answered, lost }: { bubbles: Bubble[]; answered: boole
           </div>
         </div>
       </div>
-      <div className="min-h-[360px] space-y-2.5 px-4 py-5">
+      <div className="min-h-[22.5rem] space-y-2.5 px-4 py-5">
         <AnimatePresence initial={false}>
           {bubbles.map((b, i) => (
             <motion.div
@@ -172,7 +172,7 @@ function Phone({ bubbles, answered, lost }: { bubbles: Bubble[]; answered: boole
               ) : (
                 <div
                   className={cn(
-                    'max-w-[84%] rounded-[18px] px-3.5 py-2 text-[0.92rem] leading-snug',
+                    'max-w-[84%] rounded-[1.125rem] px-3.5 py-2 text-[0.92rem] leading-snug',
                     b.from === 'client' ? 'rounded-tl-md bg-[hsl(var(--surface-2))]' : 'rounded-tr-md bg-[hsl(var(--bubble))]'
                   )}
                 >
@@ -187,7 +187,7 @@ function Phone({ bubbles, answered, lost }: { bubbles: Bubble[]; answered: boole
         </AnimatePresence>
       </div>
       {answered && (
-        <div className="flex items-center justify-between rounded-b-[32px] border-t border-border px-5 py-3.5 text-sm">
+        <div className="flex items-center justify-between rounded-b-[2rem] border-t border-border px-5 py-3.5 text-sm">
           <span className="rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground">Respondió en 8 s</span>
           <span className="text-muted-foreground">Cita agendada</span>
         </div>

@@ -164,7 +164,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
 
           {post.category === 'Para tu negocio' && (
-            <div className="mt-14 rounded-[24px] bg-primary p-8 text-primary-foreground">
+            <div className="mt-14 rounded-[1.5rem] bg-primary p-8 text-primary-foreground">
               <p className="font-display text-2xl font-semibold tracking-tight">¿Quieres que revise tu caso?</p>
               <p className="mt-2 text-primary-foreground/80">
                 Mándame el enlace de tu web o tu Instagram y te grabo un video de 90 segundos con lo que cambiaría primero.

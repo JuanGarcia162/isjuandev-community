@@ -28,7 +28,7 @@ export function Process() {
         </Reveal>
 
         <div className="relative">
-          <div className="absolute bottom-0 left-[19px] top-0 w-0.5 bg-border" aria-hidden />
+          <div className="absolute bottom-0 left-[1.1875rem] top-0 w-0.5 bg-border" aria-hidden />
           <ol className="space-y-14">
             {STEPS.map((step, i) => (
               <Reveal key={step.when} delay={i * 0.05}>

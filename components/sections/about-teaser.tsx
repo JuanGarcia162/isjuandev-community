@@ -12,13 +12,13 @@ export function AboutTeaser() {
   return (
     <section className="section" id="sobre-mi">
       <div className="container mx-auto">
-        <div className="grid items-start gap-10 md:grid-cols-[minmax(0,320px)_1fr] md:gap-16">
+        <div className="grid items-start gap-10 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-16">
           <Image
             src="/juan.jpg"
             alt="Juan Diego García, fundador de IsJuanDev"
             width={640}
             height={760}
-            className="aspect-[4/5] w-full max-w-[280px] rounded-2xl object-cover object-top md:max-w-none"
+            className="aspect-[4/5] w-full max-w-[17.5rem] rounded-2xl object-cover object-top md:max-w-none"
           />
           <div>
             <h2 className="section-title">Soy Juan Diego. Tu proyecto lo hago yo.</h2>
@@ -34,7 +34,7 @@ export function AboutTeaser() {
             </ul>
             <Link
               href="/about"
-              className="mt-8 inline-flex min-h-11 items-center font-semibold underline decoration-border decoration-2 underline-offset-[6px] hover:decoration-primary"
+              className="mt-8 inline-flex min-h-11 items-center font-semibold underline decoration-border decoration-2 underline-offset-[0.375rem] hover:decoration-primary"
             >
               Conocer mi trayectoria
             </Link>

@@ -82,11 +82,11 @@ export default function TipsPage() {
           </Reveal>
 
           {/* Tips Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[18px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1.125rem]">
             {filteredTips.map((tip, i) => (
               <Reveal key={tip.id} delay={i * 60} className="h-full">
                 <div className="card-editorial flex flex-col h-full">
-                  <div className="terminal-bar -mx-[26px] -mt-[26px] px-4 py-3 mb-4 rounded-t-[10px]">
+                  <div className="terminal-bar -mx-[1.625rem] -mt-[1.625rem] px-4 py-3 mb-4 rounded-t-[0.625rem]">
                     <span className="dot" />
                     <span className="dot" />
                     <span className="dot" />

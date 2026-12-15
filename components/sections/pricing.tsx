@@ -97,7 +97,7 @@ export function Pricing() {
         <Reveal className="mt-20">
           <h3 className="font-display text-2xl font-bold">Compara los paquetes</h3>
           <div className="mt-8 overflow-x-auto rounded-lg border border-border">
-            <table className="w-full min-w-[640px] text-left">
+            <table className="w-full min-w-[40rem] text-left">
               <thead className="bg-card">
                 <tr>
                   <th scope="col" className="p-5 font-semibold text-muted-foreground">Qué incluye</th>

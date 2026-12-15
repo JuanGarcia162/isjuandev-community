@@ -36,7 +36,7 @@ export function Navigation() {
   return (
     <header className="sticky top-0 z-30 bg-background border-b border-border">
       <div className="container mx-auto px-7">
-        <div className="flex items-center justify-between h-[64px]">
+        <div className="flex items-center justify-between h-[4rem]">
           <Link href="/" className="inline-flex items-center min-h-11">
             <Wordmark size="sm" />
           </Link>

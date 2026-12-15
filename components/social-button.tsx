@@ -28,7 +28,7 @@ export function SocialButton({ platform, href, label }: SocialButtonProps) {
             rel="noopener noreferrer"
             className="
         inline-flex items-center gap-2
-        px-5 py-2.5 rounded-[6px]
+        px-5 py-2.5 rounded-[0.375rem]
         text-sm font-semibold
         border border-input bg-background text-foreground
         hover:border-primary hover:text-primary

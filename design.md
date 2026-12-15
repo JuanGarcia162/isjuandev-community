@@ -82,3 +82,7 @@ Cada sección vive en `components/sections/*`. Los precios salen solo de `lib/da
 - Primer hero: número grande + estadísticas. **Descartado**: no tenemos cifras reales que mostrar. Se cambió a la escena de las 9:41 pm, que es verdad para cualquier negocio.
 - Animaciones de entrada por sección: eliminadas en la versión clara y **recuperadas en Noche** a pedido del cliente, con un sistema único (`components/motion`) y respetando `prefers-reduced-motion`.
 - Modo oscuro: se evitó el típico "negro + verde ácido" usando Mango como acción y un fondo con tinte verde, no negro puro.
+
+## Pantallas grandes
+
+Todo se mide en `rem` (contenedor 73.75rem, espacios, tipografía, anchos fijos). `app/globals.css` sube el tamaño base de `html` por ancho: 16 px hasta 1679, 17 en 1680, 18 en 1920, 20 en 2240, 22 en 2560, 27 en 3200 y 32 en 3840 (4K se ve como 1080p al doble). No usar medidas en `px` salvo bordes de 1–3 px y breakpoints.
