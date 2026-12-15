@@ -24,7 +24,7 @@ const DONE_AT = 4900
 
 /**
  * Chat ilustrativo de WhatsApp para el hero: la escena de las 9:41 p. m.
- * Es la única animación orquestada de la home; con movimiento reducido se muestra completo.
+ * Con movimiento reducido se muestra completo desde el inicio.
  */
 export function HeroChatMockup({ className }: { className?: string }) {
   const [elapsed, setElapsed] = useState(0)
@@ -51,13 +51,13 @@ export function HeroChatMockup({ className }: { className?: string }) {
         className="rounded-[28px] bg-card border border-border overflow-hidden"
       >
         {/* Cabecera del chat */}
-        <div className="flex items-center gap-3 px-5 py-4 bg-primary text-primary-foreground">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground/15 font-display font-extrabold text-lg">
+        <div className="flex items-center gap-3 px-5 py-4 bg-[hsl(var(--surface-2))] text-foreground">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground font-display font-semibold text-lg">
             L
           </div>
           <div className="leading-tight">
-            <div className="font-semibold">Luna Spa · Asistente</div>
-            <div className="text-sm text-primary-foreground/80" aria-hidden="true">
+            <div className="font-semibold">Luna Spa</div>
+            <div className="text-sm text-secondary" aria-hidden="true">
               {typingNow ? 'escribiendo…' : 'en línea'}
             </div>
           </div>
@@ -77,14 +77,14 @@ export function HeroChatMockup({ className }: { className?: string }) {
                 <div
                   className={cn(
                     'max-w-[84%] rounded-[18px] px-3.5 py-2 text-[0.9rem] leading-snug text-foreground transition-all duration-300 ease-out',
-                    m.from === 'client' ? 'rounded-tl-md bg-background' : 'rounded-tr-md bg-[hsl(var(--bubble))]',
+                    m.from === 'client' ? 'rounded-tl-md bg-[hsl(var(--surface-2))]' : 'rounded-tr-md bg-[hsl(var(--bubble))]',
                     visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
                   )}
                 >
                   <p>{m.text}</p>
                   <div className="mt-1 flex items-center justify-end gap-1 text-[0.7rem] text-muted-foreground">
                     <span>{m.time}</span>
-                    {m.from === 'assistant' && <CheckCheck className="h-3.5 w-3.5 text-primary" />}
+                    {m.from === 'assistant' && <CheckCheck className="h-3.5 w-3.5 text-secondary" />}
                   </div>
                 </div>
                 {typing && (
@@ -92,7 +92,7 @@ export function HeroChatMockup({ className }: { className?: string }) {
                     {[0, 1, 2].map((d) => (
                       <span
                         key={d}
-                        className="h-1.5 w-1.5 rounded-full bg-primary/70 animate-bounce"
+                        className="h-1.5 w-1.5 rounded-full bg-secondary animate-bounce"
                         style={{ animationDelay: `${d * 120}ms` }}
                       />
                     ))}
@@ -110,7 +110,7 @@ export function HeroChatMockup({ className }: { className?: string }) {
             done ? 'opacity-100' : 'opacity-0'
           )}
         >
-          <span className="rounded-full bg-secondary px-3 py-1 font-semibold text-secondary-foreground">
+          <span className="rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground">
             Respondió en 8 s
           </span>
           <span className="text-muted-foreground">Cita agendada sin ti</span>

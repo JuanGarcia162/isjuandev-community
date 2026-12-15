@@ -11,28 +11,18 @@ export interface Project {
   stream: boolean
   role?: string
   status?: string
+  /** Resultados medidos y verificables. Solo se muestran si existen; no inventar cifras. */
+  metrics?: { label: string; value: string }[]
 }
 
-import { MAIN_PLANS, HOME_PLAN_IDS, formatCop, formatPriceString } from '@/lib/data/pricing'
+import { getPackage, getTier, WEB_COMPLETA, formatCop } from '@/lib/data/pricing'
 
-export interface Solution {
-  index: string
-  badge: string
-  title: string
-  subtitle: string
-  description: string
-  deliverables: string[]
-  notIncluded?: string[]
-  timeframe: string
-  price: string
-  priceNote?: string
-  monthlyDisplay?: string
-  monthlyNote?: string
-  purchaseDisplay?: string
-  ctaText?: string
-  popular?: boolean
-  tags: string[]
-}
+const ARRANQUE = getPackage('arranque')
+const CRECIMIENTO_PKG = getPackage('crecimiento')
+const ASISTENTE = getPackage('asistente')
+const T_ESENCIAL = getTier('esencial').priceCop
+const T_CRECIMIENTO = getTier('crecimiento').priceCop
+const T_PRO = getTier('pro').priceCop
 
 export interface FAQItem {
   question: string
@@ -61,58 +51,42 @@ export interface Tip {
   code: string | null
 }
 
-// En webs con suscripción, el precio de entrada (instalación + mensualidad) va primero y la compra queda como alternativa
-export const businessSolutions: Solution[] = MAIN_PLANS.filter((plan) => HOME_PLAN_IDS.includes(plan.id)).map((plan) => ({
-  index: plan.index,
-  badge: plan.badge,
-  popular: plan.popular,
-  title: plan.title,
-  subtitle: plan.subtitle,
-  description: plan.description,
-  deliverables: plan.deliverables,
-  notIncluded: plan.notIncluded,
-  timeframe: plan.timeframe,
-  price: plan.subscription ? formatPriceString(plan.subscription.setupCop) : plan.priceDisplay,
-  priceNote: plan.paymentTerms,
-  monthlyDisplay: plan.subscription ? `+ ${formatCop(plan.subscription.monthlyCop)} / mes` : plan.monthlyDisplay,
-  monthlyNote: plan.subscription ? plan.subscription.note : plan.monthlyNote,
-  purchaseDisplay: plan.subscription ? `o cómprala por ${formatCop(plan.priceCop)} (pago único)` : undefined,
-  ctaText: plan.ctaText,
-  tags: plan.tags,
-}))
-
 export const faqs: FAQItem[] = [
   {
-    question: '¿En cuánto tiempo estará lista mi web o automatización?',
-    answer: 'Trabajo en sprints cortos con plazo cerrado. La Web Express toma de 2 a 3 días hábiles. Un Asistente de WhatsApp toma entre 3 y 5 días hábiles. Tu Nueva Web para Vender toma entre 5 y 7 días hábiles, y el Pack Crecimiento Completo 7 días. Sin reuniones eternas ni meses de espera.'
+    question: '¿En cuánto tiempo está lista mi web o mi asistente?',
+    answer: 'Cada paquete tiene un plazo cerrado: Arranque en 2 a 3 días hábiles, Asistente en 3 a 5 días y Crecimiento (web + asistente) en 7 días. Sin reuniones eternas ni meses de espera.'
   },
   {
-    question: '¿Necesito saber de programación o tecnología para administrarlo?',
-    answer: 'Para nada. Todas las soluciones están diseñadas para que el dueño de negocio o su equipo puedan gestionarlas fácilmente (Notion, Google Calendar, WhatsApp). Al finalizar hacemos una sesión de entrega y te dejo videos cortos de uso.'
+    question: '¿Necesito saber de tecnología para usarlo?',
+    answer: 'No. Todo queda pensado para que tú o tu equipo lo manejen desde WhatsApp, Google Calendar o una hoja de cálculo. En la entrega te muestro cómo funciona y te dejo videos cortos de uso.'
   },
   {
-    question: '¿Cómo funciona el esquema de pago?',
-    answer: 'Todo funciona con instalación + mensualidad. La instalación de Web Express se paga 100% por adelantado; la de Tu Nueva Web, el Asistente de WhatsApp y el Pack Crecimiento, 50% de anticipo para apartar la fecha y 50% cuando todo esté funcionando en producción. Las mensualidades son Esencial $69.000, Crecimiento $149.000 y Pro $349.000 COP. El asistente, la web por suscripción y el plan Pro tienen permanencia mínima de 3 meses; después siguen mes a mes y cancelas avisando antes del siguiente ciclo. Si compraste tu web, el plan Esencial es opcional y sin permanencia. Si pagas el año completo, recibes 2 meses gratis. Pagas por transferencia o con un enlace de pago que te envío cada mes; no hay débito automático.'
+    question: '¿Cómo se paga?',
+    answer: `Cada paquete tiene un pago inicial y, si lleva asistente o la tomas en modalidad mensual, una mensualidad. Arranque se paga completo al iniciar; Crecimiento y Asistente, 50% al iniciar y 50% cuando todo está funcionando. Las mensualidades son Esencial ${formatCop(T_ESENCIAL)}, Crecimiento ${formatCop(T_CRECIMIENTO)} y Pro ${formatCop(T_PRO)}. Los planes con asistente o con web en modalidad mensual tienen permanencia mínima de 3 meses; después siguen mes a mes. Si pagas el año completo recibes 2 meses gratis. Pagas por transferencia o con un enlace de pago; no hay débito automático.`
+  },
+  {
+    question: '¿Pago único o mensual? ¿Cuál me conviene?',
+    answer: `Con pago único la web es tuya desde la entrega: Arranque cuesta ${formatCop(ARRANQUE.oneTime.setupCop)} y Crecimiento ${formatCop(CRECIMIENTO_PKG.oneTime.setupCop)}. Con la modalidad mensual empiezas con menos (${formatCop(ARRANQUE.subscription!.setupCop)} para Arranque) y pagas una mensualidad que incluye hosting y dominio. Además tienes opción de compra: cuando lo que has pagado llega al precio de pago único, la web pasa a ser tuya, o puedes adelantarlo pagando la diferencia. Si cancelas sin comprarla, la web se despublica y conservas tu dominio, textos y fotos.`
+  },
+  {
+    question: '¿Por qué el asistente de WhatsApp tiene mensualidad?',
+    answer: `Porque un asistente no se instala y se olvida: hay que revisarlo, ajustar las respuestas cuando cambian tus precios o servicios, cubrir el consumo de la IA y mostrarte resultados cada mes. Por eso la instalación es de ${formatCop(ASISTENTE.oneTime.setupCop)} y el plan Crecimiento (${formatCop(T_CRECIMIENTO)} al mes) va con él, con permanencia mínima de 3 meses. Si lo cancelas después, te entrego la exportación de tus prospectos.`
   },
   {
     question: '¿Qué pasa si me atraso con la mensualidad?',
-    answer: 'Te escribo antes de la fecha de corte con los datos para pagar. Si pasan 5 días sin pago, pauso el asistente y el soporte (tu web y tu código siguen siendo tuyos). Cuando pagues, lo reactivo al siguiente día hábil. El plan anual se paga por adelantado y no tiene reembolso por meses no usados.'
+    answer: 'Te escribo antes de la fecha de corte con los datos para pagar. Si pasan 5 días sin pago, pauso el asistente y el soporte (tu web y tu información siguen siendo tuyas). Cuando pagues, lo reactivo al siguiente día hábil. El plan anual se paga por adelantado y no tiene reembolso por meses no usados.'
   },
   {
-    question: '¿Por qué el asistente de WhatsApp tiene una mensualidad?',
-    answer: 'Porque un asistente no se instala y se olvida: hay que monitorearlo, ajustar las respuestas cuando cambian tus precios o servicios, cubrir el consumo del modelo de IA y revisar los resultados cada mes. Por eso la instalación es más baja ($490.000 COP) y el plan Crecimiento ($149.000 COP al mes) va incluido, con permanencia mínima de 3 meses. Después puedes cancelarlo avisando antes del siguiente ciclo y te entrego la exportación de tus prospectos.'
+    question: '¿Y si en la entrega algo no queda como acordamos?',
+    answer: 'Lo corrijo sin costo. Antes de empezar dejamos por escrito qué incluye tu paquete, y en la entrega lo probamos juntos con casos reales.'
   },
   {
-    question: '¿Compro mi web o la tomo en suscripción?',
-    answer: 'Tú eliges. En compra pagas una sola vez (Web Express $750.000 o Tu Nueva Web $1.450.000 COP) y la web es tuya desde la entrega; el plan Esencial es opcional. En suscripción pagas una instalación más baja (Web Express $290.000 o Tu Nueva Web $690.000 COP) más el plan Esencial de $69.000 COP al mes, que incluye hosting y renovación de dominio, con permanencia mínima de 3 meses. Además tienes opción de compra: cuando lo que has pagado llega al precio de compra, la web pasa a ser tuya, o puedes adelantarlo pagando la diferencia. Si cancelas sin comprarla, la web se despublica y conservas tu dominio, textos y fotos.'
+    question: 'Ya tengo web en WordPress, Wix o Shopify. ¿Sirve?',
+    answer: `Sí. Puedo conectar el asistente de WhatsApp a tu web actual sin rehacerla. Si tu web es lenta o no te trae mensajes, te propongo una nueva: la web completa sola cuesta ${formatCop(WEB_COMPLETA.oneTimeCop)}.`
   },
   {
-    question: '¿Qué pasa si ya tengo un sitio web en WordPress, Wix o Shopify?',
-    answer: 'Puedo revisar tu sitio actual y conectar el asistente de WhatsApp o los flujos de automatización de n8n sin tocar tu web. Si tu web actual es lenta o no te genera mensajes, puedo rehacerla como una página rápida en Next.js.'
-  },
-  {
-    question: '¿Por qué trabajar contigo en lugar de una agencia tradicional?',
-    answer: 'En una agencia tradicional pagas por intermediarios, gerentes de cuenta y reuniones innecesarias. Conmigo hablas y trabajas directamente con un ingeniero con más de 8 años de experiencia: respuestas rápidas, código limpio y foco en que la inversión se recupere.'
+    question: '¿Por qué contigo y no con una agencia?',
+    answer: 'En una agencia pagas intermediarios, gerentes de cuenta y reuniones. Conmigo hablas directo con quien diseña y programa, con más de 8 años de experiencia: respuestas rápidas y foco en que la inversión se recupere.'
   }
 ]
 
@@ -284,16 +258,123 @@ export const projects: Project[] = [
 
 export const blogPosts: BlogPost[] = [
   {
+    id: 101,
+    slug: 'cuanto-cuesta-una-pagina-web-en-colombia',
+    title: '¿Cuánto cuesta una página web para un negocio en Colombia en 2027?',
+    excerpt: 'Rangos reales de precio, qué cambia entre una web de $500.000 y una de $5.000.000, y cómo saber cuál necesita tu negocio.',
+    image: '/opengraph-image',
+    category: 'Para tu negocio',
+    tags: ['Precio página web', 'Colombia', 'Pequeños negocios'],
+    readTime: 6,
+    date: '2026-12-10',
+    featured: true,
+    body: `Es la pregunta que más me hacen, y la respuesta corta es: depende de lo que necesites que la web haga por ti. Una web no es un gasto de diseño; es la herramienta que convierte a alguien que te encontró en alguien que te escribe.
+
+## Los tres rangos que vas a encontrar
+
+**Plantillas y constructores (Wix, Shopify, plantillas de WordPress):** desde casi gratis hasta unos $400.000 COP al año, si la haces tú. Sirven para empezar, pero el tiempo lo pones tú y casi nunca están pensadas para que el cliente te escriba desde el celular.
+
+**Freelancers y estudios pequeños:** entre $700.000 y $3.000.000 COP. Aquí está la mayoría de negocios pequeños. La diferencia la hacen tres cosas: si la web abre rápido en el celular, si el texto explica bien qué vendes y si el botón de WhatsApp está donde debe.
+
+**Agencias:** desde $4.000.000 COP en adelante. Pagas también gerentes de cuenta, reuniones y procesos. Tiene sentido para marcas grandes con muchas áreas involucradas.
+
+## Qué deberías pagar, según tu caso
+
+Si no tienes web o la que tienes no te trae mensajes, una página única bien hecha suele ser suficiente. En mi caso cuesta ${formatCop(ARRANQUE.oneTime.setupCop)} en pago único, o ${formatCop(ARRANQUE.subscription!.setupCop)} más ${formatCop(ARRANQUE.subscription!.monthlyCop!)} al mes si prefieres empezar con menos.
+
+Si vendes varios servicios y necesitas explicar cada uno, una web completa de varias secciones está alrededor de ${formatCop(WEB_COMPLETA.oneTimeCop)}.
+
+Si además recibes muchos mensajes y no alcanzas a responderlos, lo que más te va a rendir es la web conectada a un asistente de WhatsApp. Ese es el paquete Crecimiento: ${formatCop(CRECIMIENTO_PKG.oneTime.setupCop)}.
+
+## Lo que casi nadie te cuenta
+
+El precio de la web es solo el comienzo. Pregunta siempre quién paga el dominio desde el segundo año, quién hace los cambios cuando subas precios y a nombre de quién queda el dominio. Si la respuesta a la última no es "a tu nombre", busca otra opción.
+
+## Cómo decidir sin perder plata
+
+Antes de pagar, pide que te muestren qué cambiarían en tu web o tus redes actuales. Si no pueden explicártelo en dos minutos, tampoco lo van a resolver en la web. Por eso hago la auditoría gratis de 90 segundos: te muestro qué cambiaría primero, sin compromiso.`
+  },
+  {
+    id: 102,
+    slug: 'que-es-un-asistente-de-whatsapp-con-ia',
+    title: 'Qué es un asistente de WhatsApp con IA y cuándo le conviene a tu negocio',
+    excerpt: 'No es un menú de "marque 1". Te explico qué hace, qué no hace, cuánto cuesta y las señales de que ya lo necesitas.',
+    image: '/opengraph-image',
+    category: 'Para tu negocio',
+    tags: ['Chatbot WhatsApp', 'Inteligencia artificial', 'Atención al cliente'],
+    readTime: 5,
+    date: '2026-12-06',
+    featured: false,
+    body: `Cuando escuchas "chatbot" seguro piensas en esos menús de "marque 1 para ventas". Un asistente con IA es otra cosa: entiende lo que el cliente escribe con sus propias palabras y le responde como lo haría alguien de tu equipo.
+
+## Qué hace en el día a día
+
+Responde preguntas frecuentes: precios, horarios, ubicación, formas de pago. Ofrece los horarios libres y deja la cita en tu Google Calendar. Filtra a los curiosos y guarda los datos de los interesados en una hoja de cálculo o en tu CRM. Y cuando un cliente necesita a una persona, te pasa la conversación con todo el contexto.
+
+## Lo que no hace
+
+No inventa. Responde solo con la información que tú apruebas, y si no sabe algo, te lo pasa. Tampoco reemplaza tu trato personal: lo protege, porque te quita las preguntas repetidas para que dediques tiempo a los clientes que de verdad van a comprar.
+
+## Señales de que ya lo necesitas
+
+Respondes los mismos cinco mensajes todos los días. Te escriben de noche o los fines de semana y contestas al día siguiente. Pierdes citas porque no alcanzas a confirmar. O te das cuenta de que un cliente se fue con la competencia porque le respondieron primero.
+
+## Cuánto cuesta
+
+La instalación cuesta ${formatCop(ASISTENTE.oneTime.setupCop)} y la mensualidad ${formatCop(T_CRECIMIENTO)}. La mensualidad existe porque un asistente no se instala y se olvida: hay que ajustar las respuestas cuando cambian tus precios, cubrir el consumo de la IA y revisar los resultados cada mes.
+
+## Cómo empezar
+
+Escríbeme con las diez preguntas que más te hacen tus clientes. Con eso te muestro cómo respondería tu asistente antes de que pagues nada.`
+  },
+  {
+    id: 103,
+    slug: 'por-que-tu-web-tiene-visitas-pero-nadie-te-escribe',
+    title: '5 razones por las que tu web recibe visitas pero nadie te escribe',
+    excerpt: 'Si la gente entra pero no te contacta, casi siempre es una de estas cinco cosas. Todas tienen arreglo.',
+    image: '/opengraph-image',
+    category: 'Para tu negocio',
+    tags: ['Conversión', 'WhatsApp', 'Diseño web'],
+    readTime: 4,
+    date: '2026-12-02',
+    featured: false,
+    body: `Tener visitas y cero mensajes es frustrante, pero también es buena noticia: la gente ya te está encontrando. El problema está en lo que pasa cuando llegan. Estas son las cinco causas que más veo al revisar webs de negocios pequeños.
+
+## 1. Tarda en abrir en el celular
+
+La mayoría de tus clientes entra desde el teléfono, muchas veces con datos. Si tu web tarda más de tres segundos en mostrar algo, una buena parte se va antes de ver qué vendes. Imágenes muy pesadas y plantillas cargadas de efectos son los culpables de siempre.
+
+## 2. No se entiende qué vendes en cinco segundos
+
+Frases como "soluciones integrales de excelencia" no le dicen nada a nadie. Lo primero que ve el cliente debe responder: qué haces, para quién y por qué elegirte. Con palabras simples.
+
+## 3. No hay precios ni rangos
+
+Si el cliente no tiene ninguna idea de cuánto cuesta, muchas veces prefiere no preguntar. No tienes que publicar todo, pero un "desde" o un rango ya baja la barrera para escribirte.
+
+## 4. El botón de WhatsApp no se ve
+
+Está escondido al final, es del mismo color que todo lo demás o abre un chat vacío. El botón debe estar siempre visible y abrir WhatsApp con un mensaje ya escrito, para que el cliente solo tenga que tocar "enviar".
+
+## 5. Nadie responde a tiempo
+
+A veces la web sí funciona: te escriben, pero respondes horas después y el cliente ya le compró a otro. Ahí el problema no es la web, es la velocidad de respuesta. Es justo lo que resuelve un asistente de WhatsApp.
+
+## ¿Cuál es la tuya?
+
+Si no estás seguro, mándame el enlace de tu web o tu Instagram. Te grabo un video de 90 segundos con lo que yo cambiaría primero. Es gratis.`
+  },
+  {
     id: 1,
     slug: 'por-que-empece-a-hacer-stream',
     title: '¿Por qué empecé a hacer stream?',
     excerpt: 'Tenía miedo y muchas preguntas, no tenía equipo caro y tampoco sabía si alguien me iba a ver. Aun así le di al botón de "empezar directo". Esto es lo que pasó.',
     image: 'https://images.unsplash.com/photo-1613160717888-faa82cdb8a94?q=80&w=1740&auto=format&fit=crop',
-    category: 'Trayectoria Dev',
+    category: 'Trayectoria',
     tags: ['Comunidad', 'Streaming', 'Inicio'],
     readTime: 4,
     date: '2025-02-10',
-    featured: true,
+    featured: false,
     body: `Al principio hacía streams porque me generaba mucho temor: la idea de crear contenido, ponerme frente a una cámara y hablar en público me daba nervios. Sabía que si quería crecer como creador y como desarrollador tenía que enfrentar eso, así que tomé la decisión de dejar el miedo atrás y comenzar.
 
   En vez de forzarme a hacer algo que no disfrutaba, la mejor idea fue empezar por lo que más me gustaba: combinar dos pasiones sencillas —jugar videojuegos y construir pequeñas aplicaciones— y hacerlo en público. Eso me permitió mantener la motivación, pasar un buen rato y, al mismo tiempo, hablar sobre lo que hacía sin sentir que estaba actuando.
@@ -308,7 +389,7 @@ export const blogPosts: BlogPost[] = [
     title: 'De junior a senior: lo que nadie te dice',
     excerpt: 'Todos hablan de cuántos años de experiencia necesitas. Pero nadie habla de lo que realmente cambia cuando cruzas esa línea.',
     image: 'https://images.unsplash.com/photo-1605379399642-870262d3d051?w=1200&q=80&auto=format&fit=crop',
-    category: 'Trayectoria Dev',
+    category: 'Trayectoria',
     tags: ['Carrera', 'Aprendizaje', 'Crecimiento'],
     readTime: 5,
     date: '2025-01-28',
@@ -331,7 +412,7 @@ Si estás en ese camino, no te afanes por el título. Afánate por entender el p
     title: '¿Por qué React sigue siendo mi opción?',
     excerpt: 'Cada semana aparece un nuevo framework que "va a reemplazar a React". Llevo años escuchando eso. Y sigo usando React. Te cuento por qué.',
     image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80&auto=format&fit=crop',
-    category: 'Reseñas Tech',
+    category: 'Trayectoria',
     tags: ['React', 'Frontend', 'Opinión'],
     readTime: 4,
     date: '2025-01-15',

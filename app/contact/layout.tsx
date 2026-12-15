@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Contacto & Cotizaciones',
-  description: 'Agenda una auditoría gratuita o cotiza tu sitio web de alta conversión o asistente inteligente de WhatsApp con IsJuanDev. Trato directo, sin intermediarios y entrega rápida.',
+  title: 'Cotiza tu página web o asistente de WhatsApp',
+  description: 'Cuéntame de tu negocio y te digo qué te conviene y cuánto cuesta: página web, asistente de WhatsApp con IA o automatización. Respuesta en menos de 2 horas.',
   openGraph: {
     type: 'website',
-    title: 'Contacto & Cotizaciones | IsJuanDev',
-    description: 'Cotiza tu proyecto de desarrollo web o automatización con IA directamente con el ingeniero a cargo.',
+    title: 'Cotiza tu página web o asistente de WhatsApp | IsJuanDev',
+    description: 'Cuéntame de tu negocio y te digo qué te conviene y cuánto cuesta: página web, asistente de WhatsApp con IA o automatización. Respuesta en menos de 2 horas.',
     url: '/contact',
     images: [
       {
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contacto & Cotizaciones | IsJuanDev',
-    description: 'Cotiza tu proyecto de desarrollo web o automatización con IA directamente con el ingeniero a cargo.',
+    title: 'Cotiza tu página web o asistente de WhatsApp | IsJuanDev',
+    description: 'Cuéntame de tu negocio y te digo qué te conviene y cuánto cuesta: página web, asistente de WhatsApp con IA o automatización. Respuesta en menos de 2 horas.',
     images: ['/opengraph-image'],
   },
   alternates: {

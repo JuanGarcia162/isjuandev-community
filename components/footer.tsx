@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/platform-icons'
 import { Wordmark } from '@/components/wordmark'
 import { Button } from '@/components/ui/button'
@@ -34,7 +33,6 @@ export function Footer() {
               <Button size="sm" variant="outline" asChild className="rounded-full px-5 bg-transparent">
                 <Link href="/#auditoria">
                   Auditoría gratis
-                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </Button>
             </div>
@@ -47,28 +45,33 @@ export function Footer() {
             </p>
             <ul className="space-y-0 text-sm text-muted-foreground">
               <li>
-                <Link href="/#servicios" className="hover:text-foreground transition-colors block py-2.5">
-                  Sprint Web de Alta Conversión
+                <Link href="/servicios/paginas-web" className="hover:text-foreground transition-colors block py-2.5">
+                  Páginas web para negocios
                 </Link>
               </li>
               <li>
-                <Link href="/#servicios" className="hover:text-foreground transition-colors block py-2.5">
-                  Asistente WhatsApp con IA
+                <Link href="/servicios/asistente-whatsapp-ia" className="hover:text-foreground transition-colors block py-2.5">
+                  Asistente de WhatsApp con IA
+                </Link>
+              </li>
+              <li>
+                <Link href="/servicios/automatizacion-n8n" className="hover:text-foreground transition-colors block py-2.5">
+                  Automatización con n8n
+                </Link>
+              </li>
+              <li>
+                <Link href="/servicios/sistemas-a-medida" className="hover:text-foreground transition-colors block py-2.5">
+                  Sistemas a medida y CRM
+                </Link>
+              </li>
+              <li>
+                <Link href="/#precios" className="hover:text-foreground transition-colors block py-2.5">
+                  Precios
                 </Link>
               </li>
               <li>
                 <Link href="/#auditoria" className="hover:text-foreground transition-colors block py-2.5">
-                  Auditoría Web Gratuita (90s)
-                </Link>
-              </li>
-              <li>
-                <Link href="/#proceso" className="hover:text-foreground transition-colors block py-2.5">
-                  El Método en 7 Días
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-foreground transition-colors block py-2.5">
-                  Formulario de Diagnóstico
+                  Auditoría gratis en 90 s
                 </Link>
               </li>
             </ul>
@@ -83,31 +86,26 @@ export function Footer() {
               <li>
                 <Link href="/blog" className="hover:text-foreground transition-colors inline-flex items-center gap-1 group py-2.5">
                   <span>Aprendizajes</span>
-                  <ArrowUpRight className="h-3 w-3 text-muted-foreground/60 group-hover:text-foreground transition-colors" />
                 </Link>
               </li>
               <li>
                 <Link href="/tips" className="hover:text-foreground transition-colors inline-flex items-center gap-1 group py-2.5">
                   <span>Tips de Código</span>
-                  <ArrowUpRight className="h-3 w-3 text-muted-foreground/60 group-hover:text-foreground transition-colors" />
                 </Link>
               </li>
               <li>
                 <Link href="/comunidad" className="hover:text-foreground transition-colors inline-flex items-center gap-1 group py-2.5">
                   <span>Comunidad</span>
-                  <ArrowUpRight className="h-3 w-3 text-muted-foreground/60 group-hover:text-foreground transition-colors" />
                 </Link>
               </li>
               <li>
                 <Link href="/projects" className="hover:text-foreground transition-colors inline-flex items-center gap-1 group py-2.5">
                   <span>Archivo Proyectos</span>
-                  <ArrowUpRight className="h-3 w-3 text-muted-foreground/60 group-hover:text-foreground transition-colors" />
                 </Link>
               </li>
               <li>
                 <a href="/CV_JuanDiegoGarcia.pdf" download className="hover:text-foreground transition-colors inline-flex items-center gap-1 group py-2.5">
                   <span>Descargar CV</span>
-                  <ArrowUpRight className="h-3 w-3 text-muted-foreground/60 group-hover:text-foreground transition-colors" />
                 </a>
               </li>
             </ul>
@@ -122,31 +120,26 @@ export function Footer() {
               <li>
                 <a href={SITE_CONFIG.social.kick} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1 group py-2.5">
                   <span>Kick (Streams)</span>
-                  <ArrowUpRight className="h-3 w-3 text-muted-foreground/60 group-hover:text-foreground transition-colors" />
                 </a>
               </li>
               <li>
                 <a href={SITE_CONFIG.social.tiktok} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1 group py-2.5">
                   <span>TikTok</span>
-                  <ArrowUpRight className="h-3 w-3 text-muted-foreground/60 group-hover:text-foreground transition-colors" />
                 </a>
               </li>
               <li>
                 <a href={SITE_CONFIG.social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1 group py-2.5">
                   <span>Instagram</span>
-                  <ArrowUpRight className="h-3 w-3 text-muted-foreground/60 group-hover:text-foreground transition-colors" />
                 </a>
               </li>
               <li>
                 <a href={SITE_CONFIG.social.github} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors inline-flex items-center gap-1 group py-2.5">
                   <span>GitHub</span>
-                  <ArrowUpRight className="h-3 w-3 text-muted-foreground/60 group-hover:text-foreground transition-colors" />
                 </a>
               </li>
               <li>
                 <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-foreground transition-colors inline-flex items-center gap-1 group py-2.5">
                   <span>Email Directo</span>
-                  <ArrowUpRight className="h-3 w-3 text-muted-foreground/60 group-hover:text-foreground transition-colors" />
                 </a>
               </li>
             </ul>

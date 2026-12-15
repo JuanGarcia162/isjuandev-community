@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { blogPosts } from '@/lib/data/content'
+import { SERVICE_SLUGS } from '@/lib/data/services'
 
 const SITE_URL = 'https://www.isjuandev.com'
 
@@ -63,6 +64,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
+  const servicePages: MetadataRoute.Sitemap = SERVICE_SLUGS.map((slug) => ({
+    url: `${SITE_URL}/servicios/${slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  }))
+
   const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
     lastModified: new Date(post.date),
@@ -70,5 +78,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  return [...staticPages, ...blogPages]
+  return [...staticPages, ...servicePages, ...blogPages]
 }

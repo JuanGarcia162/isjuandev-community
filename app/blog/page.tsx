@@ -39,13 +39,13 @@ export default function BlogPage() {
 
       <section className="section" id="aprendizajes" data-line="aprendizajes">
         <div className="container mx-auto">
-          <h1 className="section-title">Lo que he aprendido construyendo.</h1>
+          <h1 className="section-title">Ideas para vender más con tu web y tu WhatsApp.</h1>
           <p className="section-lead">
-            Notas sobre proyectos reales: decisiones, errores y lo que haría distinto.
+            Guías cortas y sin jerga para dueños de negocio, y algunas notas de mi camino como desarrollador.
           </p>
           <Link
             href="/tips"
-            className="mt-6 mb-10 inline-flex min-h-11 items-center font-semibold underline decoration-secondary decoration-[3px] underline-offset-[6px] hover:decoration-primary"
+            className="mt-6 mb-10 inline-flex min-h-11 items-center font-semibold underline decoration-primary decoration-[3px] underline-offset-[6px] hover:decoration-primary"
           >
             ¿Buscas algo rápido? Ver tips cortos
           </Link>
@@ -64,7 +64,7 @@ export default function BlogPage() {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {['Todos', 'Trayectoria Dev', 'Reseñas Tech'].map((cat) => (
+                {['Todos', 'Para tu negocio', 'Trayectoria'].map((cat) => (
                   <Button
                     key={cat}
                     variant={blogCategory === cat ? 'default' : 'outline'}

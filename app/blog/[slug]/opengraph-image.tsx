@@ -26,8 +26,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#FFFDF9',
-          color: '#17241D',
+          background: '#0B1220',
+          color: '#EEF2F8',
           padding: '64px 72px',
           fontFamily: 'sans-serif',
           position: 'relative',
@@ -42,7 +42,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             width: 360,
             height: 360,
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(11, 122, 83, 0.16) 0%, rgba(11, 122, 83, 0) 70%)',
+            background: 'radial-gradient(circle, rgba(59, 130, 246, 0.14) 0%, rgba(59, 130, 246, 0) 70%)',
           }}
         />
 
@@ -66,11 +66,11 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               style={{
                 padding: '6px 16px',
                 borderRadius: 9999,
-                background: 'rgba(11, 122, 83, 0.1)',
-                border: '1px solid rgba(11, 122, 83, 0.3)',
+                background: 'rgba(124, 196, 255, 0.1)',
+                border: '1px solid rgba(124, 196, 255, 0.35)',
                 fontSize: 15,
                 fontWeight: 600,
-                color: '#0B7A53',
+                color: '#7CC4FF',
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
               }}
@@ -80,7 +80,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             <div
               style={{
                 fontSize: 15,
-                color: 'rgba(23, 36, 29, 0.55)',
+                color: 'rgba(238, 242, 248, 0.55)',
               }}
             >
               · {readTime}
@@ -91,7 +91,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             style={{
               fontFamily: 'monospace',
               fontSize: 22,
-              color: 'rgba(23, 36, 29, 0.6)',
+              color: 'rgba(238, 242, 248, 0.6)',
             }}
           >
             www.isjuandev.com/blog
@@ -113,7 +113,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               fontWeight: 800,
               letterSpacing: '-0.03em',
               lineHeight: 1.15,
-              color: '#17241D',
+              color: '#EEF2F8',
             }}
           >
             {title}
@@ -122,7 +122,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             <div
               style={{
                 fontSize: 22,
-                color: 'rgba(23, 36, 29, 0.7)',
+                color: 'rgba(238, 242, 248, 0.7)',
                 lineHeight: 1.4,
                 maxHeight: 64,
                 overflow: 'hidden',
@@ -141,7 +141,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             justifyContent: 'space-between',
             width: '100%',
             paddingTop: 24,
-            borderTop: '1px solid rgba(23, 36, 29, 0.1)',
+            borderTop: '1px solid rgba(238, 242, 248, 0.1)',
           }}
         >
           <div
@@ -156,23 +156,23 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                 width: 44,
                 height: 44,
                 borderRadius: '50%',
-                background: '#EEF3EC',
-                border: '2px solid #0B7A53',
+                background: '#111B2E',
+                border: '2px solid #7CC4FF',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontWeight: 700,
                 fontSize: 18,
-                color: '#0B7A53',
+                color: '#7CC4FF',
               }}
             >
               JD
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: 18, fontWeight: 700, color: '#17241D' }}>
+              <span style={{ fontSize: 18, fontWeight: 700, color: '#EEF2F8' }}>
                 Juan Diego García
               </span>
-              <span style={{ fontSize: 14, color: 'rgba(23, 36, 29, 0.55)' }}>
+              <span style={{ fontSize: 14, color: 'rgba(238, 242, 248, 0.55)' }}>
                 IsJuanDev · Consultor de Software & IA
               </span>
             </div>
@@ -190,10 +190,10 @@ export default async function Image({ params }: { params: Promise<{ slug: string
                 style={{
                   padding: '6px 14px',
                   borderRadius: 6,
-                  background: 'rgba(23, 36, 29, 0.05)',
-                  border: '1px solid rgba(23, 36, 29, 0.1)',
+                  background: 'rgba(238, 242, 248, 0.05)',
+                  border: '1px solid rgba(238, 242, 248, 0.1)',
                   fontSize: 15,
-                  color: 'rgba(23, 36, 29, 0.8)',
+                  color: 'rgba(238, 242, 248, 0.8)',
                   fontFamily: 'monospace',
                 }}
               >

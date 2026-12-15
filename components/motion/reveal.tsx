@@ -3,14 +3,20 @@ import type { ReactNode } from 'react'
 interface RevealProps {
   children: ReactNode
   className?: string
-  /** Se conserva por compatibilidad; la identidad 2027 no anima entradas por sección (ver design.md). */
+  /** Se conserva por compatibilidad: ya no hay entradas animadas por sección (ver design.md). */
   delay?: number
+  y?: number
+  id?: string
 }
 
 /**
- * Antes animaba la entrada de cada bloque al hacer scroll. La identidad nueva reserva el
- * movimiento para un solo momento (el chat del hero), así que ahora solo agrupa el contenido.
+ * Agrupa contenido. Antes animaba la entrada de cada bloque al hacer scroll; se quitó porque
+ * ese fundido en cada sección es el gesto más genérico de una página hecha en serie.
  */
-export function Reveal({ children, className }: RevealProps) {
-  return <div className={className}>{children}</div>
+export function Reveal({ children, className, id }: RevealProps) {
+  return (
+    <div id={id} className={className}>
+      {children}
+    </div>
+  )
 }

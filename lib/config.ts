@@ -1,5 +1,3 @@
-import { MAIN_PLANS, CUSTOM_SYSTEM } from '@/lib/data/pricing'
-
 export const SITE_CONFIG = {
   name: 'Juan Diego (IsJuanDev)',
   role: 'Consultor de Automatizaciones IA & Desarrollador Web FullStack',
@@ -19,13 +17,6 @@ export const SITE_CONFIG = {
     kick: 'https://kick.com/isjuandev',
     tiktok: 'https://tiktok.com/@isjuandev',
     instagram: 'https://instagram.com/isjuandev',
-  },
-  pricing: {
-    webExpress: MAIN_PLANS[0].priceDisplay,
-    webSprint: MAIN_PLANS[1].priceDisplay,
-    whatsappBot: MAIN_PLANS[2].priceDisplay,
-    growthPack: MAIN_PLANS[3].priceDisplay,
-    customSystem: CUSTOM_SYSTEM.priceDisplay,
   }
 }
 

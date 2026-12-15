@@ -13,6 +13,7 @@ body {
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   overflow-x: hidden;
 }
@@ -41,44 +42,47 @@ button:focus-visible {
 
 @layer base {
   :root {
-    /* Identidad 2027 — cálida y cercana. Ver design.md */
-    --background: 40 100% 99%;        /* Papel #FFFDF9 */
-    --foreground: 145 22% 12%;        /* Tinta #17241D */
+    --font-body: var(--font-sans-base);
+    --font-display: var(--font-sans-base);
 
-    --card: 107 18% 94%;              /* Salvia #EEF3EC */
-    --card-foreground: 145 22% 12%;
-    --surface-2: 107 16% 90%;         /* Salvia un tono más profundo */
-    --popover: 40 100% 99%;
-    --popover-foreground: 145 22% 12%;
+    /* Identidad 2027 · Noche azul — modo oscuro único. Ver design.md */
+    --background: 222 49% 9%;         /* Noche #0B1220 */
+    --foreground: 216 44% 95%;        /* Nube #EEF2F8 */
 
-    /* Verde respuesta — todas las acciones (van a WhatsApp) */
-    --primary: 158 83% 26%;           /* #0B7A53 */
-    --primary-foreground: 40 100% 99%;
+    --card: 219 46% 12%;              /* Superficie #111B2E */
+    --card-foreground: 216 44% 95%;
+    --surface-2: 219 43% 17%;         /* Superficie 2 #18253D */
+    --popover: 219 46% 12%;
+    --popover-foreground: 216 44% 95%;
 
-    /* Mango — bandas e insignias; nunca como color de texto */
-    --secondary: 41 100% 62%;         /* #FFC23D */
-    --secondary-foreground: 145 22% 12%;
+    /* Celeste — la acción principal (CTA). Texto Noche encima */
+    --primary: 207 100% 74%;          /* #7CC4FF */
+    --primary-foreground: 222 49% 9%;
 
-    --accent: 107 18% 90%;
-    --accent-foreground: 145 22% 12%;
+    /* Azul — todo lo que es conversación, checks y estados */
+    --secondary: 217 91% 60%;         /* #3B82F6 */
+    --secondary-foreground: 222 49% 9%;
 
-    --muted: 107 18% 94%;
-    --muted-foreground: 144 10% 34%;  /* #4E5F55 */
+    --accent: 219 43% 17%;
+    --accent-foreground: 216 44% 95%;
 
-    --destructive: 2 70% 45%;
-    --destructive-foreground: 40 100% 99%;
+    --muted: 219 43% 17%;
+    --muted-foreground: 216 23% 71%;  /* #A3B1C6 */
 
-    --border: 110 14% 86%;            /* #D7E0D5 */
-    --input: 110 14% 80%;
-    --ring: 158 83% 26%;
+    --destructive: 2 75% 60%;
+    --destructive-foreground: 216 44% 95%;
 
-    --bubble: 99 72% 87%;             /* Burbuja #D9F5C9 */
+    --border: 219 37% 22%;            /* #23324D */
+    --input: 219 37% 26%;
+    --ring: 207 100% 74%;
 
-    --chart-1: 158 83% 26%;
-    --chart-2: 41 100% 62%;
-    --chart-3: 158 40% 45%;
-    --chart-4: 30 85% 55%;
-    --chart-5: 145 22% 30%;
+    --bubble: 218 56% 27%;            /* Burbuja #1E3A6B */
+
+    --chart-1: 207 100% 74%;
+    --chart-2: 217 91% 60%;
+    --chart-3: 217 60% 42%;
+    --chart-4: 190 80% 60%;
+    --chart-5: 216 23% 71%;
 
     --radius: 1.25rem;
   }
@@ -116,11 +120,10 @@ button:focus-visible {
 
   .section-title {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 600;
     font-size: clamp(2rem, 4.6vw, 3.5rem);
     line-height: 1.04;
     letter-spacing: -0.025em;
-    font-variation-settings: 'wdth' 92;
     margin: 0 0 20px;
     text-wrap: balance;
   }
@@ -323,7 +326,7 @@ button:focus-visible {
     line-height: 1.1;
     letter-spacing: -0.03em;
     color: hsl(var(--primary));
-    font-weight: 800;
+    font-weight: 600;
   }
 
   /* Bento */
@@ -1009,5 +1012,11 @@ button:focus-visible {
   .animate-pulse,
   .animate-bounce {
     animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

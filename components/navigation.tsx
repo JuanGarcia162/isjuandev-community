@@ -13,27 +13,28 @@ export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const pathname = usePathname()
 
-  // Exactamente 3 enlaces principales en el header
   const primaryNavLinks = [
-    { href: '/#servicios', label: 'Precios' },
-    { href: '/#auditoria', label: 'Auditoría gratis' },
+    { href: '/#solucion', label: 'Servicios' },
+    { href: '/#precios', label: 'Precios' },
+    { href: '/blog', label: 'Blog' },
     { href: '/about', label: 'Sobre mí' },
   ]
 
-  // Enlaces del ecosistema para el menú móvil
+  // Páginas de servicio, solo en el menú móvil
   const ecosystemLinks = [
-    { href: '/projects', label: 'Proyectos' },
-    { href: '/blog', label: 'Blog' },
-    { href: '/tips', label: 'Tips' },
+    { href: '/servicios/paginas-web', label: 'Páginas web' },
+    { href: '/servicios/asistente-whatsapp-ia', label: 'Asistente de WhatsApp' },
+    { href: '/#auditoria', label: 'Auditoría gratis' },
   ]
 
   const isActive = (href: string) => {
+    if (href.startsWith('/#')) return false
     if (href === '/') return pathname === '/'
     return pathname.startsWith(href)
   }
 
   return (
-    <header className="sticky top-0 z-30 bg-background/90 backdrop-blur-md border-b border-border/70">
+    <header className="sticky top-0 z-30 bg-background border-b border-border">
       <div className="container mx-auto px-7">
         <div className="flex items-center justify-between h-[64px]">
           <Link href="/" className="inline-flex items-center min-h-11">
@@ -117,7 +118,7 @@ export function Navigation() {
 
             {/* Ecosistema */}
             <div className="flex flex-col gap-2.5 pt-4 border-t border-border/50">
-              <span className="text-sm text-muted-foreground font-medium">Más contenido</span>
+              <span className="text-sm text-muted-foreground font-medium">Servicios</span>
               {ecosystemLinks.map((link) => (
                 <Link
                   key={link.href}

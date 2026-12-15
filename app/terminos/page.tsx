@@ -32,7 +32,7 @@ export default function TerminosPage() {
         </Link>
 
         {/* Banner de Aviso de Revisión Legal */}
-        <div className="p-4 sm:p-5 rounded-xl border border-secondary bg-secondary/25 text-foreground text-xs sm:text-sm leading-relaxed mb-10 flex items-start gap-3">
+        <div className="p-4 sm:p-5 rounded-xl border border-primary/40 bg-primary/10 text-foreground text-xs sm:text-sm leading-relaxed mb-10 flex items-start gap-3">
           <AlertTriangle className="h-5 w-5 shrink-0 text-foreground mt-0.5" />
           <div>
             <strong className="font-semibold block text-foreground mb-1">
@@ -73,19 +73,19 @@ export default function TerminosPage() {
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
-                <strong className="text-foreground">Web Express:</strong> Pago del 100% por adelantado al iniciar el sprint (entrega en 2 a 3 días hábiles).
+                <strong className="text-foreground">Paquete Arranque:</strong> Pago del 100% por adelantado al iniciar el sprint (entrega en 2 a 3 días hábiles).
               </li>
               <li>
-                <strong className="text-foreground">Webs en modalidad compra o suscripción:</strong> Web Express y Tu Nueva Web pueden contratarse en compra (pago único; incluye dominio .com registrado a nombre del cliente y hosting durante el primer año; desde el segundo año, su renovación se cubre con el plan Esencial, opcional y sin permanencia) o en suscripción (instalación reducida de $290.000 COP o $690.000 COP, respectivamente, más el plan Esencial obligatorio, que incluye hosting y el dominio .com). En suscripción, la web y su hosting permanecen bajo administración de IsJuanDev hasta que el cliente ejerza la opción de compra.
+                <strong className="text-foreground">Webs en pago único o modalidad mensual:</strong> El paquete Arranque, el paquete Crecimiento y la web completa pueden contratarse en pago único (incluye dominio .com registrado a nombre del cliente y hosting durante el primer año; desde el segundo año, su renovación se cubre con el plan mensual correspondiente) o en modalidad mensual (pago inicial reducido más una mensualidad obligatoria que incluye hosting y el dominio .com; en el paquete Crecimiento, la mensualidad incluye además el plan Crecimiento). En modalidad mensual, la web y su hosting permanecen bajo administración de IsJuanDev hasta que el cliente ejerza la opción de compra. Los valores vigentes son los publicados en la página de precios.
               </li>
               <li>
-                <strong className="text-foreground">Opción de compra:</strong> En una web por suscripción, la titularidad pasa al cliente cuando la suma de la instalación y las mensualidades pagadas alcanza el precio de la modalidad compra del plan contratado. El cliente puede adelantarla en cualquier momento pagando la diferencia.
+                <strong className="text-foreground">Opción de compra:</strong> En una web en modalidad mensual, la titularidad pasa al cliente cuando la suma del pago inicial y las mensualidades pagadas alcanza el precio de pago único del paquete contratado. El cliente puede adelantarla en cualquier momento pagando la diferencia.
               </li>
               <li>
-                <strong className="text-foreground">Tu Nueva Web, instalación del Asistente WhatsApp y Pack Crecimiento:</strong> Esquema 50/50 (50% de anticipo para reserva de sprint y comienzo de arquitectura; 50% restante contra entrega y verificación en producción).
+                <strong className="text-foreground">Paquete Crecimiento, paquete Asistente y web completa:</strong> Esquema 50/50 (50% de anticipo para reserva de sprint y comienzo de arquitectura; 50% restante contra entrega y verificación en producción).
               </li>
               <li>
-                <strong className="text-foreground">Planes mensuales (Esencial, Crecimiento y Pro):</strong> Suscripciones mensuales. El Asistente de WhatsApp, la web por suscripción y el plan Pro tienen una permanencia mínima de 3 meses desde la entrega o el inicio del plan; el plan Esencial contratado como complemento de una web comprada no tiene permanencia. El plan Crecimiento está incluido con el Asistente de WhatsApp desde su entrega; en el Pack Crecimiento los dos primeros meses van incluidos y se cobra desde el tercer mes, con lo que se completa la permanencia mínima. Cumplida la permanencia, el cliente puede cancelar notificando antes de su siguiente ciclo. El pago anual equivale a 10 meses de 12.
+                <strong className="text-foreground">Planes mensuales (Esencial, Crecimiento y Pro):</strong> Suscripciones mensuales. El asistente de WhatsApp, las webs en modalidad mensual y el plan Pro tienen una permanencia mínima de 3 meses desde la entrega o el inicio del plan; el plan Esencial contratado como complemento de una web en pago único no tiene permanencia. El plan Crecimiento acompaña al paquete Asistente desde su entrega; en el paquete Crecimiento en pago único los dos primeros meses van incluidos y se cobra desde el tercer mes, con lo que se completa la permanencia mínima. Cumplida la permanencia, el cliente puede cancelar notificando antes de su siguiente ciclo. El pago anual equivale a 10 meses de 12.
               </li>
               <li>
                 <strong className="text-foreground">Medios de pago:</strong> Los pagos se realizan por transferencia bancaria o mediante un enlace de pago enviado por IsJuanDev. Las mensualidades no se debitan de forma automática: cada mes se pagan con una transferencia o con el enlace de pago que IsJuanDev envía al cliente.
@@ -145,7 +145,7 @@ export default function TerminosPage() {
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>Costos de consumo de la API oficial de WhatsApp (Meta / Cloud API / BSP).</li>
-              <li>Registro y renovación de dominios de internet, salvo cuando estén incluidos en el plan contratado: Web Express en compra (primer año), Tu Nueva Web (primer año) y las webs por suscripción (mientras esté vigente el plan Esencial). El dominio se registra a nombre del cliente.</li>
+              <li>Registro y renovación de dominios de internet, salvo cuando estén incluidos en el plan contratado: webs en pago único (primer año) y webs en modalidad mensual (mientras esté vigente la mensualidad). El dominio se registra a nombre del cliente.</li>
               <li>Consumos directos de tokens o saldo en plataformas de modelos de lenguaje (OpenAI, DeepSeek, Anthropic) cuando el cliente no cuente con el plan Crecimiento o Pro, que los cubre dentro de un uso razonable.</li>
             </ul>
           </section>

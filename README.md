@@ -13,21 +13,20 @@ El sitio funciona como embudo de ventas: presenta la oferta (páginas web y asis
 
 ## 🧩 Qué ofrece el sitio
 
-Modelo **instalación + mensualidad**: cada servicio tiene un pago de instalación y una mensualidad.
+Tres paquetes con selector **Pago único / Mensual** (la modalidad mensual solo aplica a los paquetes con web; tiene opción de compra al completar el precio de pago único).
 
-| Plan | Instalación (COP) | Mensualidad (COP) | Plazo | Pago instalación |
+| Paquete | Pago único (COP) | Mensual (COP) | Plazo | Pago inicial |
 |---|---|---|---|---|
-| Web Express — compra | $750.000 (incluye dominio .com y hosting el 1.er año) | Esencial $69.000 opcional | 2–3 días | 100% por adelantado |
-| Web Express — suscripción | $290.000 | Esencial $69.000 obligatorio (hosting + dominio) | 2–3 días | 100% por adelantado |
-| Tu Nueva Web para Vender — compra | $1.450.000 | Esencial $69.000 opcional | 5–7 días | 50% / 50% |
-| Tu Nueva Web para Vender — suscripción | $690.000 | Esencial $69.000 obligatorio (hosting + dominio) | 5–7 días | 50% / 50% |
-| Asistente Automático de WhatsApp | $490.000 | Crecimiento $149.000 | 3–5 días | 50% / 50% |
-| Pack Crecimiento Completo (web + asistente) | $1.990.000 | Crecimiento $149.000 desde el mes 3 | 7 días | 50% / 50% |
-| Sistemas a Medida & CRM (n8n, Wompi, PSE, Stripe) | desde $2.800.000 | — | cotización cerrada | — |
+| Arranque (página única) | $850.000 + Esencial $79.000 opcional | $290.000 + $79.000/mes | 2–3 días | 100% por adelantado |
+| Crecimiento (web + asistente) | $2.290.000 + Crecimiento $169.000 desde el mes 3 | $990.000 + $259.000/mes | 7 días | 50% / 50% |
+| Asistente de WhatsApp | $590.000 + Crecimiento $169.000/mes | — | 3–5 días | 50% / 50% |
+| Web completa | $1.650.000 | $790.000 + $79.000/mes | 5–7 días | 50% / 50% |
+| Sistemas a medida y CRM | desde $3.200.000 | — | cotización cerrada | — |
+| Auditoría de procesos | $200.000 (descontable) | — | — | — |
 
-Planes mensuales: **Esencial** $69.000, **Crecimiento** $149.000, **Pro** $349.000 (anual = 10 de 12 meses). El asistente, la web por suscripción y Pro tienen **permanencia mínima de 3 meses**; después, mes a mes. La web por suscripción tiene **opción de compra**: pasa a ser del cliente cuando lo pagado alcanza el precio de compra. El cobro es en COP; el USD es solo referencial (tasa 3.300 COP/USD).
+Planes mensuales: **Esencial** $79.000, **Crecimiento** $169.000, **Pro** $390.000 (anual = 10 de 12 meses). Permanencia mínima de 3 meses en asistente, webs mensuales y Pro. El cobro es en COP; el USD es solo referencial (tasa 3.300 COP/USD).
 
-> Fuente única de precios: `lib/data/pricing.ts`. La home, el JSON-LD y `public/llms.txt` deben mantenerse alineados con ese archivo.
+> Fuente única de precios: `lib/data/pricing.ts`. La home, las páginas `/servicios/*`, las FAQ, el formulario de contacto y el JSON-LD lo leen directamente; `public/llms.txt`, `app/terminos` y esta tabla se actualizan a mano.
 
 ---
 

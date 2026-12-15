@@ -32,7 +32,7 @@ export default function PrivacidadPage() {
         </Link>
 
         {/* Banner de Aviso de Revisión Legal */}
-        <div className="p-4 sm:p-5 rounded-xl border border-secondary bg-secondary/25 text-foreground text-xs sm:text-sm leading-relaxed mb-10 flex items-start gap-3">
+        <div className="p-4 sm:p-5 rounded-xl border border-primary/40 bg-primary/10 text-foreground text-xs sm:text-sm leading-relaxed mb-10 flex items-start gap-3">
           <AlertTriangle className="h-5 w-5 shrink-0 text-foreground mt-0.5" />
           <div>
             <strong className="font-semibold block text-foreground mb-1">

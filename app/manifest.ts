@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Desarrollo web de alta conversión y automatizaciones con IA para negocios que buscan escalar sin perder ventas.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#FFFDF9',
-    theme_color: '#0B7A53',
+    background_color: '#0B1220',
+    theme_color: '#0B1220',
     icons: [
       {
         src: '/icon.ico',

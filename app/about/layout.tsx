@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Sobre mí',
-  description: 'Conoce a Juan Diego García (IsJuanDev): Consultor de Automatizaciones con IA y Desarrollador Web FullStack. Trayectoria, stack técnico y enfoque en software que genera ventas reales.',
+  title: 'Sobre mí: Juan Diego García, desarrollador web',
+  description: 'Soy Juan Diego García (IsJuanDev), desarrollador en Colombia con más de 8 años de experiencia. Hago webs y asistentes de WhatsApp para negocios pequeños.',
   openGraph: {
     type: 'profile',
-    title: 'Sobre mí | Juan Diego (IsJuanDev)',
-    description: 'Consultor de Automatizaciones con IA & Desarrollador Web FullStack enfocado en soluciones digitales de alto impacto.',
+    title: 'Sobre mí: Juan Diego García, desarrollador web | IsJuanDev',
+    description: 'Soy Juan Diego García (IsJuanDev), desarrollador en Colombia con más de 8 años de experiencia. Hago webs y asistentes de WhatsApp para negocios pequeños.',
     url: '/about',
     images: [
       {
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sobre mí | Juan Diego (IsJuanDev)',
-    description: 'Consultor de Automatizaciones con IA & Desarrollador Web FullStack enfocado en soluciones digitales de alto impacto.',
+    title: 'Sobre mí: Juan Diego García, desarrollador web | IsJuanDev',
+    description: 'Soy Juan Diego García (IsJuanDev), desarrollador en Colombia con más de 8 años de experiencia. Hago webs y asistentes de WhatsApp para negocios pequeños.',
     images: ['/opengraph-image'],
   },
   alternates: {

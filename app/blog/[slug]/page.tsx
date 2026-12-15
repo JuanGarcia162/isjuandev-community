@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { Navigation } from '@/components/navigation'
 import { Button } from '@/components/ui/button'
 import { blogPosts, formatDate } from '@/lib/data/content'
+import { WhatsAppCta, AUDIT_MESSAGE } from '@/components/whatsapp-cta'
 import { ArrowLeft, Clock, Calendar } from 'lucide-react'
 
 type Props = {
@@ -116,7 +117,7 @@ export default async function BlogPostPage({ params }: Props) {
 
           <span className="inline-block rounded-full bg-card px-3 py-1 text-sm font-semibold">{post.category}</span>
 
-          <h1 className="mt-5 mb-6 font-display font-extrabold tracking-[-0.03em] text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.05] text-balance">
+          <h1 className="mt-5 mb-6 font-display font-semibold tracking-[-0.03em] text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.05] text-balance">
             {post.title}
           </h1>
 
@@ -141,10 +142,38 @@ export default async function BlogPostPage({ params }: Props) {
       <article className="px-4 pb-24">
         <div className="container mx-auto max-w-3xl">
           <div className="max-w-[68ch] space-y-6 text-lg sm:text-[1.2rem] leading-[1.75] text-foreground/90">
-            {paragraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
+            {paragraphs.map((paragraph, index) =>
+              paragraph.startsWith('## ') ? (
+                <h2 key={index} className="pt-6 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                  {paragraph.slice(3)}
+                </h2>
+              ) : (
+                <p key={index}>
+                  {paragraph.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+                    part.startsWith('**') ? (
+                      <strong key={i} className="font-semibold text-foreground">
+                        {part.slice(2, -2)}
+                      </strong>
+                    ) : (
+                      part
+                    )
+                  )}
+                </p>
+              )
+            )}
           </div>
+
+          {post.category === 'Para tu negocio' && (
+            <div className="mt-14 rounded-[24px] bg-primary p-8 text-primary-foreground">
+              <p className="font-display text-2xl font-semibold tracking-tight">¿Quieres que revise tu caso?</p>
+              <p className="mt-2 text-primary-foreground/80">
+                Mándame el enlace de tu web o tu Instagram y te grabo un video de 90 segundos con lo que cambiaría primero.
+              </p>
+              <WhatsAppCta message={AUDIT_MESSAGE} tone="ink" className="mt-6">
+                Pedir mi auditoría gratis
+              </WhatsAppCta>
+            </div>
+          )}
 
           {/* Footer */}
           <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

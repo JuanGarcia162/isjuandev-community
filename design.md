@@ -1,6 +1,6 @@
-# Sistema de diseño — IsJuanDev (identidad 2027)
+# Sistema de diseño — IsJuanDev (identidad 2027 · Noche azul)
 
-> Reemplaza la identidad oscura cyan/dorado ("tech/dev"). `rebranding-propuesta.md` queda como histórico.
+> Versión oscura única de la identidad 2027 (diciembre 2026). No hay tema claro. `rebranding-propuesta.md` queda como histórico.
 > Hecho con la skill `frontend-design` (`.claude/skills/frontend-design`).
 
 ## Brief
@@ -12,58 +12,73 @@
 
 ## Idea central
 
-El momento más característico del mundo del cliente: **son las 9:41 pm, el negocio está cerrado y entra un mensaje de un cliente**. El hero cuenta esa escena: el titular plantea la hora y el chat la resuelve en vivo (única animación orquestada de la página). Todo lo demás es tranquilo y ordenado.
+El momento más característico del mundo del cliente: **son las 9:41 p. m., el negocio está cerrado y entra un mensaje**. El modo oscuro refuerza esa escena nocturna. El hero la plantea, la sección "El costo de no responder" la cuenta con scroll (te escriben → nadie responde → le escribió a otro → o le responde tu asistente) y el cierre la retoma.
 
 ## Color
 
 | Nombre | Hex | Token | Uso |
 |---|---|---|---|
-| Papel | `#FFFDF9` | `--background` | Fondo principal |
-| Salvia | `#EEF3EC` | `--card` / `--muted` | Secciones alternas, tarjetas |
-| Tinta | `#17241D` | `--foreground` | Texto. Verde casi negro, no `#111` |
-| Verde respuesta | `#0B7A53` | `--primary` | Acciones (todas van a WhatsApp), enlaces, foco |
-| Mango | `#FFC23D` | `--secondary` | Banda de la auditoría, insignias. Siempre con texto Tinta encima, nunca como color de texto |
-| Burbuja | `#D9F5C9` | `--bubble` | Mensajes del asistente en el chat |
+| Noche | `#0B1220` | `--background` | Fondo. Azul marino casi negro, nunca `#000` |
+| Superficie | `#111B2E` | `--card` | Tarjetas y secciones alternas |
+| Superficie 2 | `#18253D` | `--surface-2` | Elementos sobre tarjetas, mensajes del cliente |
+| Nube | `#EEF2F8` | `--foreground` | Texto principal, blanco azulado |
+| Texto secundario | `#A3B1C6` | `--muted-foreground` | |
+| Borde | `#23324D` | `--border` | |
+| Celeste | `#7CC4FF` | `--primary` | La acción principal (CTA), cifras, foco. Texto Noche encima |
+| Azul | `#3B82F6` | `--secondary` | Todo lo que es conversación: checks, "en línea", botón flotante, logo |
+| Burbuja | `#1E3A6B` | `--bubble` | Mensajes del asistente |
 
-Texto secundario `#4E5F55`, bordes `#D7E0D5`. Contraste: Verde sobre Papel ≈5.2:1, Tinta sobre Mango ≈10:1.
+Contraste: Nube sobre Noche ≈17:1, Celeste sobre Noche ≈10:1, Noche sobre Azul ≈5:1, texto secundario sobre Noche ≈8:1.
+
+## Movimiento
+
+Un solo momento orquestado al cargar: el chat del hero. Una sección con scroll: "El costo de no responder" (celular fijo en escritorio, lista en móvil). El resto del movimiento solo responde a una acción: el selector de precios (`AnimatedPrice`) y el acordeón de la FAQ. Todo respeta "reducir movimiento" vía `MotionProvider`.
+
+`Reveal` ya no anima: se conserva como contenedor para no tocar las páginas internas.
+
+## Qué evitamos (aspecto "hecho por IA")
+
+- Fundido hacia arriba en cada sección, titulares palabra por palabra, cifras que cuentan, cintas infinitas.
+- Halos de color, rejillas de fondo, brillos que siguen al cursor, sombras de color, desenfoque en la barra de navegación.
+- Etiquetas encima de cada título y una palabra del titular en otro color.
+- Bento con gráficos o calendarios falsos; tarjetas iguales para todo. Las tarjetas solo se usan donde hay que comparar (precios).
+- Separadores con punto medio ("A · B") y flechas añadidas a enlaces.
 
 ## Tipografía
 
-- **Bricolage Grotesque** (titulares, 700–800, tracking −0.02em): grotesca con trazos de pincel y ink-traps; recuerda los letreros pintados a mano de los negocios de barrio sin caer en lo rústico.
-- **Figtree** (texto, 400–600): redonda y amable, muy legible en celular.
+- **Instrument Sans** para todo (titulares y texto), una sola familia. Neogrotesca sobria de trazos rectos: se ve profesional sin ser fría. Reemplazó a Bricolage Grotesque + Figtree, que se leían demasiado informales.
+- Titulares en 600 (seminegrita), tracking −0.025em en los grandes; texto en 400. La familia llega hasta 700, así que no se usa 800.
 - Spline Sans Mono solo para bloques de código del blog/tips.
 - Escala: 16 · 18 · 22 · 28 · 40 · 56/72 (hero). Líneas de texto ≤ 70 caracteres.
 
 ## Forma
 
 - Botones en píldora (como un chat), tarjetas a 20 px, el chat a 28 px: el radio comunica jerarquía.
-- Sin sombras grises genéricas; las tarjetas se separan por color (Salvia sobre Papel), no por sombra.
+- Las tarjetas se separan por superficie y borde; los halos de color (celeste o azul) se reservan para el paquete recomendado, el chat y el celular.
 - Sin etiquetas en mayúsculas, sin "eyebrows" sobre cada título, sin flechas añadidas al texto de botones.
 - Numeración solo donde hay secuencia real: los días del proceso y los pasos de la auditoría.
 
-## Layout (alineado a la izquierda)
+## Layout de la home
 
 ```
-[nav: marca · Precios · Auditoría · Sobre mí ············ (Escríbeme por WhatsApp)]
-
-HERO  ┌──────────────────────────┐  ┌──────────────┐
-      │ Son las 9:41 pm y un     │  │  chat vivo   │
-      │ cliente te escribe.      │  │  (anima 1 vez)│
-      │ ¿Quién le responde?      │  │              │
-      │ [Pedir auditoría gratis] │  └──────────────┘
-      └──────────────────────────┘
-AUDITORÍA (banda Mango) — 3 pasos reales: envías link → grabo → recibes en 24 h
-PRECIOS — planes (carrusel en móvil, 3 columnas en escritorio)
-MENSUALIDAD — Esencial / Crecimiento
+[nav: IsJuanDev (solo texto) · Servicios · Precios · Blog · Sobre mí ······ Contacto (Escríbeme)]
+HERO — titular + chat vivo
+EL COSTO DE NO RESPONDER — scroll con celular fijo (4 escenas)
+LO QUE HAGO — dos columnas: la web y el asistente
+AUDITORÍA GRATIS — banda Celeste, 3 pasos
+PRECIOS — selector Pago único/Mensual, 3 paquetes, comparativa, mensualidades, algo más grande
 PROCESO — Día 1 / Días 2–5 / Días 6–7
-SOBRE MÍ — foto de Juan + 3 compromisos
-ALGO MÁS GRANDE — lista compacta
-FAQ
-CIERRE — titular grande + CTA WhatsApp
+SOBRE MÍ — foto + 3 hechos
+TESTIMONIOS — solo si hay testimonios reales
+FAQ — acordeón
+CIERRE — titular grande + CTA
 ```
+
+Cada sección vive en `components/sections/*`. Los precios salen solo de `lib/data/pricing.ts`.
 
 ## Revisión contra el brief (antes de construir)
 
 - Primer plan: fondo crema + acento terracota + serif display. **Descartado**: es la estética "por defecto" de páginas generadas y no dice nada de WhatsApp ni de pymes. Se cambió a Papel casi blanco + Verde respuesta + Mango, que salen del propio mundo del cliente (WhatsApp, letreros de barrio).
 - Primer hero: número grande + estadísticas. **Descartado**: no tenemos cifras reales que mostrar. Se cambió a la escena de las 9:41 pm, que es verdad para cualquier negocio.
-- Animaciones de entrada por sección: **eliminadas** en la home; solo el chat del hero se anima, y respeta `prefers-reduced-motion`.
+- Animaciones de entrada por sección: eliminadas en la versión clara y **recuperadas en Noche** a pedido del cliente, con un sistema único (`components/motion`) y respetando `prefers-reduced-motion`.
+- Modo oscuro: se evitó el típico "negro + verde ácido" usando Mango como acción y un fondo con tinte verde, no negro puro.

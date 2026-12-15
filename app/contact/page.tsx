@@ -16,6 +16,20 @@ import {
 } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/platform-icons'
 import { SITE_CONFIG } from '@/lib/config'
+import { PACKAGES, WEB_COMPLETA, CUSTOM_SYSTEM, formatCopShort, getTier } from '@/lib/data/pricing'
+
+const SERVICE_OPTIONS = [
+  ...[...PACKAGES]
+    .sort((a, b) => Number(b.highlight) - Number(a.highlight))
+    .map((p) => {
+      const monthly = p.oneTime.monthlyCop ? ` + ${formatCopShort(p.oneTime.monthlyCop)}/mes` : ''
+      return `Paquete ${p.name} (${formatCopShort(p.oneTime.setupCop)}${p.id === 'arranque' ? '' : monthly})${p.highlight ? ', recomendado' : ''}`
+    }),
+  `${WEB_COMPLETA.title} (${formatCopShort(WEB_COMPLETA.oneTimeCop)})`,
+  `Plan mensual Pro (${formatCopShort(getTier('pro').priceCop)}/mes)`,
+  `${CUSTOM_SYSTEM.title} (desde ${formatCopShort(CUSTOM_SYSTEM.priceCop)})`,
+  'Solo la auditoría gratis en video (90 s)',
+]
 
 export default function ContactPage() {
   const [formSubmitted, setFormSubmitted] = useState(false)
@@ -24,7 +38,7 @@ export default function ContactPage() {
     email: '',
     phone: '',
     website: '',
-    service: 'Pack Crecimiento Completo: Web + Asistente WhatsApp ($1.990.000 COP / ~$603 USD ref.)',
+    service: SERVICE_OPTIONS[0],
     message: ''
   })
 
@@ -146,12 +160,11 @@ export default function ContactPage() {
                           value={formData.service}
                           onChange={(e) => setFormData({...formData, service: e.target.value})}
                         >
-                          <option value="Pack Crecimiento Completo: Web + Asistente WhatsApp ($1.990.000 COP / ~$603 USD ref.)">Pack Crecimiento Completo: Web + Asistente WhatsApp ($1.990.000 COP / ~$603 USD ref.) [Recomendado]</option>
-                          <option value="Web Express (Desde $290.000 COP + $69.000 COP/mes)">Web Express (Desde $290.000 COP + $69.000 COP/mes)</option>
-                          <option value="Tu Nueva Web para Vender (Desde $690.000 COP + $69.000 COP/mes)">Tu Nueva Web para Vender (Desde $690.000 COP + $69.000 COP/mes)</option>
-                          <option value="Asistente Automático de WhatsApp (Instalación $490.000 COP / ~$148 USD ref. + $149.000 COP/mes)">Asistente Automático de WhatsApp (Instalación $490.000 COP / ~$148 USD ref. + $149.000 COP/mes)</option>
-                          <option value="Sistema a Medida / Pasarelas / CRM (Desde $2.800.000 COP / ~$848 USD ref.)">Sistema a Medida / Pasarelas / CRM (Desde $2.800.000 COP / ~$848 USD ref.)</option>
-                          <option value="Auditoría de Proceso Gratuita (90s)">Solo Auditoría de Proceso en Video (90s)</option>
+                          {SERVICE_OPTIONS.map((option) => (
+                            <option key={option} value={option}>
+                              {option}
+                            </option>
+                          ))}
                         </select>
                       </div>
 
@@ -183,24 +196,24 @@ export default function ContactPage() {
             <div className="lg:col-span-5 space-y-6">
               {/* WhatsApp Direct Card */}
               <div>
-                <div className="rounded-[20px] bg-secondary p-7 text-secondary-foreground">
+                <div className="rounded-[20px] bg-primary p-7 text-primary-foreground">
                   <div className="flex items-center gap-3 mb-4">
                     <div>
                       <h3 className="font-display font-bold text-lg text-foreground">
                         ¿Prefieres respuesta inmediata?
                       </h3>
-                      <p className="text-sm text-secondary-foreground/80">
+                      <p className="text-sm text-primary-foreground/80">
                         Escríbeme por WhatsApp, sin formularios
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-secondary-foreground/80 leading-relaxed mb-6">
+                  <p className="text-primary-foreground/80 leading-relaxed mb-6">
                     Si tienes prisa o quieres hacerme una pregunta puntual sobre tu caso, 
                     mi WhatsApp directo es el canal más rápido.
                   </p>
 
-                  <Button size="lg" className="w-full h-auto min-h-[52px] gap-2 bg-foreground hover:bg-foreground/90 text-background rounded-full font-semibold" asChild>
+                  <Button size="lg" className="w-full h-auto min-h-[52px] gap-2 bg-background hover:bg-background/90 text-foreground rounded-full font-semibold" asChild>
                     <a href={SITE_CONFIG.getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
                       <WhatsAppIcon className="h-5 w-5" />
                       Escribirme por WhatsApp
@@ -232,7 +245,7 @@ export default function ContactPage() {
                       <div>
                         <b className="text-foreground block">Pagas 50% al empezar y 50% al final</b>
                         <span className="text-sm text-muted-foreground">
-                          El resto lo pagas cuando todo está funcionando. La Web Express se paga completa al inicio.
+                          El resto lo pagas cuando todo está funcionando. El paquete Arranque se paga completo al inicio.
                         </span>
                       </div>
                     </div>

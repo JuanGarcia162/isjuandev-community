@@ -1,26 +1,21 @@
 import React from "react"
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Figtree, Spline_Sans_Mono } from 'next/font/google'
+import { Instrument_Sans, Spline_Sans_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Footer } from '@/components/footer'
 import { WhatsAppFloat } from '@/components/whatsapp-float'
 import { ChatWidgetNexobite } from '@/components/chat-widget-nexobite'
+import { MotionProvider } from '@/components/motion/motion-provider'
 import { getRootJsonLd, SITE_URL } from '@/lib/schema'
 
 import './globals.css'
 
-const figtree = Figtree({
-  subsets: ['latin'],
+// Una sola familia para titulares y texto: sobria y legible. Ver design.md
+const instrumentSans = Instrument_Sans({
+  subsets: ['latin', 'latin-ext'],
   display: 'swap',
-  variable: '--font-body',
-})
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-display',
-  axes: ['wdth', 'opsz'],
+  variable: '--font-sans-base',
 })
 
 const splineSansMono = Spline_Sans_Mono({ 
@@ -32,10 +27,10 @@ const splineSansMono = Spline_Sans_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Páginas Web y Asistente de WhatsApp con IA | IsJuanDev',
+    default: 'Páginas web y chatbot de WhatsApp con IA para negocios | IsJuanDev',
     template: '%s | IsJuanDev',
   },
-  description: 'Diseño páginas web de alta conversión y configuro tu asistente de WhatsApp con IA. Automatización con IA para captar clientes y escalar tu negocio.',
+  description: 'Webs que hacen que te escriban y asistentes de WhatsApp con IA que responden, cotizan y agendan 24/7 para negocios en Colombia. Precios publicados y auditoría gratis.',
   authors: [{ name: 'Juan Diego García Castaño (IsJuanDev)', url: SITE_URL }],
   creator: 'IsJuanDev',
   publisher: 'IsJuanDev',
@@ -65,14 +60,14 @@ export const metadata: Metadata = {
     siteName: 'IsJuanDev',
     locale: 'es_CO',
     url: SITE_URL,
-    title: 'Páginas Web y Asistente de WhatsApp con IA | IsJuanDev',
-    description: 'Diseño páginas web de alta conversión y configuro tu asistente de WhatsApp con IA. Automatización con IA para captar clientes y escalar tu negocio.',
+    title: 'Páginas web y chatbot de WhatsApp con IA para negocios | IsJuanDev',
+    description: 'Webs que hacen que te escriban y asistentes de WhatsApp con IA que responden, cotizan y agendan 24/7 para negocios en Colombia. Precios publicados y auditoría gratis.',
     images: [
       {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'IsJuanDev — Webs de Alta Conversión y Automatizaciones IA',
+        alt: 'Son las 9:41 p. m. y un cliente te está escribiendo — IsJuanDev',
       },
     ],
   },
@@ -80,8 +75,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@isjuandev',
     creator: '@isjuandev',
-    title: 'Páginas Web y Asistente de WhatsApp con IA | IsJuanDev',
-    description: 'Diseño páginas web de alta conversión y configuro tu asistente de WhatsApp con IA. Automatización con IA para captar clientes y escalar tu negocio.',
+    title: 'Páginas web y chatbot de WhatsApp con IA para negocios | IsJuanDev',
+    description: 'Webs que hacen que te escriban y asistentes de WhatsApp con IA que responden, cotizan y agendan 24/7 para negocios en Colombia. Precios publicados y auditoría gratis.',
     images: ['/opengraph-image'],
   },
   alternates: {
@@ -92,8 +87,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#FFFDF9',
-  colorScheme: 'light',
+  themeColor: '#0B1220',
+  colorScheme: 'dark',
 }
 
 export default function RootLayout({
@@ -104,7 +99,7 @@ export default function RootLayout({
   const jsonLd = getRootJsonLd()
 
   return (
-    <html lang="es-CO" className={`${figtree.variable} ${bricolage.variable} ${splineSansMono.variable}`}>
+    <html lang="es-CO" className={`${instrumentSans.variable} ${splineSansMono.variable}`}>
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"
@@ -134,10 +129,12 @@ export default function RootLayout({
           </>
         )}
         */}
-        <div>
-          {children}
-          <Footer />
-        </div>
+        <MotionProvider>
+          <div>
+            {children}
+            <Footer />
+          </div>
+        </MotionProvider>
         <WhatsAppFloat />
         <ChatWidgetNexobite />
         <Analytics />

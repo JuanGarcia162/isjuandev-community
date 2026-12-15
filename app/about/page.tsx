@@ -94,7 +94,7 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <h1 className="font-display font-extrabold tracking-[-0.035em] text-5xl sm:text-6xl leading-[1.02] [font-variation-settings:'wdth'_88]">
+              <h1 className="font-display font-semibold tracking-[-0.025em] text-5xl sm:text-6xl leading-[1.02]">
                 Soy Juan Diego.
               </h1>
               <p className="mt-4 text-xl font-semibold text-foreground">
@@ -132,7 +132,7 @@ export default function AboutPage() {
             {stats.map((stat) => (
               <div key={stat.label}>
                 <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-display text-5xl font-extrabold tracking-[-0.03em] text-primary">{stat.value}</dd>
+                <dd className="font-display text-5xl font-semibold tracking-[-0.03em] text-primary">{stat.value}</dd>
                 <dd className="mt-1 text-muted-foreground">{stat.label}</dd>
               </div>
             ))}
@@ -198,7 +198,7 @@ export default function AboutPage() {
           <ol className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {timeline.map((item) => (
               <li key={item.year} className="border-t-[3px] border-foreground pt-6">
-                <p className="font-display text-3xl font-extrabold tracking-tight text-primary">{item.year}</p>
+                <p className="font-display text-3xl font-semibold tracking-tight text-primary">{item.year}</p>
                 <h3 className="mt-3 font-display text-lg font-bold leading-snug">{item.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
               </li>

@@ -1,4 +1,4 @@
-import { MAIN_PLANS, CUSTOM_SYSTEM, SUBSCRIPTION_TIERS } from '@/lib/data/pricing'
+import { PACKAGES, CUSTOM_SYSTEM, SUBSCRIPTION_TIERS, WEB_COMPLETA } from '@/lib/data/pricing'
 import { faqs } from '@/lib/data/content'
 
 export const SITE_URL = 'https://www.isjuandev.com'
@@ -10,33 +10,19 @@ export interface StructuredDataGraph {
 
 export function getRootJsonLd(): StructuredDataGraph {
   const servicePlans = [
-    {
-      id: 'service-web-express',
-      name: 'Web Express',
-      serviceType: 'Diseño de páginas web',
-      description: 'Página única de alto impacto basada en una estructura probada para tu nicho. Optimizada para celulares, lista para captar clientes directo a tu WhatsApp y correo.',
-      price: 750000,
-    },
+    ...PACKAGES.map((pkg) => ({
+      id: `service-${pkg.id}`,
+      name: `Paquete ${pkg.name}`,
+      serviceType: pkg.id === 'arranque' ? 'Diseño de páginas web' : pkg.id === 'asistente' ? 'Asistente de WhatsApp con IA' : 'Páginas web y asistente de WhatsApp con IA',
+      description: pkg.description,
+      price: pkg.oneTime.setupCop,
+    })),
     {
       id: 'service-web-completa',
-      name: 'Tu Nueva Web para Vender',
+      name: WEB_COMPLETA.title,
       serviceType: 'Diseño de páginas web',
-      description: 'Diseño una página web moderna y rápida para tu negocio, estructurada para que cualquier persona que entre desde su teléfono entienda tu oferta y te escriba directamente a WhatsApp.',
-      price: 1450000,
-    },
-    {
-      id: 'service-asistente-whatsapp',
-      name: 'Asistente Automático de WhatsApp',
-      serviceType: 'Asistente de WhatsApp con IA',
-      description: 'Automatizo la atención y pre-calificación en tu WhatsApp. Da precios, resuelve dudas frecuentes, agenda citas y transfiere la conversación a tu equipo solo cuando hay un cliente listo para comprar.',
-      price: 490000,
-    },
-    {
-      id: 'service-pack-crecimiento',
-      name: 'Pack Crecimiento Completo',
-      serviceType: 'Páginas web y Asistente de WhatsApp con IA',
-      description: 'La combinación más rentable para tu negocio: una web moderna que atrae clientes desde Google y redes, conectada a un asistente inteligente que responde al instante y agenda citas 24/7.',
-      price: 1990000,
+      description: WEB_COMPLETA.description,
+      price: WEB_COMPLETA.oneTimeCop,
     },
   ]
 
@@ -60,7 +46,7 @@ export function getRootJsonLd(): StructuredDataGraph {
         valueAddedTaxIncluded: true,
       },
       availability: 'https://schema.org/InStock',
-      url: `${SITE_URL}/#servicios`,
+      url: `${SITE_URL}/#precios`,
     },
   }))
 
@@ -117,14 +103,14 @@ export function getRootJsonLd(): StructuredDataGraph {
       '@type': 'OfferCatalog',
       name: 'Servicios de Crecimiento & Automatización Digital',
       itemListElement: [
-        ...MAIN_PLANS.map((plan) => ({
+        ...servicePlans.map((plan) => ({
           '@type': 'Offer',
-          name: plan.title,
+          name: plan.name,
           description: plan.description,
-          price: plan.priceCop,
+          price: plan.price,
           priceCurrency: 'COP',
           availability: 'https://schema.org/InStock',
-          url: `${SITE_URL}/#servicios`,
+          url: `${SITE_URL}/#precios`,
         })),
         {
           '@type': 'Offer',
@@ -133,32 +119,32 @@ export function getRootJsonLd(): StructuredDataGraph {
           price: CUSTOM_SYSTEM.priceCop,
           priceCurrency: 'COP',
           availability: 'https://schema.org/InStock',
-          url: `${SITE_URL}/#servicios`,
+          url: `${SITE_URL}/servicios/sistemas-a-medida`,
         },
-        ...MAIN_PLANS.filter((plan) => plan.subscription).map((plan) => ({
+        ...PACKAGES.filter((pkg) => pkg.subscription).map((pkg) => ({
           '@type': 'Offer',
-          name: `${plan.title} (suscripción)`,
-          description: plan.subscription!.note,
-          price: plan.subscription!.setupCop,
+          name: `Paquete ${pkg.name} (mensual)`,
+          description: pkg.subscription!.terms,
+          price: pkg.subscription!.setupCop,
           priceCurrency: 'COP',
           priceSpecification: [
             {
               '@type': 'UnitPriceSpecification',
-              name: 'Instalación',
-              price: plan.subscription!.setupCop,
+              name: 'Pago inicial',
+              price: pkg.subscription!.setupCop,
               priceCurrency: 'COP',
             },
             {
               '@type': 'UnitPriceSpecification',
               name: 'Mensualidad',
-              price: plan.subscription!.monthlyCop,
+              price: pkg.subscription!.monthlyCop,
               priceCurrency: 'COP',
               billingDuration: 1,
               unitCode: 'MON',
             },
           ],
           availability: 'https://schema.org/InStock',
-          url: `${SITE_URL}/#servicios`,
+          url: `${SITE_URL}/#precios`,
         })),
         ...SUBSCRIPTION_TIERS.map((tier) => ({
           '@type': 'Offer',
@@ -174,7 +160,7 @@ export function getRootJsonLd(): StructuredDataGraph {
             unitCode: 'MON',
           },
           availability: 'https://schema.org/InStock',
-          url: `${SITE_URL}/#mensualidad`,
+          url: `${SITE_URL}/#precios`,
         })),
       ],
     },
