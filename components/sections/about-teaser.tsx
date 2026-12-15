@@ -14,10 +14,12 @@ export function AboutTeaser() {
       <div className="container mx-auto">
         <div className="grid items-start gap-10 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-16">
           <Image
-            src="/juan.jpg"
+            src="/profile.png"
             alt="Juan Diego García, fundador de IsJuanDev"
-            width={640}
-            height={760}
+            width={1023}
+            height={1537}
+            sizes="(min-width: 768px) 30vw, 80vw"
+            quality={85}
             className="aspect-[4/5] w-full max-w-[17.5rem] rounded-2xl object-cover object-top md:max-w-none"
           />
           <div>
