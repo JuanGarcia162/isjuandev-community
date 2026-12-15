@@ -1,124 +1,126 @@
 'use client'
+import { useState } from 'react'
+import {
+  Scissors,
+  Utensils,
+  Stethoscope,
+  CheckCheck,
+  BadgeCheck,
+  ArrowUpRight,
+  RotateCcw,
+} from 'lucide-react'
+import { track } from '@vercel/analytics'
+import { WhatsAppIcon } from './platform-icons'
 
-import { useEffect, useState } from 'react'
-import { CheckCheck } from 'lucide-react'
-import { cn } from '@/lib/utils'
-
-type Message = {
-  from: 'client' | 'assistant'
-  text: string
-  time: string
-}
-
-const MESSAGES: Message[] = [
-  { from: 'client', text: 'Hola, ¿tienen cita disponible para mañana?', time: '9:41 p. m.' },
-  { from: 'assistant', text: '¡Hola! Sí, tengo 10:00 a. m. y 4:30 p. m. ¿Cuál te sirve?', time: '9:41 p. m.' },
-  { from: 'client', text: 'La de 4:30, por favor', time: '9:42 p. m.' },
-  { from: 'assistant', text: 'Listo, quedó agendada para mañana a las 4:30 p. m. Te recuerdo una hora antes.', time: '9:42 p. m.' },
+const examples = [
+  {
+    label: 'Barbería',
+    icon: Scissors,
+    name: 'Distrito Barber',
+    offer: 'Corte y barba',
+    price: '$45.000',
+    question: '¿Tienen espacio mañana?',
+    reply: 'Sí. ¿Te reservo a las 4:30 p. m.?',
+    action: 'Sí, reservar',
+    result: 'Cita reservada',
+    time: 'Mañana, 4:30 p. m.',
+  },
+  {
+    label: 'Restaurante',
+    icon: Utensils,
+    name: 'Casa Oliva',
+    offer: 'Pasta artesanal',
+    price: '$32.000',
+    question: '¿Qué pasta tienen hoy?',
+    reply: 'Ravioles de ricota. ¿Te preparo una porción para recoger?',
+    action: 'Sí, pedir',
+    result: 'Pedido en preparación',
+    time: 'Recoge en 20 minutos',
+  },
+  {
+    label: 'Consultorio',
+    icon: Stethoscope,
+    name: 'Clínica Alba',
+    offer: 'Consulta general',
+    price: '$95.000',
+    question: '¿Hay citas el viernes?',
+    reply: 'Tenemos un turno a las 10 a. m. ¿Lo agendo?',
+    action: 'Sí, agendar',
+    result: 'Consulta agendada',
+    time: 'Viernes, 10:00 a. m.',
+  },
 ]
-
-// Momento (ms) en que aparece cada mensaje; antes de cada respuesta se ve "escribiendo…"
-const SHOW_AT = [500, 1900, 2900, 4300]
-const TYPING_FROM: (number | null)[] = [null, 1000, null, 3400]
-const DONE_AT = 4900
-
-/**
- * Chat ilustrativo de WhatsApp para el hero: la escena de las 9:41 p. m.
- * Con movimiento reducido se muestra completo desde el inicio.
- */
-export function HeroChatMockup({ className }: { className?: string }) {
-  const [elapsed, setElapsed] = useState(0)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setElapsed(DONE_AT)
-      return
-    }
-    const timers = [...SHOW_AT, ...TYPING_FROM.filter((t): t is number => t !== null), DONE_AT].map((t) =>
-      window.setTimeout(() => setElapsed((prev) => Math.max(prev, t)), t)
-    )
-    return () => timers.forEach(window.clearTimeout)
-  }, [])
-
-  const done = elapsed >= DONE_AT
-  const typingNow = TYPING_FROM.some((t, i) => t !== null && elapsed >= t && elapsed < SHOW_AT[i])
-
+export function HeroChatMockup() {
+  const [index, select] = useState(0)
+  const [done, confirm] = useState(false)
+  const e = examples[index]
   return (
-    <figure className={cn('w-full max-w-[25rem] mx-auto lg:mx-0 lg:ml-auto', className)}>
-      <div
-        role="img"
-        aria-label="Ejemplo ilustrativo de un chat de WhatsApp: a las 9:41 p. m. un cliente pide una cita y el asistente le ofrece horarios y la agenda en segundos."
-        className="rounded-[1.75rem] bg-card border border-border overflow-hidden"
-      >
-        {/* Cabecera del chat */}
-        <div className="flex items-center gap-3 px-5 py-4 bg-[hsl(var(--surface-2))] text-foreground">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-secondary-foreground font-display font-semibold text-lg">
-            L
+    <div className="sim">
+      <div className="switcher">
+        {examples.map((item, i) => (
+          <button
+            key={item.label}
+            aria-pressed={index === i}
+            onClick={() => {
+              select(i)
+              confirm(false)
+              track('demo', { business: item.label })
+            }}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+      <div className="scene" key={index}>
+        <div className="shop">
+          <e.icon size={26} aria-hidden="true" />
+          <div>
+            <strong>{e.name}</strong>
+            <p className="text-sm">{e.offer}</p>
           </div>
-          <div className="leading-tight">
-            <div className="font-semibold">Luna Spa</div>
-            <div className="text-sm text-secondary" aria-hidden="true">
-              {typingNow ? 'escribiendo…' : 'en línea'}
-            </div>
-          </div>
+          <span className="ml-auto font-semibold">{e.price}</span>
         </div>
-
-        {/* Mensajes */}
-        <div className="space-y-2.5 px-4 py-5" aria-hidden="true">
-          {MESSAGES.map((m, i) => {
-            const visible = elapsed >= SHOW_AT[i]
-            const typingFrom = TYPING_FROM[i]
-            const typing = typingFrom !== null && elapsed >= typingFrom && !visible
-            return (
-              <div
-                key={i}
-                className={cn('relative flex', m.from === 'client' ? 'justify-start' : 'justify-end')}
+        <div className="conversation">
+          <div className="flex items-center gap-2 font-semibold">
+            <WhatsAppIcon className="w-5 h-5 text-[#52D6A0]" />
+            WhatsApp<span className="ml-auto text-xs text-muted-foreground">9:41 p. m.</span>
+          </div>
+          <div className="chatline">
+            {e.question} <CheckCheck size={15} className="inline ml-1" />
+          </div>
+          <div className="chatline reply">{e.reply}</div>
+          <div aria-live="polite">
+            {done ? (
+              <button
+                className="receipt"
+                aria-label={e.result + '. ' + e.time + '. Reiniciar demo'}
+                onClick={() => confirm(false)}
               >
-                <div
-                  className={cn(
-                    'max-w-[84%] rounded-[1.125rem] px-3.5 py-2 text-[0.9rem] leading-snug text-foreground transition-all duration-300 ease-out',
-                    m.from === 'client' ? 'rounded-tl-md bg-[hsl(var(--surface-2))]' : 'rounded-tr-md bg-[hsl(var(--bubble))]',
-                    visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-                  )}
-                >
-                  <p>{m.text}</p>
-                  <div className="mt-1 flex items-center justify-end gap-1 text-[0.7rem] text-muted-foreground">
-                    <span>{m.time}</span>
-                    {m.from === 'assistant' && <CheckCheck className="h-3.5 w-3.5 text-secondary" />}
-                  </div>
-                </div>
-                {typing && (
-                  <div className="absolute right-0 top-0 flex gap-1 rounded-[1.125rem] rounded-tr-md bg-[hsl(var(--bubble))] px-4 py-3">
-                    {[0, 1, 2].map((d) => (
-                      <span
-                        key={d}
-                        className="h-1.5 w-1.5 rounded-full bg-secondary animate-bounce"
-                        style={{ animationDelay: `${d * 120}ms` }}
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-
-        {/* Resultado */}
-        <div
-          className={cn(
-            'flex items-center justify-between gap-3 px-5 py-3.5 border-t border-border text-sm transition-opacity duration-500',
-            done ? 'opacity-100' : 'opacity-0'
-          )}
-        >
-          <span className="rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground">
-            Respondió en 8 s
-          </span>
-          <span className="text-muted-foreground">Cita agendada sin ti</span>
+                <BadgeCheck />
+                <span>
+                  {e.result}
+                  <small className="block font-normal">{e.time}</small>
+                </span>
+                <RotateCcw size={16} className="ml-auto" />
+              </button>
+            ) : (
+              <button
+                className="receipt"
+                onClick={() => {
+                  confirm(true)
+                  track('demo_complete', { business: e.label })
+                }}
+              >
+                {e.action}
+                <ArrowUpRight size={18} className="ml-auto" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
-      <figcaption className="mt-3 text-center lg:text-right text-sm text-muted-foreground">
-        Ejemplo ilustrativo de un asistente configurado
-      </figcaption>
-    </figure>
+      <p className="text-center text-sm text-muted-foreground">
+        Prueba la conversación. La reserva o el pedido son de ejemplo.
+      </p>
+    </div>
   )
 }

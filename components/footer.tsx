@@ -15,22 +15,22 @@ export function Footer() {
           {/* Brand & Value Prop (5 columnas) */}
           <div className="col-span-2 sm:col-span-3 lg:col-span-5 space-y-4">
             <Link href="/" className="inline-block">
-              <Wordmark size="sm" />
+              <Wordmark size="lg" />
             </Link>
 
             <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-              Desarrollo de páginas web de alta conversión y automatizaciones comerciales con IA para negocios que buscan escalar sin perder ventas.
+              Diseño web y automatización de WhatsApp en Colombia.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
-              <Button size="sm" asChild className="rounded-full px-5">
+              <Button size="lg" asChild className="rounded-lg px-5">
                 <a href={SITE_CONFIG.getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon className="h-4 w-4" />
                   Cotizar por WhatsApp
                 </a>
               </Button>
 
-              <Button size="sm" variant="outline" asChild className="rounded-full px-5 bg-transparent">
+              <Button size="lg" variant="outline" asChild className="rounded-lg px-5 bg-transparent">
                 <Link href="/#auditoria">
                   Auditoría gratis
                 </Link>
@@ -65,7 +65,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#precios" className="hover:text-foreground transition-colors block py-2.5">
+                <Link href="/precios" className="hover:text-foreground transition-colors block py-2.5">
                   Precios
                 </Link>
               </li>
@@ -77,10 +77,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Columna 2: Ecosistema & Recursos (2 columnas) */}
+          {/* Columna 2: Recursos & Recursos (2 columnas) */}
           <div className="lg:col-span-2 space-y-3.5">
             <p className="text-sm font-semibold text-foreground">
-              Ecosistema
+              Recursos
             </p>
             <ul className="space-y-0 text-sm text-muted-foreground">
               <li>
@@ -100,7 +100,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/projects" className="hover:text-foreground transition-colors inline-flex items-center gap-1 group py-2.5">
-                  <span>Archivo Proyectos</span>
+                  <span>Proyectos</span>
                 </Link>
               </li>
               <li>
@@ -149,7 +149,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs text-muted-foreground">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-6">
-            <p>© {currentYear} IsJuanDev. Todos los derechos reservados.</p>
+            <p>© {currentYear} isJuanDev. Todos los derechos reservados.</p>
             <SiteCredit className="font-sans" />
           </div>
           <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6">

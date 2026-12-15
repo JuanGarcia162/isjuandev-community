@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description: 'Guías claras para dueños de negocio: cuánto cuesta una web, cómo usar un asistente de WhatsApp con IA y por qué tu web no te trae mensajes.',
   openGraph: {
     type: 'website',
-    title: 'Blog: vender más con tu web y WhatsApp | IsJuanDev',
+    title: 'Blog: vender más con tu web y WhatsApp | isJuanDev',
     description: 'Guías claras para dueños de negocio: cuánto cuesta una web, cómo usar un asistente de WhatsApp con IA y por qué tu web no te trae mensajes.',
     url: '/blog',
     images: [
@@ -13,13 +13,13 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Blog de IsJuanDev',
+        alt: 'Blog de isJuanDev',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Blog: vender más con tu web y WhatsApp | IsJuanDev',
+    title: 'Blog: vender más con tu web y WhatsApp | isJuanDev',
     description: 'Guías claras para dueños de negocio: cuánto cuesta una web, cómo usar un asistente de WhatsApp con IA y por qué tu web no te trae mensajes.',
     images: ['/opengraph-image'],
   },

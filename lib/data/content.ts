@@ -15,14 +15,7 @@ export interface Project {
   metrics?: { label: string; value: string }[]
 }
 
-import { getPackage, getTier, WEB_COMPLETA, formatCop } from '@/lib/data/pricing'
-
-const ARRANQUE = getPackage('arranque')
-const CRECIMIENTO_PKG = getPackage('crecimiento')
-const ASISTENTE = getPackage('asistente')
-const T_ESENCIAL = getTier('esencial').priceCop
-const T_CRECIMIENTO = getTier('crecimiento').priceCop
-const T_PRO = getTier('pro').priceCop
+import { essential, pro, combined, assistant, maintenance, formatCop } from '@/lib/data/pricing'
 
 export interface FAQItem {
   question: string
@@ -54,40 +47,45 @@ export interface Tip {
 export const faqs: FAQItem[] = [
   {
     question: '¿En cuánto tiempo está lista mi web o mi asistente?',
-    answer: 'Cada paquete tiene un plazo cerrado: Arranque en 2 a 3 días hábiles, Asistente en 3 a 5 días y Crecimiento (web + asistente) en 7 días. Sin reuniones eternas ni meses de espera.'
+    answer: `Web Esencial tarda ${essential.days} días hábiles, Web Profesional ${pro.days} y Negocio Automatizado ${combined.days}. El plazo empieza al recibir el contenido. Para un asistente independiente acordamos la fecha según las integraciones.`,
   },
   {
     question: '¿Necesito saber de tecnología para usarlo?',
-    answer: 'No. Todo queda pensado para que tú o tu equipo lo manejen desde WhatsApp, Google Calendar o una hoja de cálculo. En la entrega te muestro cómo funciona y te dejo videos cortos de uso.'
+    answer:
+      'No. Todo queda pensado para que tú o tu equipo lo manejen desde WhatsApp, Google Calendar o una hoja de cálculo. En la entrega te muestro cómo funciona y te dejo videos cortos de uso.',
   },
   {
     question: '¿Cómo se paga?',
-    answer: `Cada paquete tiene un pago inicial y, si lleva asistente o la tomas en modalidad mensual, una mensualidad. Arranque se paga completo al iniciar; Crecimiento y Asistente, 50% al iniciar y 50% cuando todo está funcionando. Las mensualidades son Esencial ${formatCop(T_ESENCIAL)}, Crecimiento ${formatCop(T_CRECIMIENTO)} y Pro ${formatCop(T_PRO)}. Los planes con asistente o con web en modalidad mensual tienen permanencia mínima de 3 meses; después siguen mes a mes. Si pagas el año completo recibes 2 meses gratis. Pagas por transferencia o con un enlace de pago; no hay débito automático.`
+    answer:
+      'Pagas el 50 % al empezar y el resto al entregar. Incluyo dos rondas de ajustes. Puedes pagar por transferencia o con un enlace de pago.',
   },
   {
-    question: '¿Pago único o mensual? ¿Cuál me conviene?',
-    answer: `Con pago único la web es tuya desde la entrega: Arranque cuesta ${formatCop(ARRANQUE.oneTime.setupCop)} y Crecimiento ${formatCop(CRECIMIENTO_PKG.oneTime.setupCop)}. Con la modalidad mensual empiezas con menos (${formatCop(ARRANQUE.subscription!.setupCop)} para Arranque) y pagas una mensualidad que incluye hosting y dominio. Además tienes opción de compra: cuando lo que has pagado llega al precio de pago único, la web pasa a ser tuya, o puedes adelantarlo pagando la diferencia. Si cancelas sin comprarla, la web se despublica y conservas tu dominio, textos y fotos.`
+    question: '¿La web es mía? ¿Tengo que pagar todos los meses?',
+    answer: `La web es tuya al completar el pago. Incluyo el dominio .com y el alojamiento estándar el primer año. Después puedes renovarlos por tu cuenta o contratar mantenimiento por ${formatCop(maintenance)} al mes, con renovaciones incluidas.`,
   },
   {
     question: '¿Por qué el asistente de WhatsApp tiene mensualidad?',
-    answer: `Porque un asistente no se instala y se olvida: hay que revisarlo, ajustar las respuestas cuando cambian tus precios o servicios, cubrir el consumo de la IA y mostrarte resultados cada mes. Por eso la instalación es de ${formatCop(ASISTENTE.oneTime.setupCop)} y el plan Crecimiento (${formatCop(T_CRECIMIENTO)} al mes) va con él, con permanencia mínima de 3 meses. Si lo cancelas después, te entrego la exportación de tus prospectos.`
+    answer: `La instalación independiente cuesta ${formatCop(assistant.setup)}. Desde la activación pagas ${formatCop(assistant.monthly)} al mes durante un mínimo de tres meses por monitoreo, ajustes y reportes. La cotización detalla los límites de IA y los cargos externos de WhatsApp. Después puedes cancelar antes del siguiente ciclo y pedir una exportación de tus prospectos.`,
   },
   {
     question: '¿Qué pasa si me atraso con la mensualidad?',
-    answer: 'Te escribo antes de la fecha de corte con los datos para pagar. Si pasan 5 días sin pago, pauso el asistente y el soporte (tu web y tu información siguen siendo tuyas). Cuando pagues, lo reactivo al siguiente día hábil. El plan anual se paga por adelantado y no tiene reembolso por meses no usados.'
+    answer:
+      'Tienes cinco días de gracia. Si el pago sigue pendiente, pauso el servicio mensual. Al ponerte al día, lo reactivo el siguiente día hábil.',
   },
   {
     question: '¿Y si en la entrega algo no queda como acordamos?',
-    answer: 'Lo corrijo sin costo. Antes de empezar dejamos por escrito qué incluye tu paquete, y en la entrega lo probamos juntos con casos reales.'
+    answer:
+      'Lo corrijo sin costo. Antes de empezar dejamos por escrito qué incluye tu paquete, y en la entrega lo probamos juntos con casos reales.',
   },
   {
     question: 'Ya tengo web en WordPress, Wix o Shopify. ¿Sirve?',
-    answer: `Sí. Puedo conectar el asistente de WhatsApp a tu web actual sin rehacerla. Si tu web es lenta o no te trae mensajes, te propongo una nueva: la web completa sola cuesta ${formatCop(WEB_COMPLETA.oneTimeCop)}.`
+    answer: `Sí. Puedo conectar el asistente de WhatsApp a tu web actual sin rehacerla. Si tu web es lenta o no te trae mensajes, te propongo una nueva: la web completa sola cuesta ${formatCop(pro.setup)}.`,
   },
   {
     question: '¿Por qué contigo y no con una agencia?',
-    answer: 'En una agencia pagas intermediarios, gerentes de cuenta y reuniones. Conmigo hablas directo con quien diseña y programa, con más de 8 años de experiencia: respuestas rápidas y foco en que la inversión se recupere.'
-  }
+    answer:
+      'Conmigo hablas directo con quien diseña y programa, con más de 8 años de experiencia: respuestas rápidas y foco en que la inversión se recupere.',
+  },
 ]
 
 export const projects: Project[] = [
@@ -96,7 +94,8 @@ export const projects: Project[] = [
     id: 1,
     title: 'NexoBite',
     subtitle: 'Chatbots con IA y automatización de ventas en WhatsApp',
-    description: 'Ecosistema de atención comercial y chatbots con IA para WhatsApp. Diseñado para responder consultas en segundos, filtrar clientes calificados y agendar citas o pedidos automáticamente sin intervención manual.',
+    description:
+      'Ecosistema de atención comercial y chatbots con IA para WhatsApp. Diseñado para responder consultas en segundos, filtrar clientes calificados y agendar citas o pedidos automáticamente sin intervención manual.',
     image: '/proyectos/nexobite.png',
     category: 'Automatizaciones con IA',
     tags: ['Next.js 16', 'n8n', 'WhatsApp API', 'DeepSeek', 'TypeScript'],
@@ -104,13 +103,14 @@ export const projects: Project[] = [
     code: 'https://github.com/isjuandev/nexobite',
     stream: false,
     role: 'Arquitectura & FullStack',
-    status: 'Producción'
+    status: 'Producción',
   },
   {
     id: 2,
     title: 'Auditor Web Multimodal con IA',
     subtitle: 'Diagnóstico visual y técnico para detección de fugas de conversión',
-    description: 'Motor inteligente automatizado con n8n que toma capturas de pantalla de sitios web con Chromium headless, procesa el diseño visual con DeepSeek Vision y analiza elementos de conversión (WhatsApp, formularios, legibilidad móvil), generando un informe accionable en Notion y un guion de video en 30 segundos.',
+    description:
+      'Motor inteligente automatizado con n8n que toma capturas de pantalla de sitios web con Chromium headless, procesa el diseño visual con DeepSeek Vision y analiza elementos de conversión (WhatsApp, formularios, legibilidad móvil), generando un informe accionable en Notion y un guion de video en 30 segundos.',
     image: '/proyectos/generic.png',
     category: 'Automatizaciones con IA',
     tags: ['n8n', 'DeepSeek Vision', 'Browserless', 'Notion API'],
@@ -118,13 +118,14 @@ export const projects: Project[] = [
     code: '#',
     stream: false,
     role: 'Lead Architect',
-    status: 'Producción'
+    status: 'Producción',
   },
   {
     id: 3,
     title: 'EA-RIF',
     subtitle: 'Plataforma de rifas digitales — Club Élite',
-    description: 'Venta de entradas (números) de rifa digital: pago con MercadoPago o métodos manuales (WhatsApp, Nequi, Daviplata) y ganadores con la Lotería de Boyacá. Next.js + Supabase + Resend.',
+    description:
+      'Venta de entradas (números) de rifa digital: pago con MercadoPago o métodos manuales (WhatsApp, Nequi, Daviplata) y ganadores con la Lotería de Boyacá. Next.js + Supabase + Resend.',
     image: '/proyectos/eliteclub.png',
     category: 'Aplicaciones Web',
     tags: ['Next.js', 'TypeScript', 'MercadoPago', 'Supabase'],
@@ -132,13 +133,14 @@ export const projects: Project[] = [
     code: 'https://github.com/isjuandev/ea-rif',
     stream: false,
     role: 'FullStack',
-    status: 'Producción'
+    status: 'Producción',
   },
   {
     id: 4,
     title: 'ViralyShop',
     subtitle: 'Landing de venta (funnel) para dropshipping',
-    description: 'Landing de venta con pago contra entrega, carrito y secciones de conversión para dropshipping. React + Vite + shadcn.',
+    description:
+      'Landing de venta con pago contra entrega, carrito y secciones de conversión para dropshipping. React + Vite + shadcn.',
     image: '/proyectos/viralyshop.png',
     category: 'Aplicaciones Web',
     tags: ['React', 'Vite', 'shadcn', 'Funnel'],
@@ -146,7 +148,7 @@ export const projects: Project[] = [
     code: 'https://github.com/isjuandev/viralyshop',
     stream: false,
     role: 'FullStack',
-    status: 'Producción'
+    status: 'Producción',
   },
   {
     id: 5,
@@ -160,42 +162,45 @@ export const projects: Project[] = [
     code: 'https://github.com/isjuandev/crm-front-nexobite',
     stream: false,
     role: 'Frontend',
-    status: 'Producción'
+    status: 'Producción',
   },
   {
     id: 6,
     title: 'IEJMO',
-    description: 'Sitio institucional del colegio Jesús María Ocampo (Armenia, Quindío): matrículas, PEI, SIEE, proyectos educativos, transparencia y PQRS. Next.js 16 + shadcn/ui.',
+    description:
+      'Sitio institucional del colegio Jesús María Ocampo (Armenia, Quindío): matrículas, PEI, SIEE, proyectos educativos, transparencia y PQRS. Next.js 16 + shadcn/ui.',
     image: '/proyectos/iejmo.png',
     category: 'Aplicaciones Web',
     tags: ['Next.js', 'TypeScript', 'shadcn/ui', 'SEO'],
     demo: 'https://iejmo.vercel.app',
     code: 'https://github.com/isjuandev/iejmo',
-    stream: false
+    stream: false,
   },
 
   // ── Backend / APIs ───────────────────────────────────────────────────────
   {
     id: 7,
-    title: 'NexoBite · Menu Digital',
-    description: 'Sistema de pedidos para restaurantes: backend multi-tenant con QRs por mesa y frontend público Astro SSR. NestJS + TypeORM + PostgreSQL.',
+    title: 'NexoBite · Menú Digital',
+    description:
+      'Sistema de pedidos para restaurantes: backend multi-tenant con QRs por mesa y frontend público Astro SSR. NestJS + TypeORM + PostgreSQL.',
     image: '/proyectos/menudigital.png',
     category: 'Backend / APIs',
     tags: ['NestJS', 'TypeORM', 'PostgreSQL', 'Astro'],
     demo: '#',
     code: 'https://github.com/isjuandev/menu-digital',
-    stream: false
+    stream: false,
   },
   {
     id: 8,
     title: 'NanoBank Ledger',
-    description: 'Gestión de billeteras y transacciones personales con Spring Boot + JWT, Angular y PostgreSQL.',
+    description:
+      'Gestión de billeteras y transacciones personales con Spring Boot + JWT, Angular y PostgreSQL.',
     image: '/proyectos/generic.png',
     category: 'Backend / APIs',
     tags: ['Spring Boot', 'Angular', 'PostgreSQL', 'JWT'],
     demo: '#',
     code: 'https://github.com/isjuandev/nanobank-ledger',
-    stream: false
+    stream: false,
   },
   {
     id: 9,
@@ -206,7 +211,7 @@ export const projects: Project[] = [
     tags: ['Node.js', 'API', 'JavaScript'],
     demo: '#',
     code: 'https://github.com/isjuandev/crm-back-nexobite',
-    stream: false
+    stream: false,
   },
   {
     id: 10,
@@ -217,31 +222,33 @@ export const projects: Project[] = [
     tags: ['C++'],
     demo: '#',
     code: 'https://github.com/isjuandev/MW2019',
-    stream: false
+    stream: false,
   },
 
   // ── Aplicaciones Móviles ─────────────────────────────────────────────────
   {
     id: 11,
     title: 'Amazon Tracker',
-    description: 'App Flutter para rastrear precios de Amazon con diseño iOS, sincronización con Supabase y notificaciones push (FCM).',
+    description:
+      'App Flutter para rastrear precios de Amazon con diseño iOS, sincronización con Supabase y notificaciones push (FCM).',
     image: '/proyectos/generic.png',
     category: 'Aplicaciones Móviles',
     tags: ['Flutter', 'Supabase', 'Firebase', 'Dart'],
     demo: '#',
     code: 'https://github.com/isjuandev/Amazon-Tracker',
-    stream: false
+    stream: false,
   },
   {
     id: 12,
     title: 'ToDo BLoC',
-    description: 'App de tareas en Flutter con patrón BLoC, CRUD completo, temas claro/oscuro y persistencia en Firestore.',
+    description:
+      'App de tareas en Flutter con patrón BLoC, CRUD completo, temas claro/oscuro y persistencia en Firestore.',
     image: '/proyectos/generic.png',
     category: 'Aplicaciones Móviles',
     tags: ['Flutter', 'BLoC', 'Firestore', 'Dart'],
     demo: '#',
     code: 'https://github.com/isjuandev/ToDo-BLoC',
-    stream: false
+    stream: false,
   },
   {
     id: 13,
@@ -252,39 +259,123 @@ export const projects: Project[] = [
     tags: ['Flutter', 'UI', 'Dart'],
     demo: '#',
     code: 'https://github.com/isjuandev/WhatsApp-IU-Flutter',
-    stream: false
-  }
+    stream: false,
+  },
 ]
+
+const guide = {
+  image: '/opengraph-image',
+  category: 'Para tu negocio',
+  date: '2026-12-14',
+  featured: false,
+  readTime: 2,
+}
 
 export const blogPosts: BlogPost[] = [
   {
+    ...guide,
+    id: 104,
+    slug: 'cuanto-cuesta-automatizar-whatsapp',
+    title: '¿Cuánto cuesta automatizar WhatsApp para un negocio?',
+    excerpt: 'Separa la instalación, el soporte y el consumo antes de comparar cotizaciones.',
+    tags: ['WhatsApp', 'Precios', 'IA'],
+    body: `Si ya tienes una web, puedes conectar un asistente a tu WhatsApp sin cambiarla. Para comparar dos propuestas, pide que te separen estos tres costes.
+
+## Lo que pagas una vez
+
+La instalación independiente cuesta ${formatCop(assistant.setup)}. Configuro tus servicios, horarios y respuestas. Antes de activar el asistente, probamos qué ocurre cuando alguien pide una fecha ocupada o pregunta por algo que no vendes.
+
+## Lo que pagas cada mes
+
+El monitoreo, los ajustes y el reporte cuestan ${formatCop(assistant.monthly)} al mes desde la activación, con un mínimo de tres meses. Eso suma ${formatCop(assistant.setup + assistant.monthly * 3)} por instalación y tres mensualidades.
+
+## Lo que depende del consumo
+
+La cifra anterior excluye los cargos de la API de WhatsApp y los consumos que superen el límite de IA acordado. Para estimarlos, dime cuántas conversaciones recibes en una semana normal y qué mensajes necesitas iniciar tú. Así podemos comparar el coste con el tiempo que hoy dedica tu equipo.`,
+  },
+  {
+    ...guide,
+    id: 105,
+    slug: 'automatizar-reservas-barberia',
+    title: 'Cómo automatizar las reservas de una barbería',
+    excerpt: 'Organiza horarios, duración de los cortes y cambios de cita antes de conectar WhatsApp.',
+    tags: ['Barbería', 'Reservas', 'WhatsApp'],
+    body: `Un cliente escribe a las nueve de la noche y pide un turno para mañana. Antes de ofrecerle una hora, el asistente necesita saber qué servicio busca y quién puede atenderlo.
+
+## Prepara la agenda
+
+Anota la duración de cada servicio. Si un corte toma treinta minutos y la barba otros quince, el calendario debe tener cuarenta y cinco minutos consecutivos libres. Incluye los descansos de cada barbero.
+
+## Confirma antes de reservar
+
+Ofrece dos horarios libres y espera a que el cliente elija. Vuelve a consultar la disponibilidad justo antes de guardar la cita. Si alguien ocupó ese espacio, ofrece el siguiente.
+
+## Prueba el cambio de turno
+
+Haz una reserva de prueba y pide cambiarla por WhatsApp. Comprueba que la hora anterior quede disponible después de confirmar la nueva. Deja una opción para hablar con una persona si el cliente quiere un servicio especial.`,
+  },
+  {
+    ...guide,
+    id: 106,
+    slug: 'pedidos-restaurante-whatsapp',
+    title: 'Cómo recibir pedidos de un restaurante por WhatsApp',
+    excerpt: 'Del menú a la cocina con un resumen que el cliente pueda revisar antes de confirmar.',
+    tags: ['Restaurantes', 'Pedidos', 'WhatsApp'],
+    body: `Un mensaje como “quiero dos de esos” obliga a volver a preguntar por el plato, el tamaño y los acompañamientos. Una carta digital puede enviar esa información junto con el pedido.
+
+## Empieza con el menú de hoy
+
+Publica nombre, precio y opciones de cada plato. Asigna a alguien del equipo la tarea de marcar los agotados al iniciar el turno y durante el servicio.
+
+## Distingue mesa, recogida y domicilio
+
+Para una mesa, un código QR puede identificar el puesto. Para recoger, pregunta la hora. Pide la dirección únicamente cuando haya entrega a domicilio y calcula el envío antes de confirmar.
+
+## Cierra el pedido
+
+Muestra cantidades, cambios, coste de envío y total. Envía a cocina solo después de que el cliente confirme. Si cambia un plato, conserva el mismo número de pedido para evitar que se prepare dos veces.`,
+  },
+  {
+    ...guide,
+    id: 107,
+    slug: 'pagina-web-o-instagram',
+    title: 'Página web o Instagram, ¿qué necesita tu negocio?',
+    excerpt: 'Decide qué canal mejorar a partir de las dudas que recibes por mensaje.',
+    tags: ['Instagram', 'Página web'],
+    body: `Revisa las últimas diez conversaciones con posibles clientes. ¿Cuántas empezaron porque alguien vio tu trabajo? ¿Cuántas se quedaron a medias después de pedir información?
+
+## Si necesitas que te descubran
+
+Usa Instagram para mostrar el resultado de tu trabajo. Publica un ejemplo concreto, explica para quién sirve y deja claro cómo pedir una cita. Mantén los horarios y la ubicación visibles en el perfil.
+
+## Si siempre respondes lo mismo
+
+Reúne servicios, precios de referencia, preguntas frecuentes y ejemplos en una página. Una persona que llega desde una publicación debería encontrar el servicio que vio sin revisar todo el catálogo.
+
+## Una prueba sencilla
+
+Enlaza un servicio desde tu perfil durante dos semanas. Anota cuántas consultas llegan y cuántas incluyen los datos que necesitas para cotizar. Compara con las dos semanas anteriores y revisa las preguntas que se siguen repitiendo.`,
+  },
+  {
     id: 101,
     slug: 'cuanto-cuesta-una-pagina-web-en-colombia',
-    title: '¿Cuánto cuesta una página web para un negocio en Colombia en 2027?',
-    excerpt: 'Rangos reales de precio, qué cambia entre una web de $500.000 y una de $5.000.000, y cómo saber cuál necesita tu negocio.',
+    title: '¿Cuánto cuesta una página web para un negocio en Colombia?',
+    excerpt: 'Compara el coste de una sola página, una web de servicios y una web con asistente.',
     image: '/opengraph-image',
     category: 'Para tu negocio',
     tags: ['Precio página web', 'Colombia', 'Pequeños negocios'],
     readTime: 6,
     date: '2026-12-10',
     featured: true,
-    body: `Es la pregunta que más me hacen, y la respuesta corta es: depende de lo que necesites que la web haga por ti. Una web no es un gasto de diseño; es la herramienta que convierte a alguien que te encontró en alguien que te escribe.
-
-## Los tres rangos que vas a encontrar
-
-**Plantillas y constructores (Wix, Shopify, plantillas de WordPress):** desde casi gratis hasta unos $400.000 COP al año, si la haces tú. Sirven para empezar, pero el tiempo lo pones tú y casi nunca están pensadas para que el cliente te escriba desde el celular.
-
-**Freelancers y estudios pequeños:** entre $700.000 y $3.000.000 COP. Aquí está la mayoría de negocios pequeños. La diferencia la hacen tres cosas: si la web abre rápido en el celular, si el texto explica bien qué vendes y si el botón de WhatsApp está donde debe.
-
-**Agencias:** desde $4.000.000 COP en adelante. Pagas también gerentes de cuenta, reuniones y procesos. Tiene sentido para marcas grandes con muchas áreas involucradas.
+    body: `Una web de una sola página cuesta ${formatCop(essential.setup)} conmigo. Si tienes varias líneas de negocio o necesitas gestionar citas, el alcance cambia. Te explico qué incluye cada alternativa.
 
 ## Qué deberías pagar, según tu caso
 
-Si no tienes web o la que tienes no te trae mensajes, una página única bien hecha suele ser suficiente. En mi caso cuesta ${formatCop(ARRANQUE.oneTime.setupCop)} en pago único, o ${formatCop(ARRANQUE.subscription!.setupCop)} más ${formatCop(ARRANQUE.subscription!.monthlyCop!)} al mes si prefieres empezar con menos.
+Para presentar una oferta y recibir consultas por WhatsApp, una sola página puede bastar. Web Esencial cuesta ${formatCop(essential.setup)} en pago único.
 
-Si vendes varios servicios y necesitas explicar cada uno, una web completa de varias secciones está alrededor de ${formatCop(WEB_COMPLETA.oneTimeCop)}.
+Si vendes varios servicios y necesitas explicar cada uno, una web completa de varias secciones está alrededor de ${formatCop(pro.setup)}.
 
-Si además recibes muchos mensajes y no alcanzas a responderlos, lo que más te va a rendir es la web conectada a un asistente de WhatsApp. Ese es el paquete Crecimiento: ${formatCop(CRECIMIENTO_PKG.oneTime.setupCop)}.
+Para responder consultas y agendar citas, Negocio Automatizado combina la web y el asistente por ${formatCop(combined.setup)} más ${formatCop(combined.monthly)} al mes desde la activación.
 
 ## Lo que casi nadie te cuenta
 
@@ -292,13 +383,14 @@ El precio de la web es solo el comienzo. Pregunta siempre quién paga el dominio
 
 ## Cómo decidir sin perder plata
 
-Antes de pagar, pide que te muestren qué cambiarían en tu web o tus redes actuales. Si no pueden explicártelo en dos minutos, tampoco lo van a resolver en la web. Por eso hago la auditoría gratis de 90 segundos: te muestro qué cambiaría primero, sin compromiso.`
+Antes de pagar, pide que te muestren qué cambiarían en tu web o tus redes actuales. Si no pueden explicártelo en dos minutos, tampoco lo van a resolver en la web. Por eso hago la auditoría gratis de 90 segundos: te muestro qué cambiaría primero, sin compromiso.`,
   },
   {
     id: 102,
     slug: 'que-es-un-asistente-de-whatsapp-con-ia',
     title: 'Qué es un asistente de WhatsApp con IA y cuándo le conviene a tu negocio',
-    excerpt: 'No es un menú de "marque 1". Te explico qué hace, qué no hace, cuánto cuesta y las señales de que ya lo necesitas.',
+    excerpt:
+      'No es un menú de "marque 1". Te explico qué hace, qué no hace, cuánto cuesta y las señales de que ya lo necesitas.',
     image: '/opengraph-image',
     category: 'Para tu negocio',
     tags: ['Chatbot WhatsApp', 'Inteligencia artificial', 'Atención al cliente'],
@@ -313,7 +405,7 @@ Responde preguntas frecuentes: precios, horarios, ubicación, formas de pago. Of
 
 ## Lo que no hace
 
-No inventa. Responde solo con la información que tú apruebas, y si no sabe algo, te lo pasa. Tampoco reemplaza tu trato personal: lo protege, porque te quita las preguntas repetidas para que dediques tiempo a los clientes que de verdad van a comprar.
+Puede equivocarse. Lo configuro para responder con la información que tú apruebas, y si no sabe algo, te lo pasa. Tampoco reemplaza tu trato personal: lo protege, porque te quita las preguntas repetidas para que dediques tiempo a los clientes que de verdad van a comprar.
 
 ## Señales de que ya lo necesitas
 
@@ -321,17 +413,18 @@ Respondes los mismos cinco mensajes todos los días. Te escriben de noche o los 
 
 ## Cuánto cuesta
 
-La instalación cuesta ${formatCop(ASISTENTE.oneTime.setupCop)} y la mensualidad ${formatCop(T_CRECIMIENTO)}. La mensualidad existe porque un asistente no se instala y se olvida: hay que ajustar las respuestas cuando cambian tus precios, cubrir el consumo de la IA y revisar los resultados cada mes.
+La instalación cuesta ${formatCop(assistant.setup)} y la mensualidad ${formatCop(assistant.monthly)}. La mensualidad existe porque un asistente no se instala y se olvida: hay que ajustar las respuestas cuando cambian tus precios, cubrir el consumo de la IA y revisar los resultados cada mes.
 
 ## Cómo empezar
 
-Escríbeme con las diez preguntas que más te hacen tus clientes. Con eso te muestro cómo respondería tu asistente antes de que pagues nada.`
+Escríbeme con las diez preguntas que más te hacen tus clientes. Con eso te muestro cómo respondería tu asistente antes de que pagues nada.`,
   },
   {
     id: 103,
     slug: 'por-que-tu-web-tiene-visitas-pero-nadie-te-escribe',
     title: '5 razones por las que tu web recibe visitas pero nadie te escribe',
-    excerpt: 'Si la gente entra pero no te contacta, casi siempre es una de estas cinco cosas. Todas tienen arreglo.',
+    excerpt:
+      'Si la gente entra pero no te contacta, casi siempre es una de estas cinco cosas. Todas tienen arreglo.',
     image: '/opengraph-image',
     category: 'Para tu negocio',
     tags: ['Conversión', 'WhatsApp', 'Diseño web'],
@@ -362,13 +455,14 @@ A veces la web sí funciona: te escriben, pero respondes horas después y el cli
 
 ## ¿Cuál es la tuya?
 
-Si no estás seguro, mándame el enlace de tu web o tu Instagram. Te grabo un video de 90 segundos con lo que yo cambiaría primero. Es gratis.`
+Si no estás seguro, mándame el enlace de tu web o tu Instagram. Te grabo un video de 90 segundos con lo que yo cambiaría primero. Es gratis.`,
   },
   {
     id: 1,
     slug: 'por-que-empece-a-hacer-stream',
     title: '¿Por qué empecé a hacer stream?',
-    excerpt: 'Tenía miedo y muchas preguntas, no tenía equipo caro y tampoco sabía si alguien me iba a ver. Aun así le di al botón de "empezar directo". Esto es lo que pasó.',
+    excerpt:
+      'Tenía miedo y muchas preguntas, no tenía equipo caro y tampoco sabía si alguien me iba a ver. Aun así le di al botón de "empezar directo". Esto es lo que pasó.',
     image: 'https://images.unsplash.com/photo-1613160717888-faa82cdb8a94?q=80&w=1740&auto=format&fit=crop',
     category: 'Trayectoria',
     tags: ['Comunidad', 'Streaming', 'Inicio'],
@@ -381,13 +475,14 @@ Si no estás seguro, mándame el enlace de tu web o tu Instagram. Te grabo un vi
 
   Hacer streaming de partidas y sesiones de código me dio un espacio seguro para practicar hablar en voz alta, explicar decisiones técnicas y recibir feedback inmediato. Poco a poco el miedo se volvió menos grande: empecé a ver el stream como un lugar para aprender, experimentar y conectar con personas que compartían intereses similares.
 
-  Si te da miedo empezar, mi recomendación es similar: empieza pequeño, con lo que te hace feliz, y usa esa energía como combustible para aprender a comunicar. No necesitas un set perfecto —necesitas constancia y algo que realmente disfrutes mostrar.`
+  Si te da miedo empezar, mi recomendación es similar: empieza pequeño, con lo que te hace feliz, y usa esa energía como combustible para aprender a comunicar. No necesitas un set perfecto —necesitas constancia y algo que realmente disfrutes mostrar.`,
   },
   {
     id: 2,
     slug: 'de-junior-a-senior-lo-que-nadie-te-dice',
     title: 'De junior a senior: lo que nadie te dice',
-    excerpt: 'Todos hablan de cuántos años de experiencia necesitas. Pero nadie habla de lo que realmente cambia cuando cruzas esa línea.',
+    excerpt:
+      'Todos hablan de cuántos años de experiencia necesitas. Pero nadie habla de lo que realmente cambia cuando cruzas esa línea.',
     image: 'https://images.unsplash.com/photo-1605379399642-870262d3d051?w=1200&q=80&auto=format&fit=crop',
     category: 'Trayectoria',
     tags: ['Carrera', 'Aprendizaje', 'Crecimiento'],
@@ -404,13 +499,14 @@ También cambió mucho cómo me comunico. Antes explicaba el código. Ahora expl
 
 Y una cosa más que me tomó tiempo aceptar: ser senior no significa saber todo. Significa saber cómo encontrar lo que no sabes y cuándo pedirle ayuda a alguien más.
 
-Si estás en ese camino, no te afanes por el título. Afánate por entender el problema antes de escribir la solución.`
+Si estás en ese camino, no te afanes por el título. Afánate por entender el problema antes de escribir la solución.`,
   },
   {
     id: 3,
     slug: 'por-que-react-sigue-siendo-mi-opcion',
     title: '¿Por qué React sigue siendo mi opción?',
-    excerpt: 'Cada semana aparece un nuevo framework que "va a reemplazar a React". Llevo años escuchando eso. Y sigo usando React. Te cuento por qué.',
+    excerpt:
+      'Cada semana aparece un nuevo framework que "va a reemplazar a React". Llevo años escuchando eso. Y sigo usando React. Te cuento por qué.',
     image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80&auto=format&fit=crop',
     category: 'Trayectoria',
     tags: ['React', 'Frontend', 'Opinión'],
@@ -427,8 +523,8 @@ También valoro mucho que React no te impone una sola forma de hacer las cosas. 
 
 ¿Voy a cambiar algún día? Probablemente. La industria cambia y uno tiene que moverse con ella. Pero mientras React siga siendo la tecnología más demandada en el mercado y la que más proyectos reales mueve, no hay razón para abandonarlo solo porque algo nuevo está de moda.
 
-Aprende React bien. Luego aprende lo que necesites.`
-  }
+Aprende React bien. Luego aprende lo que necesites.`,
+  },
 ]
 
 export const tips: Tip[] = [
@@ -437,85 +533,85 @@ export const tips: Tip[] = [
     title: 'Usa Atajos de Teclado',
     description: 'Domina los atajos de VS Code para 10x tu velocidad de programación',
     category: 'Productividad',
-    code: null
+    code: null,
   },
   {
     id: 2,
     title: 'Poder de Array.reduce()',
     description: 'Reduce es más versátil de lo que piensas',
     category: 'Fragmentos',
-    code: `const sum = arr.reduce((acc, val) => acc + val, 0);`
+    code: `const sum = arr.reduce((acc, val) => acc + val, 0);`,
   },
   {
     id: 3,
     title: 'Mensajes de Commit en Git',
     description: 'Usa commits convencionales para mejor historial de git',
     category: 'Buenas Prácticas',
-    code: 'feat: add user authentication\nfix: resolve memory leak\ndocs: update API docs'
+    code: 'feat: add user authentication\nfix: resolve memory leak\ndocs: update API docs',
   },
   {
     id: 4,
     title: 'Chrome DevTools',
     description: 'Usa console.table() para mejor debugging',
     category: 'Herramientas',
-    code: `console.table([{name: 'Alice', age: 25}, {name: 'Bob', age: 30}]);`
+    code: `console.table([{name: 'Alice', age: 25}, {name: 'Bob', age: 30}]);`,
   },
   {
     id: 5,
     title: 'CSS Grid Auto-Fit',
     description: 'Grids responsivos sin media queries',
     category: 'Fragmentos',
-    code: `.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }`
+    code: `.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }`,
   },
   {
     id: 6,
     title: 'Generador de Favicon',
     description: 'Usa realfavicongenerator.net para todas las plataformas',
     category: 'Recursos',
-    code: null
+    code: null,
   },
   {
     id: 7,
     title: 'Encadenamiento Opcional',
     description: 'Accede a propiedades de objetos anidados de forma segura',
     category: 'Fragmentos',
-    code: `const value = obj?.nested?.property ?? 'default';`
+    code: `const value = obj?.nested?.property ?? 'default';`,
   },
   {
     id: 8,
     title: 'Plantillas de README',
     description: 'Usa readme.so para documentación hermosa de proyectos',
     category: 'Recursos',
-    code: null
+    code: null,
   },
   {
     id: 9,
     title: 'Función Debounce',
     description: 'Optimiza inputs de búsqueda con debouncing',
     category: 'Fragmentos',
-    code: `const debounce = (fn, delay) => {\n  let timeout;\n  return (...args) => {\n    clearTimeout(timeout);\n    timeout = setTimeout(() => fn(...args), delay);\n  };\n};`
+    code: `const debounce = (fn, delay) => {\n  let timeout;\n  return (...args) => {\n    clearTimeout(timeout);\n    timeout = setTimeout(() => fn(...args), delay);\n  };\n};`,
   },
   {
     id: 10,
     title: 'Usa Lighthouse',
     description: 'Audita el rendimiento de tu sitio regularmente',
     category: 'Buenas Prácticas',
-    code: null
+    code: null,
   },
   {
     id: 11,
     title: 'Excalidraw',
     description: 'Dibuja diagramas de arquitectura con excalidraw.com',
     category: 'Herramientas',
-    code: null
+    code: null,
   },
   {
     id: 12,
     title: 'Error Boundaries',
     description: 'Siempre implementa error boundaries en React',
     category: 'Buenas Prácticas',
-    code: `class ErrorBoundary extends React.Component {\n  componentDidCatch(error, info) {\n    logError(error, info);\n  }\n  render() {\n    return this.state.hasError ? <Fallback /> : this.props.children;\n  }\n}`
-  }
+    code: `class ErrorBoundary extends React.Component {\n  componentDidCatch(error, info) {\n    logError(error, info);\n  }\n  render() {\n    return this.state.hasError ? <Fallback /> : this.props.children;\n  }\n}`,
+  },
 ]
 
 export const formatDate = (dateString: string) => {

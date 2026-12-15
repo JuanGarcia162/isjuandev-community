@@ -5,13 +5,13 @@ import { SITE_CONFIG } from '@/lib/config'
 import { ArrowLeft, AlertTriangle, FileText, CheckCircle2 } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Términos y Condiciones | IsJuanDev',
-  description: 'Términos y condiciones de uso y contratación de servicios de desarrollo web, asistentes de WhatsApp y automatizaciones con IA de IsJuanDev.',
+  title: 'Términos y Condiciones',
+  description: 'Términos y condiciones de uso y contratación de servicios de desarrollo web, asistentes de WhatsApp y automatizaciones con IA de isJuanDev.',
   alternates: {
     canonical: 'https://www.isjuandev.com/terminos',
   },
   openGraph: {
-    title: 'Términos y Condiciones | IsJuanDev',
+    title: 'Términos y Condiciones | isJuanDev',
     description: 'Condiciones de contratación y uso de servicios de desarrollo web y automatizaciones con IA.',
     url: 'https://www.isjuandev.com/terminos',
   },
@@ -22,7 +22,7 @@ export default function TerminosPage() {
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/25">
       <Navigation />
 
-      <main className="container mx-auto px-6 lg:px-8 py-16 max-w-4xl">
+      <main id="contenido" tabIndex={-1} className="container mx-auto px-6 lg:px-8 py-16 max-w-4xl">
         <Link 
           href="/" 
           className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors mb-8"
@@ -50,7 +50,7 @@ export default function TerminosPage() {
             Términos y Condiciones de Servicio
           </h1>
           <p className="text-sm text-muted-foreground">
-            Última actualización referencial: Octubre 2026 · Versión preliminar
+            Última actualización referencial: Diciembre 2026 · Versión preliminar
           </p>
         </div>
 
@@ -60,7 +60,7 @@ export default function TerminosPage() {
               1. Objeto del Servicio
             </h2>
             <p>
-              IsJuanDev, liderado por el desarrollador de software Juan Diego García Castaño, ofrece servicios especializados de diseño y desarrollo de sitios web de alta conversión, asistentes automáticos de WhatsApp con inteligencia artificial, integración de flujos operativos con n8n y arquitecturas de software a medida.
+              isJuanDev, liderado por el desarrollador de software Juan Diego García Castaño, ofrece servicios especializados de diseño y desarrollo de sitios web de alta conversión, asistentes automáticos de WhatsApp con inteligencia artificial, integración de flujos operativos con n8n y arquitecturas de software a medida.
             </p>
           </section>
 
@@ -69,26 +69,14 @@ export default function TerminosPage() {
               2. Esquema de Pago y Plazos de Ejecución
             </h2>
             <p>
-              Los servicios se cotizan en pesos colombianos (COP), con valores referenciales en USD calculados para consulta general. La modalidad de pago se acuerda de forma transparente según el alcance:
+              Los precios se expresan en pesos colombianos. Los acuerdos anteriores conservan las condiciones pactadas.
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
+              <li>Se paga el 50 % al iniciar y el 50 % al entregar. Se incluyen dos rondas de ajustes.</li>
+              <li>La web incluye dominio .com a nombre del cliente y alojamiento estándar por un año. El mantenimiento es opcional.</li>
+              <li>El asistente se factura mensualmente desde su activación con una permanencia mínima de tres meses.</li>
               <li>
-                <strong className="text-foreground">Paquete Arranque:</strong> Pago del 100% por adelantado al iniciar el sprint (entrega en 2 a 3 días hábiles).
-              </li>
-              <li>
-                <strong className="text-foreground">Webs en pago único o modalidad mensual:</strong> El paquete Arranque, el paquete Crecimiento y la web completa pueden contratarse en pago único (incluye dominio .com registrado a nombre del cliente y hosting durante el primer año; desde el segundo año, su renovación se cubre con el plan mensual correspondiente) o en modalidad mensual (pago inicial reducido más una mensualidad obligatoria que incluye hosting y el dominio .com; en el paquete Crecimiento, la mensualidad incluye además el plan Crecimiento). En modalidad mensual, la web y su hosting permanecen bajo administración de IsJuanDev hasta que el cliente ejerza la opción de compra. Los valores vigentes son los publicados en la página de precios.
-              </li>
-              <li>
-                <strong className="text-foreground">Opción de compra:</strong> En una web en modalidad mensual, la titularidad pasa al cliente cuando la suma del pago inicial y las mensualidades pagadas alcanza el precio de pago único del paquete contratado. El cliente puede adelantarla en cualquier momento pagando la diferencia.
-              </li>
-              <li>
-                <strong className="text-foreground">Paquete Crecimiento, paquete Asistente y web completa:</strong> Esquema 50/50 (50% de anticipo para reserva de sprint y comienzo de arquitectura; 50% restante contra entrega y verificación en producción).
-              </li>
-              <li>
-                <strong className="text-foreground">Planes mensuales (Esencial, Crecimiento y Pro):</strong> Suscripciones mensuales. El asistente de WhatsApp, las webs en modalidad mensual y el plan Pro tienen una permanencia mínima de 3 meses desde la entrega o el inicio del plan; el plan Esencial contratado como complemento de una web en pago único no tiene permanencia. El plan Crecimiento acompaña al paquete Asistente desde su entrega; en el paquete Crecimiento en pago único los dos primeros meses van incluidos y se cobra desde el tercer mes, con lo que se completa la permanencia mínima. Cumplida la permanencia, el cliente puede cancelar notificando antes de su siguiente ciclo. El pago anual equivale a 10 meses de 12.
-              </li>
-              <li>
-                <strong className="text-foreground">Medios de pago:</strong> Los pagos se realizan por transferencia bancaria o mediante un enlace de pago enviado por IsJuanDev. Las mensualidades no se debitan de forma automática: cada mes se pagan con una transferencia o con el enlace de pago que IsJuanDev envía al cliente.
+                <strong className="text-foreground">Medios de pago:</strong> Los pagos se realizan por transferencia bancaria o mediante un enlace de pago enviado por isJuanDev. Las mensualidades no se debitan de forma automática: cada mes se pagan con una transferencia o con el enlace de pago que isJuanDev envía al cliente.
               </li>
             </ul>
             <p className="pt-2">
@@ -96,28 +84,25 @@ export default function TerminosPage() {
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
-                <strong className="text-foreground">Ciclo y fecha de pago:</strong> Las mensualidades se pagan por adelantado, en ciclos de 30 días contados desde la fecha de entrega del servicio o desde el inicio del plan, según corresponda. IsJuanDev enviará al cliente los datos de transferencia o el enlace de pago con al menos 3 días de anticipación a la fecha de corte.
+                <strong className="text-foreground">Ciclo y fecha de pago:</strong> Las mensualidades se pagan por adelantado, en ciclos de 30 días contados desde la fecha de entrega del servicio o desde el inicio del plan, según corresponda. isJuanDev enviará al cliente los datos de transferencia o el enlace de pago con al menos 3 días de anticipación a la fecha de corte.
               </li>
               <li>
                 <strong className="text-foreground">Plazo de gracia:</strong> Si el pago no se recibe en la fecha de corte, el cliente cuenta con un plazo de gracia de 5 días calendario durante el cual el servicio continúa sin interrupción.
               </li>
               <li>
-                <strong className="text-foreground">Suspensión:</strong> Vencido el plazo de gracia sin que se haya recibido el pago, IsJuanDev podrá suspender los servicios mensuales: monitoreo, ajustes, soporte y el funcionamiento del asistente de WhatsApp. La suspensión no afecta los entregables ya pagados ni la propiedad del código y de la página web que el cliente haya comprado. Una web por suscripción sin opción de compra ejercida puede despublicarse durante la suspensión.
+                <strong className="text-foreground">Suspensión:</strong> Vencido el plazo de gracia sin que se haya recibido el pago, isJuanDev podrá suspender los servicios mensuales: monitoreo, ajustes, soporte y el funcionamiento del asistente de WhatsApp. La suspensión no afecta los entregables ya pagados ni la propiedad del código y de la página web que el cliente haya comprado.
               </li>
               <li>
-                <strong className="text-foreground">Reactivación:</strong> El cliente puede reactivar el servicio pagando el ciclo vencido. IsJuanDev lo reactivará dentro de 1 día hábil tras confirmar el pago, sin cobro adicional por reconexión.
+                <strong className="text-foreground">Reactivación:</strong> El cliente puede reactivar el servicio pagando el ciclo vencido. isJuanDev lo reactivará dentro de 1 día hábil tras confirmar el pago, sin cobro adicional por reconexión.
               </li>
               <li>
-                <strong className="text-foreground">Terminación por falta de pago:</strong> Si transcurren 30 días desde la suspensión sin pago, el plan mensual se entenderá cancelado. IsJuanDev conservará la configuración del cliente durante 30 días adicionales y, pasado ese plazo, podrá eliminarla. Antes de eso, el cliente puede solicitar una copia de sus datos y configuraciones.
+                <strong className="text-foreground">Terminación por falta de pago:</strong> Si transcurren 30 días desde la suspensión sin pago, el plan mensual se entenderá cancelado. isJuanDev conservará la configuración del cliente durante 30 días adicionales y, pasado ese plazo, podrá eliminarla. Antes de eso, el cliente puede solicitar una copia de sus datos y configuraciones.
               </li>
               <li>
-                <strong className="text-foreground">Pago anual:</strong> El pago anual se realiza por adelantado y no es reembolsable por meses no utilizados, salvo cuando la falta de prestación del servicio sea imputable a IsJuanDev.
+                <strong className="text-foreground">Cancelación voluntaria:</strong> El cliente puede cancelar notificando antes de su siguiente fecha de corte; la cancelación aplica a partir del siguiente ciclo. Si cancela el asistente antes de cumplir la permanencia mínima de 3 meses, deberá pagar los meses restantes hasta completarla.
               </li>
               <li>
-                <strong className="text-foreground">Cancelación voluntaria:</strong> El cliente puede cancelar notificando antes de su siguiente fecha de corte; la cancelación aplica a partir del siguiente ciclo. Si cancela antes de cumplir la permanencia mínima de 3 meses, deberá pagar los meses restantes hasta completarla.
-              </li>
-              <li>
-                <strong className="text-foreground">Entrega al cancelar:</strong> Al cancelar el plan Crecimiento o Pro, el asistente se desactiva y el cliente recibe una exportación de sus prospectos (Google Sheets o CSV). Al cancelar una web por suscripción sin ejercer la opción de compra, la web se despublica y el cliente conserva su dominio, textos e imágenes. Al cancelar el plan Esencial, Crecimiento o Pro, IsJuanDev transfiere el dominio al cliente sin costo, entregándole el código de autorización y el acceso necesario para trasladarlo al registrador que elija.
+                Al cancelar el asistente se entrega una exportación de prospectos. Al terminar el mantenimiento se facilitan los accesos para transferir el dominio.
               </li>
             </ul>
           </section>
@@ -127,7 +112,7 @@ export default function TerminosPage() {
               3. Propiedad Intelectual y Código Entregado
             </h2>
             <p>
-              Una vez cancelado el 100% del valor acordado del proyecto (en una web por suscripción, al ejercer la opción de compra):
+              Una vez pagado el valor total del proyecto:
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>El cliente adquiere la titularidad total sobre el código fuente, flujos de trabajo e interfaces desarrolladas para su solución.</li>
@@ -141,12 +126,12 @@ export default function TerminosPage() {
               4. Servicios y Costos de Terceros
             </h2>
             <p>
-              El cliente reconoce que ciertos servicios complementarios dependen de proveedores tecnológicos de infraestructura ajenos a IsJuanDev:
+              El cliente reconoce que ciertos servicios complementarios dependen de proveedores tecnológicos de infraestructura ajenos a isJuanDev:
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>Costos de consumo de la API oficial de WhatsApp (Meta / Cloud API / BSP).</li>
-              <li>Registro y renovación de dominios de internet, salvo cuando estén incluidos en el plan contratado: webs en pago único (primer año) y webs en modalidad mensual (mientras esté vigente la mensualidad). El dominio se registra a nombre del cliente.</li>
-              <li>Consumos directos de tokens o saldo en plataformas de modelos de lenguaje (OpenAI, DeepSeek, Anthropic) cuando el cliente no cuente con el plan Crecimiento o Pro, que los cubre dentro de un uso razonable.</li>
+              <li>Renovación del dominio y alojamiento después del primer año, salvo si hay mantenimiento contratado.</li>
+              <li>Consumo de IA que exceda los límites definidos en la cotización.</li>
             </ul>
           </section>
 
@@ -155,7 +140,7 @@ export default function TerminosPage() {
               5. Limitación de Responsabilidad
             </h2>
             <p>
-              IsJuanDev diseña e implementa soluciones con altos estándares de ingeniería y buenas prácticas de seguridad. Sin embargo, no se hace responsable por caídas generales de servicios de terceros (interrupciones globales de Meta, OpenAI, Vercel o proveedores DNS), ni por modificaciones o alteraciones al código realizadas por personas ajenas al equipo de IsJuanDev tras la entrega final.
+              isJuanDev diseña e implementa soluciones con altos estándares de ingeniería y buenas prácticas de seguridad. Sin embargo, no se hace responsable por caídas generales de servicios de terceros (interrupciones globales de Meta, OpenAI, Vercel o proveedores DNS), ni por modificaciones o alteraciones al código realizadas por personas ajenas al equipo de isJuanDev tras la entrega final.
             </p>
           </section>
 
@@ -165,11 +150,11 @@ export default function TerminosPage() {
             </h2>
             <p>
               Para cualquier consulta o solicitud relativa a los presentes Términos, comunícate a través del correo{' '}
-              <a href={`mailto:${SITE_CONFIG.email}`} className="text-primary hover:underline">
+              <a href={`mailto:${SITE_CONFIG.email}`} className="text-primary underline underline-offset-4 hover:text-foreground">
                 {SITE_CONFIG.email}
               </a>{' '}
               o mediante el canal de WhatsApp habilitado en{' '}
-              <a href="https://www.isjuandev.com" className="text-primary hover:underline">
+              <a href="https://www.isjuandev.com" className="text-primary underline underline-offset-4 hover:text-foreground">
                 www.isjuandev.com
               </a>.
             </p>

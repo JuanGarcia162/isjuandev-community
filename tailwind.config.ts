@@ -18,11 +18,11 @@ const config: Config = {
         lg: '1.75rem',
       },
       screens: {
-        sm: '73.75rem',
-        md: '73.75rem',
-        lg: '73.75rem',
-        xl: '73.75rem',
-        '2xl': '73.75rem',
+        sm: '82.5rem',
+        md: '82.5rem',
+        lg: '82.5rem',
+        xl: '82.5rem',
+        '2xl': '82.5rem',
       },
     },
     extend: {

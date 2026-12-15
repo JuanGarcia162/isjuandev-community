@@ -1,5 +1,5 @@
 export const SITE_CONFIG = {
-  name: 'Juan Diego (IsJuanDev)',
+  name: 'Juan Diego (isJuanDev)',
   role: 'Consultor de Automatizaciones IA & Desarrollador Web FullStack',
   title: 'Juan Diego — Webs de Alta Conversión & Automatizaciones con IA',
   description: 'Ayudo a empresas y negocios a captar más clientes, responder en menos de 60 segundos y automatizar sus operaciones repetitivas con software moderno.',

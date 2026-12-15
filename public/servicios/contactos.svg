@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" fill="none" font-family="Arial,sans-serif">
+  <title>Un formulario crea un contacto y avisa al equipo</title>
+  <rect width="720" height="460" fill="#10131b"/>
+  <rect x="35" y="78" width="268" height="306" rx="14" fill="#191e29" stroke="#394254"/>
+  <g font-size="21" fill="#f4f6fa">
+    <text x="58" y="124" font-size="25" font-weight="bold">Pedir una llamada</text>
+    <text x="58" y="170" font-size="18" fill="#b4becf">Nombre</text>
+    <rect x="58" y="184" width="222" height="46" rx="6" fill="#111620" stroke="#394254"/>
+    <text x="71" y="214">Laura Pérez</text>
+    <text x="58" y="271" font-size="18" fill="#b4becf">Horario</text>
+    <rect x="58" y="285" width="222" height="46" rx="6" fill="#111620" stroke="#394254"/>
+    <text x="71" y="315">Por la tarde</text>
+    <path d="m247 304 7 7 7-7" stroke="#91c5ff" stroke-width="2"/>
+  </g>
+  <path d="M303 231h33q20 0 20-20v-64q0-19 19-19h44m-116 103h33q20 0 20 20v64q0 19 19 19h44" stroke="#77acfa" stroke-width="2.5"/>
+  <g fill="#91c5ff"><circle cx="303" cy="231" r="6"/><circle cx="419" cy="128" r="6"/><circle cx="419" cy="334" r="6"/></g>
+  <g fill="#202b3c" stroke="#475a78"><rect x="420" y="54" width="264" height="148" rx="14"/><rect x="420" y="260" width="264" height="148" rx="14"/></g>
+  <g font-size="20" fill="#91c5ff"><text x="444" y="95">Lista de clientes</text><text x="444" y="301">Aviso a ventas</text></g>
+  <g font-size="23" fill="#f4f6fa"><text x="444" y="144" font-weight="bold">Laura Pérez</text><text x="444" y="350" font-weight="bold">Llamar a Laura</text></g>
+  <g font-size="18" fill="#c4cee0"><text x="444" y="175">Contacto creado</text><text x="444" y="381">Hoy por la tarde</text></g>
+  <path d="m636 89 6 6 13-15m-19 215 6 6 13-15" stroke="#65dcb0" stroke-linecap="round" stroke-width="3"/>
+</svg>

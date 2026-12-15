@@ -1,20 +1,21 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { WhatsAppIcon } from '@/components/platform-icons'
 import { SITE_CONFIG } from '@/lib/config'
 import { cn } from '@/lib/utils'
 
 /**
  * Botón flotante de WhatsApp, visible solo en móvil.
- * Se oculta cuando la sección de contacto o el footer están en pantalla,
- * porque ahí ya hay CTAs de WhatsApp y el botón taparía contenido.
+ * Se oculta sobre los ejemplos de servicio y las zonas de contacto.
  */
 export function WhatsAppFloat() {
+  const pathname = usePathname()
   const [hidden, setHidden] = useState(false)
 
   useEffect(() => {
-    const targets = [document.getElementById('contacto'), document.querySelector('footer')].filter(
+    const targets = [document.getElementById('solucion'), document.getElementById('contacto'), document.querySelector('footer')].filter(
       (el): el is HTMLElement => el !== null
     )
     if (targets.length === 0) return
@@ -29,7 +30,7 @@ export function WhatsAppFloat() {
     })
     targets.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [])
+  }, [pathname])
 
   return (
     <a

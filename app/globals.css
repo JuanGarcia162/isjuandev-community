@@ -21,12 +21,36 @@ html {
 /* Escala por resolución: todo el sitio está en rem (texto, espacios, anchos),
    así que subir el tamaño base agranda la página completa sin desordenarla.
    1440 px = base 16 px. En 4K (3840 px CSS) se ve como un 1920 al doble. */
-@media (min-width: 1680px) { html { font-size: 106.25%; } }
-@media (min-width: 1920px) { html { font-size: 112.5%; } }
-@media (min-width: 2240px) { html { font-size: 125%; } }
-@media (min-width: 2560px) { html { font-size: 137.5%; } }
-@media (min-width: 3200px) { html { font-size: 168.75%; } }
-@media (min-width: 3840px) { html { font-size: 200%; } }
+@media (min-width: 1680px) {
+  html {
+    font-size: 106.25%;
+  }
+}
+@media (min-width: 1920px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 2240px) {
+  html {
+    font-size: 125%;
+  }
+}
+@media (min-width: 2560px) {
+  html {
+    font-size: 137.5%;
+  }
+}
+@media (min-width: 3200px) {
+  html {
+    font-size: 168.75%;
+  }
+}
+@media (min-width: 3840px) {
+  html {
+    font-size: 200%;
+  }
+}
 
 /* Al navegar a un ancla, deja espacio para el header fijo (4 rem) */
 section[id] {
@@ -53,46 +77,43 @@ button:focus-visible {
 @layer base {
   :root {
     --font-body: var(--font-sans-base);
-    --font-display: var(--font-sans-base);
+    --font-display: var(--grotesk);
 
-    /* Identidad 2027 · Noche azul — modo oscuro único. Ver design.md */
-    --background: 222 49% 9%;         /* Noche #0B1220 */
-    --foreground: 216 44% 95%;        /* Nube #EEF2F8 */
+    --background: 223 30% 4.5%;
+    --foreground: 220 37% 97%;
 
-    --card: 219 46% 12%;              /* Superficie #111B2E */
-    --card-foreground: 216 44% 95%;
-    --surface-2: 219 43% 17%;         /* Superficie 2 #18253D */
-    --popover: 219 46% 12%;
-    --popover-foreground: 216 44% 95%;
+    --card: 224 26% 8.4%;
+    --card-foreground: 220 37% 97%;
+    --surface-2: 221 24% 13%;
+    --popover: 224 26% 8.4%;
+    --popover-foreground: 220 37% 97%;
 
-    /* Celeste — la acción principal (CTA). Texto Noche encima */
-    --primary: 207 100% 74%;          /* #7CC4FF */
-    --primary-foreground: 222 49% 9%;
+    --primary: 212 100% 78%;
+    --primary-foreground: 223 30% 4.5%;
 
-    /* Azul — todo lo que es conversación, checks y estados */
-    --secondary: 217 91% 60%;         /* #3B82F6 */
-    --secondary-foreground: 222 49% 9%;
+    --secondary: 222 100% 66%;
+    --secondary-foreground: 223 30% 4.5%;
 
-    --accent: 219 43% 17%;
-    --accent-foreground: 216 44% 95%;
+    --accent: 221 24% 13%;
+    --accent-foreground: 220 37% 97%;
 
-    --muted: 219 43% 17%;
-    --muted-foreground: 216 23% 71%;  /* #A3B1C6 */
+    --muted: 221 24% 13%;
+    --muted-foreground: 221 15% 68%;
 
     --destructive: 2 75% 60%;
-    --destructive-foreground: 216 44% 95%;
+    --destructive-foreground: 220 37% 97%;
 
-    --border: 219 37% 22%;            /* #23324D */
+    --border: 223 18% 20%;
     --input: 219 37% 26%;
-    --ring: 207 100% 74%;
+    --ring: 212 100% 78%;
 
-    --bubble: 218 56% 27%;            /* Burbuja #1E3A6B */
+    --bubble: 218 56% 27%;
 
-    --chart-1: 207 100% 74%;
-    --chart-2: 217 91% 60%;
+    --chart-1: 212 100% 78%;
+    --chart-2: 222 100% 66%;
     --chart-3: 217 60% 42%;
     --chart-4: 190 80% 60%;
-    --chart-5: 216 23% 71%;
+    --chart-5: 221 15% 68%;
 
     --radius: 1.25rem;
   }
@@ -104,12 +125,12 @@ button:focus-visible {
 @layer components {
   /* Secciones */
   .section {
-    padding: 4rem 0;
+    padding-block: 4rem;
   }
 
   @media (min-width: 768px) {
     .section {
-      padding: 6.5rem 0;
+      padding-block: 6.5rem;
     }
   }
 
@@ -350,7 +371,7 @@ button:focus-visible {
   .card-editorial {
     background: hsl(var(--card));
     border: 1px solid hsl(var(--border));
-    border-radius: 1.25rem;
+    border-radius: 0.6rem;
     padding: 1.625rem;
     position: relative;
     overflow: hidden;
@@ -521,7 +542,9 @@ button:focus-visible {
     align-items: center;
     gap: 0.3125rem;
     color: hsl(var(--primary));
-    transition: transform 0.2s ease, color 0.2s ease;
+    transition:
+      transform 0.2s ease,
+      color 0.2s ease;
   }
 
   .project-actions a:hover,
@@ -838,7 +861,7 @@ button:focus-visible {
     margin-top: 1.25rem;
     border: 1px solid hsl(var(--primary) / 0.45);
     border-radius: 0.625rem;
-    background: linear-gradient(120deg, hsl(var(--card)), hsl(var(--surface-2)));
+    background: hsl(var(--card));
   }
 
   .contact-panel .section-title {
@@ -981,7 +1004,8 @@ button:focus-visible {
 }
 
 @keyframes gradient {
-  0%, 100% {
+  0%,
+  100% {
     background-position: 0% 50%;
   }
   50% {
@@ -995,7 +1019,8 @@ button:focus-visible {
 }
 
 @keyframes float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px);
   }
   50% {
@@ -1005,7 +1030,7 @@ button:focus-visible {
 
 @keyframes pulse-live {
   0% {
-    box-shadow: 0 0 0 0 hsl(0 75% 60% / .45);
+    box-shadow: 0 0 0 0 hsl(0 75% 60% / 0.45);
   }
 
   70% {
@@ -1029,4 +1054,254 @@ button:focus-visible {
   html {
     scroll-behavior: auto;
   }
+}
+
+.nav-shell {
+  top: 0;
+  width: 100%;
+  background: hsl(var(--background));
+  border-bottom: 1px solid transparent;
+}
+.nav-shell.compact,
+.nav-shell:has(button[aria-expanded='true']) {
+  border-color: hsl(var(--border));
+}
+.studio {
+  position: relative;
+  isolation: isolate;
+}
+.studio-grid {
+  display: grid;
+  align-items: center;
+  gap: 3rem;
+  padding-block: clamp(3rem, 5.5vw, 6rem);
+}
+.intro h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 9.9vw, 5rem);
+  line-height: 1.01;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+.intro p {
+  max-width: 32rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  color: #b0b8c9;
+  margin: 1.8rem 0 2rem;
+  line-height: 1.55;
+}
+.sim {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 34rem);
+  margin: auto;
+}
+.switcher {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.switcher button {
+  font-size: clamp(0.79rem, 3vw, 1rem);
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  color: hsl(var(--muted-foreground));
+}
+.switcher button[aria-pressed='true'] {
+  border-color: #91c5ff;
+  color: white;
+}
+.scene {
+  padding: 1.4rem 0;
+}
+.sim .scene {
+  padding: 0;
+  margin: 1rem 0;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  background: #14191f;
+}
+.shop,
+.conversation {
+  padding: clamp(1rem, 2vw, 1.65rem);
+}
+.shop {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: #202b3c;
+  color: #f4f6fa;
+}
+.conversation {
+  min-height: 18rem;
+}
+.chatline {
+  width: fit-content;
+  max-width: 90%;
+  background: #315dc3;
+  border-radius: 18px 18px 4px 18px;
+  padding: 0.72rem 1rem;
+  margin: 1.4rem 0 0.85rem auto;
+  font-size: 0.97rem;
+}
+.chatline.reply {
+  margin: 0 auto 1.3rem 0;
+  background: #ffffff13;
+  border-radius: 18px 18px 18px 4px;
+  animation-delay: 0.32s;
+}
+.receipt {
+  display: flex;
+  width: 100%;
+  color: #73e9ba;
+  align-items: center;
+  text-align: left;
+  gap: 0.6rem;
+  border-top: 1px solid #ffffff20;
+  padding-top: 1rem;
+  min-height: 4rem;
+  font-weight: 600;
+}
+.receipt:hover {
+  color: white;
+}
+@media (min-width: 1024px) {
+  .studio-grid {
+    grid-template-columns: 1.12fr 1fr;
+    min-height: min(74svh, 49rem);
+  }
+  .intro h1 {
+    font-size: clamp(3rem, 5.05vw, 4.45rem);
+    text-wrap: balance;
+  }
+}
+@media (max-width: 640px) {
+  .nav-shell > div:first-of-type {
+    padding: 0 1rem;
+  }
+  .intro > div {
+    justify-content: center;
+  }
+  .studio-grid {
+    padding-top: 2.5rem;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene,
+  .chatline,
+  .receipt {
+    animation: arrive 0.55s cubic-bezier(0.18, 0.8, 0.28, 1) backwards;
+  }
+  .chatline {
+    animation-delay: 0.16s;
+  }
+  .receipt {
+    animation-delay: 0.35s;
+  }
+  a svg {
+    transition: transform 0.2s;
+  }
+  a:hover svg {
+    transform: translateY(-2px);
+  }
+  details[open] p {
+    animation: arrive 0.25s;
+  }
+}
+details[open] summary svg {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+footer a {
+  overflow-wrap: anywhere;
+}
+.services {
+  border-top: 1px solid hsl(var(--border));
+  display: grid;
+  gap: 1.5rem;
+}
+.service-index {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1rem;
+}
+.service-index button {
+  min-height: 3.75rem;
+  padding: 0.6rem 0;
+  font-size: clamp(0.92rem, 1.65vw, 1.45rem);
+  text-align: left;
+  color: hsl(var(--muted-foreground));
+  border-bottom: 1px solid hsl(var(--border));
+}
+.service-index button[aria-pressed='true'] {
+  border-color: #91c5ff;
+  color: #91c5ff;
+  font-weight: 600;
+}
+.service-index button:hover {
+  color: white;
+}
+.services figure img {
+  background: #10131b;
+}
+@media (min-width: 900px) {
+  .services {
+    grid-template-columns: 0.83fr 1.17fr;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+  .service-index {
+    grid-template-columns: 1fr;
+    margin-top: 2.8rem;
+  }
+  .service-index button {
+    min-height: 4.5rem;
+  }
+}
+@media (max-width: 380px) {
+  #precios article {
+    padding: 1rem;
+  }
+  #precios article a {
+    padding-inline: 0.6rem;
+    font-size: 0.88rem;
+  }
+  .section-title {
+    overflow-wrap: anywhere;
+    font-size: 1.8rem;
+  }
+}
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  padding: 1rem;
+  background: hsl(var(--background));
+  border-radius: 1rem;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+  z-index: 1;
+}
+#contenido {
+  scroll-margin-top: 5rem;
+}
+summary:focus-visible,
+input[type='range']:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
 }
