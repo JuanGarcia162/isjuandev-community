@@ -9,12 +9,12 @@ export function Wordmark({ size = 'sm', className }: WordmarkProps) {
   return (
     <span
       className={cn(
-        'font-display font-bold tracking-tight inline-flex items-center gap-2',
-        size === 'lg' ? 'text-3xl sm:text-4xl' : 'text-xl',
+        'font-display font-semibold tracking-[-0.03em] inline-flex items-center text-foreground',
+        size === 'lg' ? 'text-3xl sm:text-4xl' : 'text-[1.35rem]',
         className
       )}
     >
-      <span className="text-foreground">IsJuanDev</span>
+      IsJuanDev
     </span>
   )
 }

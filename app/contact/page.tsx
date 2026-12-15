@@ -6,9 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { Reveal } from '@/components/motion/reveal'
 import { 
-  Send, 
   CheckCircle2, 
   Clock, 
   ShieldCheck, 
@@ -18,6 +16,20 @@ import {
 } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/platform-icons'
 import { SITE_CONFIG } from '@/lib/config'
+import { PACKAGES, WEB_COMPLETA, CUSTOM_SYSTEM, formatCopShort, getTier } from '@/lib/data/pricing'
+
+const SERVICE_OPTIONS = [
+  ...[...PACKAGES]
+    .sort((a, b) => Number(b.highlight) - Number(a.highlight))
+    .map((p) => {
+      const monthly = p.oneTime.monthlyCop ? ` + ${formatCopShort(p.oneTime.monthlyCop)}/mes` : ''
+      return `Paquete ${p.name} (${formatCopShort(p.oneTime.setupCop)}${p.id === 'arranque' ? '' : monthly})${p.highlight ? ', recomendado' : ''}`
+    }),
+  `${WEB_COMPLETA.title} (${formatCopShort(WEB_COMPLETA.oneTimeCop)})`,
+  `Plan mensual Pro (${formatCopShort(getTier('pro').priceCop)}/mes)`,
+  `${CUSTOM_SYSTEM.title} (desde ${formatCopShort(CUSTOM_SYSTEM.priceCop)})`,
+  'Solo la auditoría gratis en video (90 s)',
+]
 
 export default function ContactPage() {
   const [formSubmitted, setFormSubmitted] = useState(false)
@@ -26,7 +38,7 @@ export default function ContactPage() {
     email: '',
     phone: '',
     website: '',
-    service: 'Pack Crecimiento Completo: Web + Asistente WhatsApp ($1.990.000 COP / ~$603 USD ref.)',
+    service: SERVICE_OPTIONS[0],
     message: ''
   })
 
@@ -44,58 +56,40 @@ export default function ContactPage() {
 
       <section className="section" id="contacto" data-line="contacto">
         <div className="container mx-auto">
-          <Reveal>
-            <div className="flex items-center gap-3 mb-2">
-              <span className="section-label mb-0">Contacto Directo</span>
-              <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                Respuesta humana en menos de 2 horas
-              </span>
-            </div>
-          </Reveal>
-          <Reveal delay={60}>
-            <h1 className="section-title">
-              Hablemos de tu Proyecto<span className="text-primary">.</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={120}>
-            <p className="section-lead max-w-2xl text-muted-foreground mb-12">
-              ¿Tu web no genera ventas o pierdes horas respondiendo WhatsApp de forma manual? 
-              Cuéntame qué necesitas y te responderé con un diagnóstico y plan de acción claro.
-            </p>
-          </Reveal>
+          <h1 className="section-title">Cuéntame de tu negocio.</h1>
+          <p className="section-lead mb-12">
+            ¿Llegan visitas pero nadie escribe, o pierdes horas respondiendo WhatsApp a mano? Cuéntame qué pasa y te respondo yo, normalmente en menos de 2 horas, con un diagnóstico y un plan claro.
+          </p>
 
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             {/* Formulario Comercial */}
             <div className="lg:col-span-7">
-              <Reveal delay={180}>
-                <div className="card-editorial p-7 md:p-9 border border-border/80 rounded-2xl bg-card/60">
+              <div>
+                <div className="rounded-[20px] bg-card p-6 md:p-9">
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="p-2.5 rounded-lg bg-primary/10 text-primary">
-                      <Send className="h-5 w-5" />
-                    </div>
                     <div>
                       <h2 className="font-display font-bold text-xl text-foreground">
-                        Formulario de Diagnóstico
+                        Pide tu diagnóstico
                       </h2>
-                      <p className="text-xs text-muted-foreground">
-                        Te contestaré directamente a tu WhatsApp o correo con una estimación.
+                      <p className="text-sm text-muted-foreground">
+                        Al enviarlo se abre WhatsApp con tu mensaje listo. Te respondo con una estimación.
                       </p>
                     </div>
                   </div>
 
                   {formSubmitted ? (
-                    <div className="p-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-center my-6">
-                      <CheckCircle2 className="h-10 w-10 text-emerald-400 mx-auto mb-3" />
+                    <div className="p-6 rounded-xl border border-primary/30 bg-primary/10 text-center my-6">
+                      <CheckCircle2 className="h-10 w-10 text-primary mx-auto mb-3" />
                       <h3 className="font-display font-bold text-lg text-foreground mb-1">
-                        ¡Mensaje Preparado!
+                        Tu mensaje está listo
                       </h3>
                       <p className="text-sm text-muted-foreground mb-4">
-                        Se ha abierto WhatsApp con tu mensaje. Si no abrió automáticamente, haz clic abajo:
+                        Abrimos WhatsApp con tu mensaje. Si no se abrió, usa este botón:
                       </p>
-                      <Button asChild className="gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold">
+                      <Button asChild className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full font-semibold">
                         <a href={SITE_CONFIG.getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
                           <WhatsAppIcon className="h-4 w-4" />
-                          Abrir WhatsApp Ahora
+                          Abrir WhatsApp
                         </a>
                       </Button>
                     </div>
@@ -103,8 +97,8 @@ export default function ContactPage() {
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <Label htmlFor="name" className="font-mono text-xs text-muted-foreground">
-                            Nombre o Empresa *
+                          <Label htmlFor="name" className="text-sm font-semibold text-foreground">
+                            Tu nombre o el de tu negocio *
                           </Label>
                           <Input 
                             id="name" 
@@ -115,8 +109,8 @@ export default function ContactPage() {
                           />
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="phone" className="font-mono text-xs text-muted-foreground">
-                            WhatsApp / Teléfono *
+                          <Label htmlFor="phone" className="text-sm font-semibold text-foreground">
+                            Tu WhatsApp *
                           </Label>
                           <Input 
                             id="phone" 
@@ -131,8 +125,8 @@ export default function ContactPage() {
 
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <Label htmlFor="email" className="font-mono text-xs text-muted-foreground">
-                            Correo Electrónico *
+                          <Label htmlFor="email" className="text-sm font-semibold text-foreground">
+                            Tu correo *
                           </Label>
                           <Input 
                             id="email" 
@@ -144,8 +138,8 @@ export default function ContactPage() {
                           />
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="website" className="font-mono text-xs text-muted-foreground">
-                            Web actual o Instagram (Opcional)
+                          <Label htmlFor="website" className="text-sm font-semibold text-foreground">
+                            Tu web o Instagram (opcional)
                           </Label>
                           <Input 
                             id="website" 
@@ -157,27 +151,26 @@ export default function ContactPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="service" className="font-mono text-xs text-muted-foreground">
+                        <Label htmlFor="service" className="text-sm font-semibold text-foreground">
                           ¿Qué solución te interesa? *
                         </Label>
                         <select 
                           id="service"
-                          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="flex h-12 w-full rounded-xl border border-input bg-background px-4 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                           value={formData.service}
                           onChange={(e) => setFormData({...formData, service: e.target.value})}
                         >
-                          <option value="Pack Crecimiento Completo: Web + Asistente WhatsApp ($1.990.000 COP / ~$603 USD ref.)">Pack Crecimiento Completo: Web + Asistente WhatsApp ($1.990.000 COP / ~$603 USD ref.) [Recomendado]</option>
-                          <option value="Web Express (Desde $290.000 COP + $69.000 COP/mes)">Web Express (Desde $290.000 COP + $69.000 COP/mes)</option>
-                          <option value="Tu Nueva Web para Vender (Desde $690.000 COP + $69.000 COP/mes)">Tu Nueva Web para Vender (Desde $690.000 COP + $69.000 COP/mes)</option>
-                          <option value="Asistente Automático de WhatsApp (Instalación $490.000 COP / ~$148 USD ref. + $149.000 COP/mes)">Asistente Automático de WhatsApp (Instalación $490.000 COP / ~$148 USD ref. + $149.000 COP/mes)</option>
-                          <option value="Sistema a Medida / Pasarelas / CRM (Desde $2.800.000 COP / ~$848 USD ref.)">Sistema a Medida / Pasarelas / CRM (Desde $2.800.000 COP / ~$848 USD ref.)</option>
-                          <option value="Auditoría de Proceso Gratuita (90s)">Solo Auditoría de Proceso en Video (90s)</option>
+                          {SERVICE_OPTIONS.map((option) => (
+                            <option key={option} value={option}>
+                              {option}
+                            </option>
+                          ))}
                         </select>
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="message" className="font-mono text-xs text-muted-foreground">
-                          ¿Cuál es el mayor dolor o problema de tu negocio hoy? *
+                        <Label htmlFor="message" className="text-sm font-semibold text-foreground">
+                          ¿Qué te está costando clientes hoy? *
                         </Label>
                         <Textarea 
                           id="message" 
@@ -189,63 +182,60 @@ export default function ContactPage() {
                         />
                       </div>
 
-                      <Button type="submit" size="lg" className="w-full gap-2 bg-primary text-primary-foreground font-semibold mt-4">
+                      <Button type="submit" size="lg" className="w-full h-auto min-h-[52px] gap-2 rounded-full bg-primary text-primary-foreground text-base font-semibold mt-4">
                         <WhatsAppIcon className="h-4 w-4" />
-                        Enviar y Abrir WhatsApp
+                        Enviar por WhatsApp
                       </Button>
                     </form>
                   )}
                 </div>
-              </Reveal>
+              </div>
             </div>
 
             {/* Sidebar de Contacto Rápido & Garantías */}
             <div className="lg:col-span-5 space-y-6">
               {/* WhatsApp Direct Card */}
-              <Reveal delay={240}>
-                <div className="card-editorial p-7 rounded-2xl border-primary/50 bg-gradient-to-b from-card to-background">
+              <div>
+                <div className="rounded-[20px] bg-primary p-7 text-primary-foreground">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400">
-                      <WhatsAppIcon className="h-6 w-6" />
-                    </div>
                     <div>
                       <h3 className="font-display font-bold text-lg text-foreground">
                         ¿Prefieres respuesta inmediata?
                       </h3>
-                      <p className="text-xs text-muted-foreground">
-                        Escríbeme por WhatsApp sin formularios
+                      <p className="text-sm text-primary-foreground/80">
+                        Escríbeme por WhatsApp, sin formularios
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                  <p className="text-primary-foreground/80 leading-relaxed mb-6">
                     Si tienes prisa o quieres hacerme una pregunta puntual sobre tu caso, 
                     mi WhatsApp directo es el canal más rápido.
                   </p>
 
-                  <Button size="lg" className="w-full gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold" asChild>
+                  <Button size="lg" className="w-full h-auto min-h-[52px] gap-2 bg-background hover:bg-background/90 text-foreground rounded-full font-semibold" asChild>
                     <a href={SITE_CONFIG.getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
                       <WhatsAppIcon className="h-5 w-5" />
-                      Chatear por WhatsApp
+                      Escribirme por WhatsApp
                     </a>
                   </Button>
                 </div>
-              </Reveal>
+              </div>
 
               {/* Garantías y Confianza */}
-              <Reveal delay={300}>
-                <div className="card-editorial p-7 rounded-2xl border-border/80 bg-card/40 space-y-5">
-                  <p className="font-mono text-xs text-muted-foreground uppercase tracking-wider font-semibold">
-                    Garantías de Trabajo
+              <div>
+                <div className="rounded-[20px] border border-border p-7 space-y-5">
+                  <p className="font-display text-lg font-bold">
+                    Cómo trabajo
                   </p>
 
                   <div className="space-y-4">
                     <div className="flex items-start gap-3">
-                      <Clock className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
+                      <Clock className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                       <div>
-                        <b className="text-sm text-foreground block">Sprints de 3 a 7 Días</b>
-                        <span className="text-xs text-muted-foreground">
-                          Entrega rápida sin meses de retrasos ni reuniones de relleno.
+                        <b className="text-foreground block">Entrega en 2 a 7 días</b>
+                        <span className="text-sm text-muted-foreground">
+                          Sin meses de espera ni reuniones de relleno.
                         </span>
                       </div>
                     </div>
@@ -253,29 +243,29 @@ export default function ContactPage() {
                     <div className="flex items-start gap-3">
                       <ShieldCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                       <div>
-                        <b className="text-sm text-foreground block">Esquema Seguro 50/50</b>
-                        <span className="text-xs text-muted-foreground">
-                          50% para apartar el sprint e iniciar, y 50% al entregarte la solución funcionando.
+                        <b className="text-foreground block">Pagas 50% al empezar y 50% al final</b>
+                        <span className="text-sm text-muted-foreground">
+                          El resto lo pagas cuando todo está funcionando. El paquete Arranque se paga completo al inicio.
                         </span>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <Zap className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
+                      <Zap className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                       <div>
-                        <b className="text-sm text-foreground block">Ingeniero Senior a Cargo</b>
-                        <span className="text-xs text-muted-foreground">
-                          8+ años de experiencia. Trato directo, código limpio y soporte post-lanzamiento.
+                        <b className="text-foreground block">Lo hago yo, de principio a fin</b>
+                        <span className="text-sm text-muted-foreground">
+                          Más de 8 años de experiencia, trato directo y soporte después de entregar.
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-border/50 text-xs font-mono text-muted-foreground">
-                    <p>Email: <a href={`mailto:${SITE_CONFIG.email}`} className="text-primary hover:underline">{SITE_CONFIG.email}</a></p>
+                  <div className="pt-4 border-t border-border text-sm text-muted-foreground">
+                    <p>También por correo: <a href={`mailto:${SITE_CONFIG.email}`} className="font-semibold text-primary underline underline-offset-4">{SITE_CONFIG.email}</a></p>
                   </div>
                 </div>
-              </Reveal>
+              </div>
             </div>
           </div>
         </div>

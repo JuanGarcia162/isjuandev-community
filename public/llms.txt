@@ -1,6 +1,6 @@
 # IsJuanDev — Páginas Web de Alta Conversión y Asistente de WhatsApp con IA
 
-> Especialista en diseño de páginas web de alta conversión y configuración de asistentes de WhatsApp con IA para atender consultas, cotizar y agendar clientes automáticamente en Colombia y el mundo.
+> Desarrollador de páginas web para negocios y configuración de asistentes de WhatsApp con IA para atender consultas, cotizar y agendar clientes automáticamente en Colombia y el mundo.
 
 ## Información General
 - **Consultor e Ingeniero:** Juan Diego García Castaño (IsJuanDev)
@@ -9,68 +9,54 @@
 - **Contacto:** hola@isjuandev.com
 - **WhatsApp:** https://wa.me/573178073598
 
-## Soluciones & Precios (Transparencia Comercial)
-Todos los precios se cobran en COP; el USD es una referencia a 3.300 COP/USD. Las webs compradas son 100% del cliente desde la entrega; las webs en suscripción pasan a ser del cliente al completar el pago de la opción de compra.
+## Paquetes y precios
+Todos los precios se cobran en COP; el USD es una referencia a 3.300 COP/USD. Garantía: si en la entrega algo no funciona como se acordó, se corrige sin costo.
 
-La página principal muestra tres planes: Web Express, Asistente Automático de WhatsApp y Pack Crecimiento Completo. Tu Nueva Web para Vender y los Sistemas a Medida se ofrecen aparte, para quien necesita algo más grande.
+La página principal muestra tres paquetes con un selector "Pago único" / "Mensual". La modalidad mensual solo aplica a los paquetes que incluyen web; el asistente siempre lleva mensualidad.
 
-1. **Web Express**
-   - **Enfoque:** Lanza tu presencia profesional y empieza a recibir contactos de inmediato.
+1. **Arranque** — para negocios sin web o con una que no les trae mensajes.
    - **Plazo:** 2 a 3 días hábiles.
-   - **Precio en suscripción (entrada):** $290.000 COP (~$88 USD ref.) de instalación + plan Esencial $69.000 COP/mes (incluye hosting y renovación de dominio), con permanencia mínima de 3 meses y opción de compra.
-   - **Precio de compra:** $750.000 COP (~$227 USD ref.), pago único, 100% por adelantado. Incluye dominio .com registrado a nombre del cliente y hosting el primer año; desde el segundo año se cubren con el plan Esencial.
-   - **Opción de compra:** la web pasa a ser del cliente cuando lo pagado (instalación + mensualidades) llega a $750.000 COP (7 meses de suscripción), o antes pagando la diferencia.
-   - **Incluye:** Página única basada en la plantilla del nicho, personalizada con marca, textos y fotos; botón directo a WhatsApp; formulario conectado al correo; diseño 100% móvil; 1 ronda de ajustes; dominio .com y hosting (el primer año en compra; incluidos mientras dure el plan Esencial en suscripción); publicación y puesta en marcha.
-   - **No incluye:** páginas adicionales.
+   - **Pago único:** $850.000 COP (~$258 USD ref.), 100% al iniciar. Dominio .com y hosting incluidos el primer año; después, plan Esencial opcional ($79.000 COP/mes).
+   - **Mensual:** $290.000 COP (~$88 USD ref.) + $79.000 COP/mes (incluye hosting y dominio), permanencia mínima de 3 meses. La web pasa a ser del cliente cuando lo pagado llega a $850.000 COP, o antes pagando la diferencia.
+   - **Incluye:** página única con marca, textos y fotos; botón directo a WhatsApp; formulario al correo; diseño para celular; dominio .com a nombre del cliente; 1 ronda de ajustes.
 
-2. **Tu Nueva Web para Vender**
-   - **Enfoque:** Atrae clientes y haz que te contacten de inmediato desde su celular.
-   - **Plazo:** 5 a 7 días hábiles.
-   - **Precio de compra:** $1.450.000 COP (~$439 USD ref.), pago único, 50% anticipo / 50% entrega.
-   - **Precio en suscripción:** $690.000 COP (~$209 USD ref.) de instalación + plan Esencial $69.000 COP/mes (incluye hosting y renovación de dominio), con permanencia mínima de 3 meses y opción de compra.
-   - **Opción de compra:** la web pasa a ser del cliente cuando lo pagado llega a $1.450.000 COP (12 meses de suscripción), o antes pagando la diferencia.
-   - **Incluye:** Página web completa para celulares, textos persuasivos orientados a ventas, botón directo a WhatsApp, formulario al correo, dominio .com incluido el primer año (desde el segundo año se renueva con el plan Esencial), SSL y puesta en marcha. En compra la web es 100% del cliente desde la entrega; en suscripción, con opción de compra.
+2. **Crecimiento** (el más elegido) — web completa + asistente de WhatsApp con IA.
+   - **Plazo:** 7 días.
+   - **Pago único:** $2.290.000 COP (~$694 USD ref.), 50% al iniciar y 50% al entregar, + plan Crecimiento $169.000 COP/mes desde el mes 3 (los 2 primeros meses van incluidos). Ahorro de $288.000 COP frente a comprar la web completa, el asistente y 2 meses de plan por separado.
+   - **Mensual:** $990.000 COP (~$300 USD ref.) + $259.000 COP/mes (incluye el plan Crecimiento), permanencia mínima de 3 meses, con opción de compra de la web al completar $2.290.000 COP.
+   - **Incluye:** web completa con textos de venta; asistente de WhatsApp 24/7; agenda en Google Calendar; escalamiento a una persona; prospectos en Sheets o CRM; reporte mensual.
 
-3. **Asistente Automático de WhatsApp**
-   - **Enfoque:** Responde en menos de 60 segundos 24/7 con control total y derivación a tu equipo.
+3. **Asistente** — para negocios que ya tienen web o redes.
    - **Plazo:** 3 a 5 días hábiles.
-   - **Precio de instalación:** $490.000 COP (~$148 USD ref.), 50% anticipo / 50% entrega.
-   - **Mensualidad:** plan Crecimiento $149.000 COP/mes (~$45 USD/mes ref.), incluido desde la entrega, con permanencia mínima de 3 meses y luego mes a mes.
-   - **Incluye:** Atención inmediata día y noche; configuración y puesta en marcha; respuestas basadas únicamente en la información aprobada por el cliente; agendamiento en Google Calendar; escalamiento humano a tu equipo en casos clave; filtro de curiosos y registro de prospectos en CRM o Sheets; capacitación en video y acompañamiento en la entrega; mensualidad con monitoreo, ajuste de respuestas, consumo de IA con uso razonable y reporte mensual.
-   - **No incluye:** los costos de uso de la API de WhatsApp (los paga el cliente directo al proveedor).
+   - **Precio:** instalación $590.000 COP (~$179 USD ref.), 50% al iniciar y 50% al entregar, + plan Crecimiento $169.000 COP/mes, permanencia mínima de 3 meses.
+   - **Incluye:** respuestas en segundos 24/7 solo con información aprobada; agenda en Google Calendar; escalamiento humano; capacitación en video.
+   - **No incluye:** el costo de uso de la API de WhatsApp (lo paga el cliente directo al proveedor).
 
-4. **Pack Crecimiento Completo (Recomendado)**
-   - **Enfoque:** Tu web de ventas + tu asistente de WhatsApp integrados en un solo sprint de 7 días.
-   - **Plazo:** 7 días hábiles.
-   - **Precio:** $1.990.000 COP (~$603 USD ref.), 50% anticipo / 50% entrega. Ahorro de $248.000 COP frente a contratar web, instalación del asistente y 2 meses de plan Crecimiento por separado.
-   - **Mensualidad:** plan Crecimiento $149.000 COP/mes, con los 2 primeros meses incluidos (valor $298.000 COP); se cobra desde el mes 3, que completa la permanencia mínima, y luego mes a mes.
-   - **Incluye:** Web completa pensada para vender y adaptada 100% a celulares; asistente de WhatsApp 24/7 conectado a los botones de la web; agendamiento automático y respuestas a preguntas frecuentes; escalamiento inmediato al celular del cliente; dominio .com incluido el primer año (desde el segundo año lo renueva el plan Crecimiento), SSL, base de datos y puesta en marcha.
-
-5. **Sistemas a Medida & CRM**
-   - **Enfoque:** Flujos con n8n, pasarelas locales (Wompi, PSE, Stripe), portales privados y automatización de operaciones complejas.
-   - **Proceso:** Primero una Auditoría de Procesos ($200.000 COP, ~$61 USD ref., descontable si se contrata el proyecto) y luego entrega por etapas con presupuesto cerrado.
-   - **Precio:** Desde $2.800.000 COP (~$848 USD ref.).
-
-## Modelo: Instalación + Mensualidad
-Cada servicio tiene una instalación (pago único) y una mensualidad. El asistente, la web por suscripción y el plan Pro tienen permanencia mínima de 3 meses; después, mes a mes avisando antes del siguiente ciclo. En una web por suscripción, la web pasa a ser del cliente cuando lo pagado (instalación + mensualidades) alcanza el precio de compra, o antes pagando la diferencia.
+### Otras opciones
+- **Web completa sola:** $1.650.000 COP (~$500 USD ref.) en pago único, o $790.000 COP + $79.000 COP/mes. Lista en 5 a 7 días.
+- **Sistemas a medida y CRM:** desde $3.200.000 COP (~$970 USD ref.). Pagos con Wompi, PSE o Stripe, CRM, portales privados y automatización con n8n.
+- **Auditoría de procesos:** $200.000 COP (~$61 USD ref.), se descuenta del proyecto si se avanza.
+- **Auditoría gratis de 90 segundos:** video con lo que cambiaría primero en la web o redes del cliente, en menos de 24 horas.
 
 ## Cancelación y dominio
-Si el cliente cancela Esencial, Crecimiento o Pro, el dominio se transfiere al cliente sin costo (código de autorización y acceso para trasladarlo al registrador que elija). En una web por suscripción cancelada sin ejercer la opción de compra, la web se despublica y el cliente conserva su dominio, textos e imágenes.
+Si el cliente cancela Esencial, Crecimiento o Pro, el dominio se transfiere al cliente sin costo. En una web en modalidad mensual cancelada sin ejercer la opción de compra, la web se despublica y el cliente conserva su dominio, textos e imágenes.
 
-## Planes Mensuales
-Pagando el año completo se reciben 2 meses gratis (10 meses de 12): Esencial $690.000 COP/año, Crecimiento $1.490.000 COP/año, Pro $3.490.000 COP/año.
-- **Esencial:** $69.000 COP/mes (~$21 USD/mes ref.). Mantenimiento técnico y cambios menores de textos, imágenes y enlaces; monitoreo de disponibilidad y SSL; soporte por correo y WhatsApp. Opcional y sin permanencia si la web se compró; obligatorio en web por suscripción (incluye hosting y renovación de dominio).
-- **Crecimiento:** $149.000 COP/mes (~$45 USD/mes ref.). Todo Esencial (incluida la renovación del dominio y el hosting) + asistente de WhatsApp monitoreado, ajuste de respuestas, consumo de IA con uso razonable, reporte mensual (consultas atendidas y citas agendadas) y soporte prioritario por WhatsApp. Incluido en el Asistente de WhatsApp.
-- **Pro:** $349.000 COP/mes (~$106 USD/mes ref.). Todo Crecimiento + 1 mejora o flujo nuevo al mes, campañas de reactivación de clientes por WhatsApp y revisión mensual de resultados (30 min).
+## Planes mensuales
+Pagando el año completo se reciben 2 meses gratis (10 meses de 12): Esencial $790.000 COP/año, Crecimiento $1.690.000 COP/año, Pro $3.900.000 COP/año.
+- **Esencial:** $79.000 COP/mes (~$24 USD ref.). Hosting y renovación del dominio, cambios menores, monitoreo y SSL, soporte por WhatsApp y correo.
+- **Crecimiento:** $169.000 COP/mes (~$51 USD ref.). Todo Esencial + monitoreo y ajuste del asistente, consumo de IA (uso razonable), reporte mensual y soporte prioritario.
+- **Pro:** $390.000 COP/mes (~$118 USD ref.). Todo Crecimiento + 1 mejora o flujo nuevo al mes, campañas de reactivación por WhatsApp y revisión mensual de resultados (30 min).
 
-## Enlaces Principales
-- **Inicio / Soluciones:** https://www.isjuandev.com/#servicios
-- **Auditoría Gratuita de 90s:** https://www.isjuandev.com/#auditoria
+## Enlaces principales
+- **Precios:** https://www.isjuandev.com/#precios
+- **Auditoría gratis de 90 s:** https://www.isjuandev.com/#auditoria
+- **Páginas web:** https://www.isjuandev.com/servicios/paginas-web
+- **Asistente de WhatsApp con IA:** https://www.isjuandev.com/servicios/asistente-whatsapp-ia
+- **Automatización con n8n:** https://www.isjuandev.com/servicios/automatizacion-n8n
+- **Sistemas a medida:** https://www.isjuandev.com/servicios/sistemas-a-medida
+- **Proyectos:** https://www.isjuandev.com/projects
+- **Blog:** https://www.isjuandev.com/blog
 - **Sobre Juan Diego:** https://www.isjuandev.com/about
-- **Contacto Directo:** https://www.isjuandev.com/contact
-- **Blog de Aprendizajes:** https://www.isjuandev.com/blog
-- **Tips de Código:** https://www.isjuandev.com/tips
-- **Comunidad y Streams:** https://www.isjuandev.com/comunidad
-- **Archivo de Proyectos:** https://www.isjuandev.com/projects
-- **Política de Privacidad:** https://www.isjuandev.com/privacidad
-- **Términos del Servicio:** https://www.isjuandev.com/terminos
+- **Contacto:** https://www.isjuandev.com/contact
+- **Privacidad:** https://www.isjuandev.com/privacidad
+- **Términos:** https://www.isjuandev.com/terminos

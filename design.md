@@ -1,177 +1,84 @@
-# Design System — IsJuanDev
+# Sistema de diseño — IsJuanDev (identidad 2027 · Noche azul)
 
-> Documento de referencia del sistema de diseño **actual** de `isjuandev-community`.
-> Línea base para el proceso de rebranding de la marca personal.
+> Versión oscura única de la identidad 2027 (diciembre 2026). No hay tema claro. `rebranding-propuesta.md` queda como histórico.
+> Hecho con la skill `frontend-design` (`.claude/skills/frontend-design`).
 
----
+## Brief
 
-## 1. Identidad de Marca
+- **Qué se vende:** páginas web y asistentes de WhatsApp con IA para pymes en Colombia (salones, consultorios, restaurantes, tiendas), con instalación + mensualidad.
+- **Para quién:** dueños de negocio que viven en WhatsApp, no desarrolladores. No les importa el stack; les importa no perder clientes.
+- **Trabajo principal de la página:** que pidan la **auditoría gratis de 90 s por WhatsApp**. Todo CTA termina en WhatsApp.
+- **Tono:** cálido y cercano. Primera persona ("yo reviso tu caso"), frases cortas, sin jerga.
 
-| Atributo | Valor |
-|---|---|
-| Marca | `<IsJuanDev />` |
-| Descripción | Dev Community Hub |
-| Tagline | "Construyendo en público, un stream a la vez" |
-| Posicionamiento | Comunidad de desarrolladores: streams en vivo, blog, consejos y proyectos |
-| Autor | Juan Diego García Castaño |
-| Rol | Desarrollador FullStack \| React & .NET |
+## Idea central
 
-**Propuesta de valor:** Únete mientras construimos proyectos en vivo, compartimos consejos de desarrollo y hacemos crecer nuestra comunidad.
+El momento más característico del mundo del cliente: **son las 9:41 p. m., el negocio está cerrado y entra un mensaje**. El modo oscuro refuerza esa escena nocturna. El hero la plantea, la sección "El costo de no responder" la cuenta con scroll (te escriben → nadie responde → le escribió a otro → o le responde tu asistente) y el cierre la retoma.
 
-**Canales / Redes:**
-| Plataforma | Handle |
-|---|---|
-| Kick | [@isjuandev](https://kick.com/isjuandev) |
-| TikTok | [@isjuandev](https://tiktok.com/@isjuandev) |
-| Instagram | [@isjuandev](https://instagram.com/isjuandev) |
-| GitHub | [isjuandev](https://github.com/isjuandev) |
+## Color
 
----
-
-## 2. Paleta de Color
-
-Tema **único oscuro** (sin modo claro). Los colores se definen como tokens CSS en formato HSL en `app/globals.css` y se consumen vía `hsl(var(--token))` desde `tailwind.config.ts`.
-
-### 2.1 Tokens base
-
-| Token | HSL | Hex aprox. | Uso |
+| Nombre | Hex | Token | Uso |
 |---|---|---|---|
-| `--background` | `210 50% 8%` | `#0a121e` | Fondo principal (azul muy oscuro) |
-| `--foreground` | `200 10% 95%` | `#f1f4f6` | Texto principal claro |
-| `--card` / `--popover` | `210 45% 12%` | `#111a29` | Fondos de tarjetas/popovers |
-| `--card-foreground` | `200 10% 95%` | `#f1f4f6` | Texto sobre tarjetas |
+| Noche | `#0B1220` | `--background` | Fondo. Azul marino casi negro, nunca `#000` |
+| Superficie | `#111B2E` | `--card` | Tarjetas y secciones alternas |
+| Superficie 2 | `#18253D` | `--surface-2` | Elementos sobre tarjetas, mensajes del cliente |
+| Nube | `#EEF2F8` | `--foreground` | Texto principal, blanco azulado |
+| Texto secundario | `#A3B1C6` | `--muted-foreground` | |
+| Borde | `#23324D` | `--border` | |
+| Celeste | `#7CC4FF` | `--primary` | La acción principal (CTA), cifras, foco. Texto Noche encima |
+| Azul | `#3B82F6` | `--secondary` | Todo lo que es conversación: checks, "en línea", botón flotante, logo |
+| Burbuja | `#1E3A6B` | `--bubble` | Mensajes del asistente |
 
-### 2.2 Colores de marca (3 principales)
+Contraste: Nube sobre Noche ≈17:1, Celeste sobre Noche ≈10:1, Noche sobre Azul ≈5:1, texto secundario sobre Noche ≈8:1.
 
-| Token | HSL | Hex aprox. | Rol |
-|---|---|---|---|
-| `--primary` | `190 85% 55%` | `#1ecbe8` | **Azul cyan** — botones, acciones y CTAs |
-| `--secondary` | `35 90% 60%` | `#f2b244` | **Dorado/naranja** — badges y elementos destacados |
-| `--accent` | `200 60% 45%` | `#2e91b8` | **Azul suave** — bordes y elementos sutiles |
+## Movimiento
 
-Foregrounds de marca:
-| Token | HSL | Uso |
-|---|---|---|
-| `--primary-foreground` | `210 50% 8%` | Texto sobre cyan (azul oscuro para contraste) |
-| `--secondary-foreground` | `210 50% 8%` | Texto sobre dorado |
-| `--accent-foreground` | `0 0% 100%` | Texto sobre accent |
+Un solo momento orquestado al cargar: el chat del hero. Una sección con scroll: "El costo de no responder" (celular fijo en escritorio, lista en móvil). El resto del movimiento solo responde a una acción: el selector de precios (`AnimatedPrice`) y el acordeón de la FAQ. Todo respeta "reducir movimiento" vía `MotionProvider`.
 
-### 2.3 Estados y utilitarios
+`Reveal` ya no anima: se conserva como contenedor para no tocar las páginas internas.
 
-| Token | HSL | Uso |
-|---|---|---|
-| `--muted` | `210 30% 18%` | Fondos apagados con tinte azul |
-| `--muted-foreground` | `200 15% 60%` | Texto secundario |
-| `--destructive` | `0 72% 55%` | Rojo para errores |
-| `--destructive-foreground` | `0 0% 100%` | Texto sobre rojo |
-| `--border` / `--input` | `210 35% 22%` | Bordes e inputs |
-| `--ring` | `190 85% 55%` | Focus ring (= primary cyan) |
-| `--radius` | `0.75rem` | Radio de esquinas base |
+## Qué evitamos (aspecto "hecho por IA")
 
-### 2.4 Charts
+- Fundido hacia arriba en cada sección, titulares palabra por palabra, cifras que cuentan, cintas infinitas.
+- Halos de color, rejillas de fondo, brillos que siguen al cursor, sombras de color, desenfoque en la barra de navegación.
+- Etiquetas encima de cada título y una palabra del titular en otro color.
+- Bento con gráficos o calendarios falsos; tarjetas iguales para todo. Las tarjetas solo se usan donde hay que comparar (precios).
+- Separadores con punto medio ("A · B") y flechas añadidas a enlaces.
 
-| Token | HSL | Descripción |
-|---|---|---|
-| `--chart-1` | `190 85% 55%` | Cyan brillante |
-| `--chart-2` | `35 90% 60%` | Dorado |
-| `--chart-3` | `200 60% 45%` | Azul medio |
-| `--chart-4` | `195 70% 50%` | Cyan intermedio |
-| `--chart-5` | `30 85% 55%` | Naranja suave |
+## Tipografía
 
----
+- **Instrument Sans** para todo (titulares y texto), una sola familia. Neogrotesca sobria de trazos rectos: se ve profesional sin ser fría. Reemplazó a Bricolage Grotesque + Figtree, que se leían demasiado informales.
+- Titulares en 600 (seminegrita), tracking −0.025em en los grandes; texto en 400. La familia llega hasta 700, así que no se usa 800.
+- Spline Sans Mono solo para bloques de código del blog/tips.
+- Escala: 16 · 18 · 22 · 28 · 40 · 56/72 (hero). Líneas de texto ≤ 70 caracteres.
 
-## 3. Tipografía
+## Forma
 
-Fuentes cargadas vía `next/font/google` en `app/layout.tsx`:
+- Botones en píldora (como un chat), tarjetas a 20 px, el chat a 28 px: el radio comunica jerarquía.
+- Las tarjetas se separan por superficie y borde; los halos de color (celeste o azul) se reservan para el paquete recomendado, el chat y el celular.
+- Sin etiquetas en mayúsculas, sin "eyebrows" sobre cada título, sin flechas añadidas al texto de botones.
+- Numeración solo donde hay secuencia real: los días del proceso y los pasos de la auditoría.
 
-| Fuente | Variable CSS | Uso |
-|---|---|---|
-| **Inter** | `--font-inter` | Sans-serif, texto general |
-| **JetBrains Mono** | `--font-jetbrains` | Monoespaciada, código (`font-mono`) |
+## Layout de la home
 
-El body usa `font-sans antialiased` y clases `font-mono` para bloques de código en Tips.
+```
+[nav: IsJuanDev (solo texto) · Servicios · Precios · Blog · Sobre mí ······ Contacto (Escríbeme)]
+HERO — titular + chat vivo
+EL COSTO DE NO RESPONDER — scroll con celular fijo (4 escenas)
+LO QUE HAGO — dos columnas: la web y el asistente
+AUDITORÍA GRATIS — banda Celeste, 3 pasos
+PRECIOS — selector Pago único/Mensual, 3 paquetes, comparativa, mensualidades, algo más grande
+PROCESO — Día 1 / Días 2–5 / Días 6–7
+SOBRE MÍ — foto + 3 hechos
+TESTIMONIOS — solo si hay testimonios reales
+FAQ — acordeón
+CIERRE — titular grande + CTA
+```
 
-### 3.1 Jerarquía tipográfica
+Cada sección vive en `components/sections/*`. Los precios salen solo de `lib/data/pricing.ts`.
 
-| Nivel | Clases | Uso |
-|---|---|---|
-| Hero h1 | `text-5xl sm:text-6xl md:text-7xl font-bold` + gradiente | Página de inicio |
-| Título página | `text-4xl font-bold` | Encabezados de sección |
-| Título de tarjeta | `text-xl` / `text-3xl font-bold` | Cards y posts |
-| Body | `text-lg leading-relaxed text-muted-foreground` | Texto de apoyo |
-| Texto | `text-sm text-muted-foreground` | Metadatos, badges |
+## Revisión contra el brief (antes de construir)
 
-Los títulos con marca usan el patrón:
-`bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent`
-
----
-
-## 4. UI / Componentes
-
-Stack: **shadcn/ui** (estilo `default`, `baseColor: neutral`, `cssVariables: true`, iconos **lucide**).
-
-### 4.1 Patrones visuales recurrentes
-
-| Patrón | Clases |
-|---|---|
-| Tarjeta con blur | `border-border bg-card/50 backdrop-blur` |
-| Hover de tarjeta | `hover:border-primary/50 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-1` |
-| Badge secundario | `Badge variant="secondary"` + `text-xs` |
-| Botón primario | `Button size="lg"` + icono lucide |
-| Gradiente de fondo | `bg-gradient-to-br from-primary/20 to-secondary/20` |
-| Decoración hero | `bg-gradient-to-br from-primary/20 via-background to-secondary/20 animate-gradient` |
-| Grid pattern | `bg-[url('/grid.svg')] opacity-20` |
-
-### 4.2 Componentes en uso
-- `Navigation` — navbar fija, móvil/desktop, estado activo por ruta
-- `SocialButton` — botones de red (Kick, TikTok, Instagram) con SVGs inline
-- `Button`, `Card`, `Badge`, `Input`, `Textarea`, `Label`
-- Biblioteca completa shadcn/ui bajo `components/ui/` (50+ componentes: dialog, sheet, sidebar, accordion, etc.)
-
----
-
-## 5. Layout & Spacing
-
-| Elemento | Especificación |
-|---|---|
-| Navbar | Fija, `h-16`, `backdrop-blur-xl bg-background/80`, `border-b border-border`, `z-50` |
-| Secciones | `py-32 px-4` |
-| Contenedor | `container mx-auto` |
-| Padding responsivo | `px-4 sm:px-6 lg:px-8` |
-| Grids | `grid-cols-1 md:grid-cols-2 lg:grid-cols-3` (gap-6) |
-| Hero | `min-h-screen`, centrado, `pt-32 pb-20` |
-| Max-widths | `max-w-3xl`, `max-w-4xl`, `max-w-6xl` según contexto |
-
----
-
-## 6. Motion
-
-| Animación | Uso |
-|---|---|
-| `animate-gradient` | Gradientes animados (8s ease infinite, `background-size 200%`) en héroes y títulos |
-| `animate-float` | Definida en globals.css (translateY -10px), reservada |
-| `animate-pulse` | Orbes decorativos de fondo (blur-3xl) en About |
-| `animate-bounce` | Flecha de scroll (ChevronDown) en el hero |
-| Transiciones hover | `transition-all duration-300`, `hover:scale-105`, `hover:scale-110`, sombras con glow |
-
----
-
-## 7. Tono de Voz y Contenido
-
-- **Idioma:** Español.
-- **Persona:** Primera persona, cercana y directa.
-- **Registro:** Educativo y accesible; explica decisiones técnicas y consejos accionables.
-- **Contenido:** Proyectos, posts de blog (trayectoria, reseñas tech), consejos rápidos con snippets de código.
-- **Llamados a la acción:** "Únete a la Comunidad", "Ver Streams", "Leer artículo".
-
----
-
-## 8. Notas para el Rebranding
-
-Sección de referencia para el futuro rediseño. Puntos críticos a revisar:
-
-- [ ] Nombre/logo (`<IsJuanDev />`) y tagline
-- [ ] Paleta: ¿se mantienen cyan + dorado sobre azul oscuro?
-- [ ] Tipografías: ¿Inter + JetBrains Mono siguen siendo las de marca?
-- [ ] Tono de voz y metadata (title/description)
-- [ ] Patrones de UI y animaciones a conservar o reemplazar
+- Primer plan: fondo crema + acento terracota + serif display. **Descartado**: es la estética "por defecto" de páginas generadas y no dice nada de WhatsApp ni de pymes. Se cambió a Papel casi blanco + Verde respuesta + Mango, que salen del propio mundo del cliente (WhatsApp, letreros de barrio).
+- Primer hero: número grande + estadísticas. **Descartado**: no tenemos cifras reales que mostrar. Se cambió a la escena de las 9:41 pm, que es verdad para cualquier negocio.
+- Animaciones de entrada por sección: eliminadas en la versión clara y **recuperadas en Noche** a pedido del cliente, con un sistema único (`components/motion`) y respetando `prefers-reduced-motion`.
+- Modo oscuro: se evitó el típico "negro + verde ácido" usando Mango como acción y un fondo con tinte verde, no negro puro.

@@ -1,60 +1,23 @@
-'use client'
-
-import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { Navigation } from '@/components/navigation'
-import { SocialButton } from '@/components/social-button'
 import { Badge } from '@/components/ui/badge'
-import { Reveal } from '@/components/motion/reveal'
-import { Rocket, Heart, Code2, Target, ArrowUpRight, Zap } from 'lucide-react'
 import { WhatsAppIcon } from '@/components/platform-icons'
 import { Button } from '@/components/ui/button'
 import { SITE_CONFIG } from '@/lib/config'
 
+const stats = [
+  { value: '8+', label: 'años construyendo software' },
+  { value: '26', label: 'repositorios públicos' },
+  { value: '25+', label: 'tecnologías en producción' },
+  { value: '2', label: 'empresas de software' },
+]
+
 export default function AboutPage() {
-  const [statsVisible, setStatsVisible] = useState(false)
-  const [yearsExperience, setYearsExperience] = useState(0)
-  const [projectsBuilt, setProjectsBuilt] = useState(0)
-  const [technologiesUsed, setTechnologiesUsed] = useState(0)
-  const [companiesWorked, setCompaniesWorked] = useState(0)
-
-  useEffect(() => {
-    setStatsVisible(true)
-  }, [])
-
-  useEffect(() => {
-    if (!statsVisible) return
-
-    const animateStat = (target: number, setter: (val: number) => void) => {
-      let current = 0
-      const increment = target / 50
-      const timer = setInterval(() => {
-        current += increment
-        if (current >= target) {
-          setter(target)
-          clearInterval(timer)
-        } else {
-          setter(Math.floor(current))
-        }
-      }, 30)
-      return timer
-    }
-
-    const timers = [
-      animateStat(8, setYearsExperience),
-      animateStat(26, setProjectsBuilt),
-      animateStat(25, setTechnologiesUsed),
-      animateStat(2, setCompaniesWorked)
-    ]
-
-    return () => timers.forEach(clearInterval)
-  }, [statsVisible])
-
   const stack = [
-    { title: 'Automatizaciones & IA', items: ['n8n', 'WhatsApp API', 'DeepSeek', 'OpenAI', 'Browserless', 'Notion API'] },
-    { title: 'Frontend & Conversión', items: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Vite'] },
-    { title: 'Backend & APIs', items: ['.NET Core', 'Node.js', 'Express', 'NestJS', 'APIs REST', 'Microservicios'] },
-    { title: 'Bases de Datos & Cloud', items: ['PostgreSQL', 'Supabase', 'SQL Server', 'Docker', 'AWS', 'CI/CD'] },
+    { title: 'Automatizaciones e IA', items: ['n8n', 'WhatsApp API', 'DeepSeek', 'OpenAI', 'Browserless', 'Notion API'] },
+    { title: 'Webs y conversión', items: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Vite'] },
+    { title: 'Backend y APIs', items: ['.NET Core', 'Node.js', 'Express', 'NestJS', 'APIs REST', 'Microservicios'] },
+    { title: 'Datos y nube', items: ['PostgreSQL', 'Supabase', 'SQL Server', 'Docker', 'AWS', 'CI/CD'] },
   ]
 
   const experience = [
@@ -90,23 +53,23 @@ export default function AboutPage() {
 
   const timeline = [
     {
-      icon: <Target className="h-6 w-6" />,
-      title: '2016 - Primeros pasos en la industria',
+      year: '2016',
+      title: 'Primeros pasos en la industria',
       text: 'Comencé como desarrollador freelance, construyendo sitios web comerciales y aprendiendo las bases de la arquitectura de software.',
     },
     {
-      icon: <Code2 className="h-6 w-6" />,
-      title: '2022 - Ingeniería Empresarial y Microservicios',
+      year: '2022',
+      title: 'Ingeniería empresarial y microservicios',
       text: 'Me uní a IMAGINAMOS, donde fui promovido a desarrollador .NET SENIOR, especializándome en arquitecturas de microservicios, alta concurrencia y rendimiento empresarial.',
     },
     {
-      icon: <Rocket className="h-6 w-6" />,
-      title: '2025 - Liderazgo Técnico y E-commerce',
+      year: '2025',
+      title: 'Liderazgo técnico y e-commerce',
       text: 'En CODERLAND lideré y participé en plataformas de e-commerce complejas con .NET y React, automatizando despliegues continuos con Docker y Azure DevOps.',
     },
     {
-      icon: <Heart className="h-6 w-6" />,
-      title: 'Presente - Consultoría de Automatizaciones IA y Conversión Web',
+      year: 'Hoy',
+      title: 'Webs que venden y asistentes de WhatsApp con IA',
       text: 'Combino 8+ años de ingeniería senior con Inteligencia Artificial práctica (n8n, visión multimodal, WhatsApp) para construir activos digitales que generan ventas y ahorran horas de trabajo a empresas reales.',
     },
   ]
@@ -115,169 +78,132 @@ export default function AboutPage() {
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
 
-      {/* Sobre mí */}
-      <section className="section" id="sobre-mi" data-line="about">
+      {/* Perfil */}
+      <section className="section" id="sobre-mi">
         <div className="container mx-auto">
-          <Reveal>
-            <div className="section-label">Perfil Profesional</div>
-          </Reveal>
-          <div className="grid md:grid-cols-[auto_1fr] gap-12 items-center">
-            <Reveal>
-              <div className="relative">
-                <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden ring-2 ring-primary/60">
-                  <Image
-                    src="/profile.png"
-                    alt="Juan Diego García Castaño"
-                    fill
-                    className="object-cover"
-                    priority
-                  />
-                </div>
-              </div>
-            </Reveal>
+          <div className="grid gap-10 md:grid-cols-[minmax(0,340px)_1fr] md:gap-16 items-center">
+            <div className="relative w-full max-w-[300px] md:max-w-none aspect-[4/5] overflow-hidden rounded-[28px] bg-card">
+              <Image
+                src="/profile.png"
+                alt="Juan Diego García Castaño"
+                fill
+                sizes="(min-width: 768px) 340px, 300px"
+                className="object-cover"
+                priority
+              />
+            </div>
 
-            <Reveal delay={80}>
-              <div className="space-y-6">
-                <h1 className="font-display font-bold text-5xl sm:text-6xl leading-none">
-                  Juan Diego<span className="text-primary">.</span>
-                </h1>
-                <p className="text-xl text-primary font-mono">
-                  Ingeniero Senior &amp; Consultor de Automatizaciones con IA
+            <div>
+              <h1 className="font-display font-semibold tracking-[-0.025em] text-5xl sm:text-6xl leading-[1.02]">
+                Soy Juan Diego.
+              </h1>
+              <p className="mt-4 text-xl font-semibold text-foreground">
+                Hago webs que venden y asistentes de WhatsApp con IA para negocios.
+              </p>
+              <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-muted-foreground">
+                <p>
+                  Llevo más de 8 años en la industria del software: pasé de construir plataformas para empresas grandes a crear herramientas que le traen ventas medibles a negocios pequeños.
                 </p>
-                <div className="space-y-4 text-muted-foreground leading-relaxed">
-                  <p>
-                    Llevo más de 8 años en la industria del software, pasando de desarrollar plataformas empresariales en corporaciones multinacionales a construir activos digitales que generan ingresos medibles para negocios.
-                  </p>
-                  <p>
-                    Mi enfoque no es venderte tecnología por vender: es identificar dónde está perdiendo dinero tu negocio (visitas que no compran, chats desatendidos, tareas repetitivas de horas) y solucionarlo con webs de alta conversión y flujos inteligentes en WhatsApp.
-                  </p>
-                  <p>
-                    Trabajas directamente conmigo: un Ingeniero Senior que diseña la arquitectura, escribe el código y asegura que todo funcione en producción sin intermediarios.
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-4 pt-2">
-                  <Button asChild className="gap-2 bg-primary text-primary-foreground font-semibold">
-                    <a href={SITE_CONFIG.getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
-                      <WhatsAppIcon className="h-4 w-4" />
-                      Hablemos de tu Proyecto
-                    </a>
-                  </Button>
-                  <Button variant="outline" asChild>
-                    <a href="/CV_JuanDiegoGarcia.pdf" download className="gap-2">
-                      Descargar CV Técnico <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  </Button>
-                </div>
+                <p>
+                  No te vendo tecnología por vender. Busco dónde estás perdiendo clientes (visitas que no escriben, chats sin responder, tareas que repites a mano) y lo resuelvo con una web clara y un asistente que atiende por ti.
+                </p>
+                <p>
+                  Trabajas directo conmigo: yo diseño, programo y me aseguro de que todo funcione, sin intermediarios.
+                </p>
               </div>
-            </Reveal>
+
+              <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+                <Button asChild className="h-auto min-h-12 gap-2 rounded-full px-6 font-semibold">
+                  <a href={SITE_CONFIG.getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon className="h-4 w-4" />
+                    Hablemos de tu negocio
+                  </a>
+                </Button>
+                <Button variant="outline" asChild className="h-auto min-h-12 rounded-full px-6 font-semibold border-foreground/25 bg-transparent">
+                  <a href="/CV_JuanDiegoGarcia.pdf" download>
+                    Descargar mi CV
+                  </a>
+                </Button>
+              </div>
+            </div>
           </div>
 
-          {/* Stats */}
-          <Reveal delay={120}>
-            <div className="hero-meta justify-center md:justify-start mt-16">
-              <div><b>{yearsExperience}+</b>años de experiencia</div>
-              <div><b>{projectsBuilt}</b>repositorios públicos</div>
-              <div><b>{technologiesUsed}+</b>tecnologías utilizadas</div>
-              <div><b>{companiesWorked}</b>empresas</div>
-            </div>
-          </Reveal>
+          <dl className="mt-16 grid grid-cols-2 gap-8 border-t border-border pt-10 md:grid-cols-4">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dt className="sr-only">{stat.label}</dt>
+                <dd className="font-display text-5xl font-semibold tracking-[-0.03em] text-primary">{stat.value}</dd>
+                <dd className="mt-1 text-muted-foreground">{stat.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
       {/* Stack */}
-      <section className="section" id="stack" data-line="stack">
+      <section className="section bg-card" id="stack">
         <div className="container mx-auto">
-          <Reveal delay={60}>
-            <h2 className="section-title">
-              Tecnologías &amp; Herramientas<span className="dot">.</span>
-            </h2>
-          </Reveal>
+          <h2 className="section-title">Con qué trabajo.</h2>
+          <p className="section-lead">Herramientas probadas en proyectos reales. No necesitas conocerlas: yo me encargo.</p>
 
-          <Reveal delay={120}>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[18px] mt-12">
-              {stack.map((group) => (
-                <div key={group.title} className="card-editorial">
-                  <h3 className="font-display font-bold text-[1.05rem] text-primary mb-4">{group.title}</h3>
-                  <div className="card-stack" style={{ marginTop: 0 }}>
-                    {group.items.map((tech) => (
-                      <span key={tech}>{tech}</span>
-                    ))}
-                  </div>
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {stack.map((group) => (
+              <div key={group.title} className="rounded-[20px] bg-background p-6">
+                <h3 className="font-display text-lg font-bold">{group.title}</h3>
+                <div className="card-stack">
+                  {group.items.map((tech) => (
+                    <span key={tech}>{tech}</span>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </Reveal>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Experiencia */}
-      <section className="section" id="experiencia" data-line="experiencia">
+      <section className="section" id="experiencia">
         <div className="container mx-auto">
-          <Reveal delay={60}>
-            <h2 className="section-title">
-              Trayectoria Laboral<span className="dot">.</span>
-            </h2>
-          </Reveal>
+          <h2 className="section-title">Dónde he trabajado.</h2>
 
-          <div className="max-w-4xl space-y-6 mt-12">
-            {experience.map((job, i) => (
-              <Reveal key={i} delay={i * 60}>
-                <div className="card-editorial">
-                  <div className="flex justify-between items-start mb-2 gap-4 flex-wrap">
-                    <div>
-                      <h3 className="font-display font-bold text-xl text-primary">{job.role}</h3>
-                      <p className="text-muted-foreground">{job.company}</p>
-                    </div>
-                    <Badge variant="secondary">{job.period}</Badge>
+          <div className="mt-10 max-w-4xl divide-y divide-border border-y border-border">
+            {experience.map((job) => (
+              <article key={job.role} className="py-8">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <h3 className="font-display text-xl font-bold">{job.role}</h3>
+                    <p className="text-muted-foreground">{job.company}</p>
                   </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{job.text}</p>
-                  {job.tags && (
-                    <div className="card-stack">
-                      {job.tags.map((tech) => (
-                        <span key={tech}>{tech}</span>
-                      ))}
-                    </div>
-                  )}
+                  <Badge variant="secondary" className="rounded-full px-3 py-1 text-sm">{job.period}</Badge>
                 </div>
-              </Reveal>
+                <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">{job.text}</p>
+                {job.tags && (
+                  <div className="card-stack">
+                    {job.tags.map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
+                  </div>
+                )}
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Trayectoria */}
-      <section className="section" id="trayectoria" data-line="trayectoria">
+      {/* Trayectoria (secuencia real de años) */}
+      <section className="section bg-card" id="trayectoria">
         <div className="container mx-auto">
-          <Reveal>
-            <div className="section-label">Historia &amp; Evolución</div>
-          </Reveal>
-          <Reveal delay={60}>
-            <h2 className="section-title">
-              Trayectoria<span className="dot">.</span>
-            </h2>
-          </Reveal>
+          <h2 className="section-title">Cómo llegué hasta aquí.</h2>
 
-          <div className="max-w-3xl mx-auto space-y-6 mt-12">
-            {timeline.map((item, i) => (
-              <Reveal key={i} delay={i * 60}>
-                <div className="flex gap-4">
-                  <div className="flex flex-col items-center">
-                    <div className="w-12 h-12 rounded-full border-2 border-primary flex items-center justify-center text-primary bg-card">
-                      {item.icon}
-                    </div>
-                    {i < timeline.length - 1 && (
-                      <div className="flex-1 w-[2px] bg-border mt-3" style={{ minHeight: '60px' }} />
-                    )}
-                  </div>
-                  <div className={i < timeline.length - 1 ? 'flex-1 pb-8' : 'flex-1'}>
-                    <h3 className="font-display font-bold text-xl mb-2">{item.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed">{item.text}</p>
-                  </div>
-                </div>
-              </Reveal>
+          <ol className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {timeline.map((item) => (
+              <li key={item.year} className="border-t-[3px] border-foreground pt-6">
+                <p className="font-display text-3xl font-semibold tracking-tight text-primary">{item.year}</p>
+                <h3 className="mt-3 font-display text-lg font-bold leading-snug">{item.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{item.text}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
     </div>

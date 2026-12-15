@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { Navigation } from '@/components/navigation'
 import { Button } from '@/components/ui/button'
 import { blogPosts, formatDate } from '@/lib/data/content'
+import { WhatsAppCta, AUDIT_MESSAGE } from '@/components/whatsapp-cta'
 import { ArrowLeft, Clock, Calendar } from 'lucide-react'
 
 type Props = {
@@ -107,17 +108,17 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Hero */}
       <section className="section" data-line="post">
         <div className="container mx-auto max-w-3xl">
-          <Button asChild variant="ghost" className="mb-8 gap-2 -ml-3">
+          <Button asChild variant="ghost" className="mb-8 gap-2 -ml-3 rounded-full">
             <Link href="/blog">
               <ArrowLeft className="h-4 w-4" />
-              Volver a aprendizajes
+              Volver al blog
             </Link>
           </Button>
 
-          <div className="section-label">{post.category}</div>
+          <span className="inline-block rounded-full bg-card px-3 py-1 text-sm font-semibold">{post.category}</span>
 
-          <h1 className="font-display font-bold text-[clamp(2rem,5vw,3.4rem)] leading-tight mb-6">
-            {post.title}<span className="text-primary">.</span>
+          <h1 className="mt-5 mb-6 font-display font-semibold tracking-[-0.03em] text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[1.05] text-balance">
+            {post.title}
           </h1>
 
           <p className="text-lg text-muted-foreground leading-relaxed mb-8">
@@ -140,21 +141,49 @@ export default async function BlogPostPage({ params }: Props) {
       {/* Article body */}
       <article className="px-4 pb-24">
         <div className="container mx-auto max-w-3xl">
-          <div className="space-y-6 text-base sm:text-lg leading-relaxed text-foreground/90">
-            {paragraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
+          <div className="max-w-[68ch] space-y-6 text-lg sm:text-[1.2rem] leading-[1.75] text-foreground/90">
+            {paragraphs.map((paragraph, index) =>
+              paragraph.startsWith('## ') ? (
+                <h2 key={index} className="pt-6 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                  {paragraph.slice(3)}
+                </h2>
+              ) : (
+                <p key={index}>
+                  {paragraph.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+                    part.startsWith('**') ? (
+                      <strong key={i} className="font-semibold text-foreground">
+                        {part.slice(2, -2)}
+                      </strong>
+                    ) : (
+                      part
+                    )
+                  )}
+                </p>
+              )
+            )}
           </div>
+
+          {post.category === 'Para tu negocio' && (
+            <div className="mt-14 rounded-[24px] bg-primary p-8 text-primary-foreground">
+              <p className="font-display text-2xl font-semibold tracking-tight">¿Quieres que revise tu caso?</p>
+              <p className="mt-2 text-primary-foreground/80">
+                Mándame el enlace de tu web o tu Instagram y te grabo un video de 90 segundos con lo que cambiaría primero.
+              </p>
+              <WhatsAppCta message={AUDIT_MESSAGE} tone="ink" className="mt-6">
+                Pedir mi auditoría gratis
+              </WhatsAppCta>
+            </div>
+          )}
 
           {/* Footer */}
           <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <p className="text-muted-foreground text-sm">
               ¿Te gustó este artículo? Compártelo con alguien que lo necesite.
             </p>
-            <Button asChild variant="outline" className="gap-2">
+            <Button asChild variant="outline" className="gap-2 rounded-full bg-transparent border-foreground/25">
               <Link href="/blog">
                 <ArrowLeft className="h-4 w-4" />
-                Ver todos los aprendizajes
+                Ver todos los artículos
               </Link>
             </Button>
           </div>

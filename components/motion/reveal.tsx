@@ -1,52 +1,21 @@
-'use client'
-
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { cn } from '@/lib/utils'
+import type { ReactNode } from 'react'
 
 interface RevealProps {
   children: ReactNode
   className?: string
+  /** Se conserva por compatibilidad: ya no hay entradas animadas por sección (ver design.md). */
   delay?: number
+  y?: number
+  id?: string
 }
 
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) {
-      setVisible(true)
-      return
-    }
-
-    const el = ref.current
-    if (!el) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.05, rootMargin: '0px 0px 15% 0px' }
-    )
-
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
+/**
+ * Agrupa contenido. Antes animaba la entrada de cada bloque al hacer scroll; se quitó porque
+ * ese fundido en cada sección es el gesto más genérico de una página hecha en serie.
+ */
+export function Reveal({ children, className, id }: RevealProps) {
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${Math.min(delay, 200)}ms` }}
-      className={cn(
-        'transition-all duration-[600ms] ease-out motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none',
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[18px]',
-        className
-      )}
-    >
+    <div id={id} className={className}>
       {children}
     </div>
   )

@@ -5,7 +5,6 @@ import Image from 'next/image'
 import { Navigation } from '@/components/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Reveal } from '@/components/motion/reveal'
 import { projects } from '@/lib/data/content'
 import { Search } from 'lucide-react'
 
@@ -39,32 +38,21 @@ export default function ProjectsPage() {
 
       <section className="section" id="proyectos" data-line="proyectos">
         <div className="container mx-auto">
-          <Reveal>
-            <div className="flex items-center gap-3">
-              <span className="section-label">Portafolio &amp; Código Abierto</span>
-            </div>
-          </Reveal>
-          <Reveal delay={60}>
-            <h1 className="section-title">
-              Proyectos<span className="dot">.</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={120}>
-            <p className="section-lead mb-12">
-              Proyectos públicos de mi GitHub, organizados por categoría y contexto técnico.
-            </p>
-          </Reveal>
+          <h1 className="section-title">Proyectos.</h1>
+          <p className="section-lead mb-12">
+            Webs, automatizaciones y aplicaciones que he construido, muchas con código abierto en mi GitHub.
+          </p>
 
           {/* Filters */}
-          <Reveal delay={180}>
+          <div>
             <div className="space-y-4 mb-14">
               <div className="relative max-w-md">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
                   placeholder="Buscar proyectos..."
                   value={projectSearch}
                   onChange={(e) => setProjectSearch(e.target.value)}
-                  className="pl-10"
+                  className="pl-11 h-12 rounded-full bg-background"
                 />
               </div>
 
@@ -74,6 +62,7 @@ export default function ProjectsPage() {
                     key={cat}
                     variant={projectCategory === cat ? 'default' : 'outline'}
                     size="sm"
+                    className={projectCategory === cat ? 'rounded-full' : 'rounded-full bg-transparent border-foreground/20'}
                     onClick={() => setProjectCategory(cat)}
                   >
                     {cat}
@@ -82,12 +71,13 @@ export default function ProjectsPage() {
               </div>
 
               <div className="flex gap-2">
-                <span className="text-sm text-muted-foreground my-auto">Ordenar por:</span>
+                <span className="text-sm text-muted-foreground my-auto">Ordenar por</span>
                 {['Recent', 'Stream', 'A-Z'].map((sort) => (
                   <Button
                     key={sort}
-                    variant={projectSort === sort ? 'default' : 'ghost'}
+                    variant={projectSort === sort ? 'secondary' : 'ghost'}
                     size="sm"
+                    className="rounded-full"
                     onClick={() => setProjectSort(sort)}
                   >
                     {sort === 'Recent' ? 'Recientes' : sort === 'Stream' ? 'Streams' : 'A-Z'}
@@ -95,12 +85,12 @@ export default function ProjectsPage() {
                 ))}
               </div>
             </div>
-          </Reveal>
+          </div>
 
           {/* Project grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
-            {filteredProjects.map((project, i) => (
-              <Reveal key={project.id} delay={i * 60} className="h-full">
+            {filteredProjects.map((project) => (
+              <div key={project.id} className="h-full">
                 <a
                   href={project.demo !== '#' ? project.demo : project.code}
                   target={project.demo !== '#' ? '_blank' : undefined}
@@ -118,7 +108,7 @@ export default function ProjectsPage() {
                         className="card-mock card-image object-cover"
                       />
                     ) : (
-                      <div className="card-mock">preview / captura del proyecto</div>
+                      <div className="card-mock">Sin captura todavía</div>
                     )}
                     <h3 className="font-display font-bold text-[1.25rem] mb-2 group-hover:text-primary transition-colors">
                       {project.title}
@@ -142,21 +132,19 @@ export default function ProjectsPage() {
                         <span key={tag}>{tag}</span>
                       ))}
                     </div>
-                    <span className="text-primary font-mono text-[0.82rem] whitespace-nowrap group-hover:translate-x-1 transition-transform">
-                      {project.demo !== '#' ? 'ver proyecto →' : 'ver código →'}
+                    <span className="whitespace-nowrap font-semibold text-primary underline decoration-2 underline-offset-4 decoration-transparent group-hover:decoration-primary">
+                      {project.demo !== '#' ? 'Ver proyecto' : 'Ver código'}
                     </span>
                   </div>
                 </a>
-              </Reveal>
+              </div>
             ))}
           </div>
 
           {filteredProjects.length === 0 && (
-            <Reveal>
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">No se encontraron proyectos que coincidan con tus criterios.</p>
-              </div>
-            </Reveal>
+            <div className="py-12">
+              <p className="text-muted-foreground">Ningún proyecto coincide con esa búsqueda. Prueba con otra palabra o elige “Todos”.</p>
+            </div>
           )}
         </div>
       </section>

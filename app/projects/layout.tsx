@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Proyectos',
-  description: 'Portafolio de proyectos y sistemas desarrollados por IsJuanDev: aplicaciones web de alto rendimiento, sistemas backend, automatizaciones y experimentos en código.',
+  title: 'Proyectos: webs, chatbots y sistemas publicados',
+  description: 'Proyectos reales de IsJuanDev: asistentes de WhatsApp con IA, tiendas en línea, plataformas con pagos y sistemas a medida.',
   openGraph: {
     type: 'website',
-    title: 'Proyectos y Sistemas | IsJuanDev',
-    description: 'Explora los proyectos, sistemas web y desarrollos construidos por IsJuanDev.',
+    title: 'Proyectos: webs, chatbots y sistemas publicados | IsJuanDev',
+    description: 'Proyectos reales de IsJuanDev: asistentes de WhatsApp con IA, tiendas en línea, plataformas con pagos y sistemas a medida.',
     url: '/projects',
     images: [
       {
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Proyectos y Sistemas | IsJuanDev',
-    description: 'Explora los proyectos, sistemas web y desarrollos construidos por IsJuanDev.',
+    title: 'Proyectos: webs, chatbots y sistemas publicados | IsJuanDev',
+    description: 'Proyectos reales de IsJuanDev: asistentes de WhatsApp con IA, tiendas en línea, plataformas con pagos y sistemas a medida.',
     images: ['/opengraph-image'],
   },
   alternates: {
