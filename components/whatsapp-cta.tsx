@@ -29,7 +29,7 @@ export function WhatsAppCta({ message, children, tone = 'primary', className }: 
       size="lg"
       asChild
       className={cn(
-        'h-auto min-h-[3.25rem] w-full sm:w-auto gap-2.5 rounded-full px-7 py-3.5 text-base font-semibold whitespace-normal text-center transition-transform active:scale-[0.98]',
+        'h-auto min-h-[3.25rem] w-full sm:w-auto gap-2.5 rounded-lg px-7 py-3.5 text-base font-semibold whitespace-normal text-center transition-transform active:scale-[0.98]',
         TONES[tone],
         className
       )}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" fill="none" font-family="Arial,sans-serif">
+  <title>Del catálogo a la cotización</title>
+  <defs>
+    <linearGradient id="glaze"><stop stop-color="#203967"/><stop offset=".24" stop-color="#97beee"/><stop offset=".46" stop-color="#6c99da"/><stop offset=".86" stop-color="#284a84"/><stop offset="1" stop-color="#182d53"/></linearGradient>
+    <path id="vase" d="M162 142h84c-14 35-9 54 17 78 32 30 26 76-8 110H153c-34-34-40-80-8-110 26-24 31-43 17-78Z"/>
+  </defs>
+  <rect width="720" height="460" fill="#10131b"/>
+  <rect x="42" y="38" width="575" height="337" rx="14" fill="#191e29" stroke="#364053"/>
+  <path d="M42 84h575" stroke="#364053"/>
+  <g fill="#78859b"><circle cx="68" cy="61" r="4"/><circle cx="83" cy="61" r="4"/><circle cx="98" cy="61" r="4"/></g>
+  <text x="327" y="68" font-size="18" fill="#adb8ca" text-anchor="middle">Taller de cerámica</text>
+  <rect x="72" y="108" width="263" height="238" rx="6" fill="#242e41"/>
+  <ellipse cx="204" cy="328" rx="91" ry="8" fill="#111a2c"/>
+  <use href="#vase" fill="url(#glaze)"/>
+  <ellipse cx="204" cy="142" rx="42" ry="6" fill="#162a49" stroke="#91c5ff" stroke-width="3"/>
+  <path d="M135 232q69 11 138 0m-143 10q74 12 148 0" stroke="#edf4ff" stroke-width="3" opacity=".78"/>
+  <g fill="#f4f6fa"><text x="366" y="155" font-size="31" font-weight="bold">Jarrón Río</text>
+  <text x="366" y="190" font-size="20" fill="#afbbcf">Gres azul · 24 cm</text>
+  <text x="366" y="244" font-size="22">12 unidades</text></g>
+  <rect x="365" y="266" width="204" height="46" rx="7" fill="#91c5ff"/>
+  <text x="467" y="296" text-anchor="middle" font-size="20" font-weight="bold" fill="#0c1623">Cotizar pedido</text>
+  <path d="m536 300 9 33 7-11 13-3Z" fill="#f4f6fa" stroke="#10131b" stroke-width="2"/>
+  <rect x="302" y="345" width="381" height="78" rx="12" fill="#202d41" stroke="#46628b"/>
+  <path d="M330 371h38v26h-38Zm0 0 19 15 19-15" stroke="#91c5ff" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="389" y="392" font-size="23" fill="#f4f6fa">Solicitud de cotización</text>
+</svg>

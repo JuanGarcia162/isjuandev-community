@@ -10,11 +10,11 @@ export function Wordmark({ size = 'sm', className }: WordmarkProps) {
     <span
       className={cn(
         'font-display font-semibold tracking-[-0.03em] inline-flex items-center text-foreground',
-        size === 'lg' ? 'text-3xl sm:text-4xl' : 'text-[1.35rem]',
-        className
+        size === 'lg' ? 'text-4xl sm:text-5xl' : 'text-[1.35rem]',
+        className,
       )}
     >
-      IsJuanDev
+      isJuanDev
     </span>
   )
 }

@@ -19,7 +19,7 @@ export function SiteCredit({ className }: SiteCreditProps) {
         rel="noopener noreferrer"
         className="text-foreground hover:text-primary transition-colors font-medium underline-offset-4 hover:underline"
       >
-        IsJuanDev
+        isJuanDev
       </Link>
     </div>
   )

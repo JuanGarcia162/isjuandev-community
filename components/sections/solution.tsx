@@ -1,61 +1,90 @@
-import Link from 'next/link'
-import { Check } from 'lucide-react'
+'use client'
 
-const PARTS = [
+import { useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+
+const services = [
   {
-    title: 'Tu página web',
-    lead: 'Para que quien te encuentra en Google o Instagram entienda en segundos qué vendes y te escriba.',
-    points: [
-      'Abre rápido en el celular, aunque la señal sea mala',
-      'Muestra tus servicios y desde cuánto cuestan',
-      'El botón de WhatsApp siempre a la vista, con el mensaje ya escrito',
-    ],
-    href: '/servicios/paginas-web',
-    link: 'Más sobre las páginas web',
+    name: 'Páginas web',
+    slug: 'paginas-web',
+    image: 'web',
+    alt: 'Catálogo del taller con una solicitud de cotización para doce jarrones.',
+    story:
+      'Una clienta encuentra tu taller en Google, elige un jarrón del catálogo y te pide una cotización para doce piezas.',
+    link: 'Ver opciones de diseño web',
   },
   {
-    title: 'Tu asistente de WhatsApp',
-    lead: 'Para que ningún mensaje se quede sin respuesta, ni de noche ni el fin de semana.',
-    points: [
-      'Responde en segundos con tus precios y horarios',
-      'Agenda la cita en tu Google Calendar',
-      'Te pasa la conversación cuando el cliente quiere hablar contigo',
-      'Cada mes te muestro cuántas consultas atendió y cuántas citas agendó',
-    ],
-    href: '/servicios/asistente-whatsapp-ia',
-    link: 'Más sobre el asistente',
+    name: 'WhatsApp con IA',
+    slug: 'asistente-whatsapp-ia',
+    image: 'agenda',
+    alt: 'El cliente elige las cuatro por WhatsApp y la cita aparece en el calendario de la barbería.',
+    story:
+      'Un cliente escribe cuando ya cerraste la barbería. El asistente consulta tu agenda, le ofrece dos horarios y reserva el que él elige.',
+    link: 'Cómo funciona el asistente',
+  },
+  {
+    name: 'Automatizaciones',
+    slug: 'automatizacion-n8n',
+    image: 'contactos',
+    alt: 'El formulario de Laura crea un contacto y avisa a ventas que la llame por la tarde.',
+    story:
+      'Alguien llena el formulario de tu web. Sus datos quedan en la lista de clientes y la persona encargada de llamar recibe un aviso.',
+    link: 'Ver qué tareas puedo automatizar',
+  },
+  {
+    name: 'Software a medida',
+    slug: 'sistemas-a-medida',
+    image: 'pedidos',
+    alt: 'El portal muestra la silla de roble en fabricación y la fecha prevista de entrega.',
+    story:
+      'Tu carpintería recibe un pedido. El equipo registra cada avance y el cliente puede consultar desde el celular cuándo estará lista su silla.',
+    link: 'Ver cómo desarrollo un sistema',
   },
 ]
 
 export function Solution() {
+  const [selected, select] = useState(0)
+  const current = services[selected]
   return (
-    <section className="section" id="solucion">
-      <div className="container mx-auto">
-        <h2 className="section-title max-w-3xl">Lo que hago por tu negocio</h2>
-
-        <div className="mt-12 grid gap-12 border-t border-border pt-12 md:grid-cols-2 md:gap-16">
-          {PARTS.map((part) => (
-            <div key={part.title}>
-              <h3 className="font-display text-2xl font-bold">{part.title}</h3>
-              <p className="mt-3 max-w-md text-lg leading-relaxed text-muted-foreground">{part.lead}</p>
-              <ul className="mt-6 space-y-3">
-                {part.points.map((point) => (
-                  <li key={point} className="flex gap-3 leading-snug">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-secondary" strokeWidth={3} />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href={part.href}
-                className="mt-7 inline-flex min-h-11 items-center font-semibold underline decoration-border decoration-2 underline-offset-[0.375rem] hover:decoration-primary"
-              >
-                {part.link}
-              </Link>
-            </div>
+    <section id="solucion" aria-labelledby="service-heading" className="section container services">
+      <div>
+        <h2 id="service-heading" className="section-title">
+          ¿Qué necesita tu negocio hoy?
+        </h2>
+        <div role="group" aria-label="Elige un servicio" className="service-index">
+          {services.map((s, i) => (
+            <button
+              type="button"
+              key={s.slug}
+              aria-pressed={i === selected}
+              aria-controls="service-story"
+              onClick={() => select(i)}
+            >
+              {s.name}
+            </button>
           ))}
         </div>
       </div>
+      <figure id="service-story" aria-live="polite" aria-atomic="true">
+        <Image
+          src={`/servicios/${current.image}.svg`}
+          width={720}
+          height={460}
+          alt={current.alt}
+          sizes="(min-width: 1320px) 708px, (min-width: 900px) 54vw, 94vw"
+          className="w-full rounded-lg"
+        />
+        <figcaption className="mt-5 max-w-xl text-lg leading-relaxed">
+          {current.story}
+          <Link
+            className="block w-fit mt-3 text-base text-primary underline underline-offset-4"
+            href={'/servicios/' + current.slug}
+          >
+            {current.link}
+          </Link>
+        </figcaption>
+      </figure>
     </section>
   )
 }

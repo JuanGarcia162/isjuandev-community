@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { WhatsAppIcon } from '@/components/platform-icons'
@@ -11,12 +11,18 @@ import { cn } from '@/lib/utils'
 
 export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [compact, setCompact] = useState(false)
+  useEffect(() => {
+    const update = () => setCompact(window.scrollY > 32)
+    update()
+    window.addEventListener('scroll', update)
+    return () => window.removeEventListener('scroll', update)
+  }, [])
   const pathname = usePathname()
 
   const primaryNavLinks = [
     { href: '/#solucion', label: 'Servicios' },
     { href: '/#precios', label: 'Precios' },
-    { href: '/blog', label: 'Blog' },
     { href: '/about', label: 'Sobre mí' },
   ]
 
@@ -34,7 +40,10 @@ export function Navigation() {
   }
 
   return (
-    <header className="sticky top-0 z-30 bg-background border-b border-border">
+    <header className={cn('nav-shell sticky z-30', compact && 'compact')}>
+      <a className="skip-link" href="#contenido">
+        Saltar al contenido
+      </a>
       <div className="container mx-auto px-7">
         <div className="flex items-center justify-between h-[4rem]">
           <Link href="/" className="inline-flex items-center min-h-11">
@@ -49,7 +58,7 @@ export function Navigation() {
                 href={link.href}
                 className={cn(
                   'text-[0.92rem] text-muted-foreground hover:text-foreground transition-colors font-medium',
-                  isActive(link.href) && 'text-primary'
+                  isActive(link.href) && 'text-primary',
                 )}
               >
                 {link.label}
@@ -64,10 +73,14 @@ export function Navigation() {
             >
               Contacto
             </Link>
-            <Button size="sm" asChild className="gap-2 rounded-full px-5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
+            <Button
+              size="sm"
+              asChild
+              className="gap-2 rounded-lg px-5 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
+            >
               <a href={SITE_CONFIG.getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon className="h-4 w-4" />
-                Escríbeme
+                Hablemos
               </a>
             </Button>
           </div>
@@ -75,7 +88,7 @@ export function Navigation() {
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-sm font-semibold text-foreground hover:bg-card border border-border px-5 min-h-11 rounded-full"
+            className="lg:hidden text-sm font-semibold text-foreground hover:bg-card border border-border px-5 min-h-11 rounded-lg"
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? 'Cerrar' : 'Menú'}
@@ -133,10 +146,13 @@ export function Navigation() {
 
             {/* Acciones */}
             <div className="flex flex-col gap-2.5 pt-4 border-t border-border/50">
-              <Button className="w-full gap-2 rounded-full min-h-12 bg-primary text-primary-foreground font-semibold" asChild>
+              <Button
+                className="w-full gap-2 rounded-lg min-h-12 bg-primary text-primary-foreground font-semibold"
+                asChild
+              >
                 <a href={SITE_CONFIG.getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon className="h-4 w-4" />
-                  Escríbeme por WhatsApp
+                  Hablemos por WhatsApp
                 </a>
               </Button>
             </div>

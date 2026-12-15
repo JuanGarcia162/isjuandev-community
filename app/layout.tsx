@@ -1,6 +1,6 @@
-import React from "react"
+import React from 'react'
 import type { Metadata, Viewport } from 'next'
-import { Instrument_Sans, Spline_Sans_Mono } from 'next/font/google'
+import { Space_Grotesk, Instrument_Sans, Spline_Sans_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Footer } from '@/components/footer'
@@ -11,29 +11,31 @@ import { getRootJsonLd, SITE_URL } from '@/lib/schema'
 
 import './globals.css'
 
-// Una sola familia para titulares y texto: sobria y legible. Ver design.md
+const display = Space_Grotesk({ subsets: ['latin'], variable: '--grotesk', display: 'swap' })
 const instrumentSans = Instrument_Sans({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   display: 'swap',
   variable: '--font-sans-base',
 })
 
-const splineSansMono = Spline_Sans_Mono({ 
+const splineSansMono = Spline_Sans_Mono({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-mono',
+  preload: false,
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Páginas web y chatbot de WhatsApp con IA para negocios | IsJuanDev',
-    template: '%s | IsJuanDev',
+    default: 'Páginas web y chatbot de WhatsApp con IA para negocios | isJuanDev',
+    template: '%s | isJuanDev',
   },
-  description: 'Webs que hacen que te escriban y asistentes de WhatsApp con IA que responden, cotizan y agendan 24/7 para negocios en Colombia. Precios publicados y auditoría gratis.',
-  authors: [{ name: 'Juan Diego García Castaño (IsJuanDev)', url: SITE_URL }],
-  creator: 'IsJuanDev',
-  publisher: 'IsJuanDev',
+  description:
+    'Webs que hacen que te escriban y asistentes de WhatsApp con IA que responden, cotizan y agendan 24/7 para negocios en Colombia. Precios publicados y auditoría gratis.',
+  authors: [{ name: 'Juan Diego García Castaño (isJuanDev)', url: SITE_URL }],
+  creator: 'isJuanDev',
+  publisher: 'isJuanDev',
   formatDetection: {
     email: false,
     address: false,
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: '/icon.ico',
-    apple: '/icon.ico',
+    apple: '/profile.png',
   },
   robots: {
     index: true,
@@ -57,17 +59,18 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    siteName: 'IsJuanDev',
+    siteName: 'isJuanDev',
     locale: 'es_CO',
     url: SITE_URL,
-    title: 'Páginas web y chatbot de WhatsApp con IA para negocios | IsJuanDev',
-    description: 'Webs que hacen que te escriban y asistentes de WhatsApp con IA que responden, cotizan y agendan 24/7 para negocios en Colombia. Precios publicados y auditoría gratis.',
+    title: 'Páginas web y chatbot de WhatsApp con IA para negocios | isJuanDev',
+    description:
+      'Webs que hacen que te escriban y asistentes de WhatsApp con IA que responden, cotizan y agendan 24/7 para negocios en Colombia. Precios publicados y auditoría gratis.',
     images: [
       {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Son las 9:41 p. m. y un cliente te está escribiendo — IsJuanDev',
+        alt: 'Diseño web y WhatsApp con IA — isJuanDev',
       },
     ],
   },
@@ -75,8 +78,9 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@isjuandev',
     creator: '@isjuandev',
-    title: 'Páginas web y chatbot de WhatsApp con IA para negocios | IsJuanDev',
-    description: 'Webs que hacen que te escriban y asistentes de WhatsApp con IA que responden, cotizan y agendan 24/7 para negocios en Colombia. Precios publicados y auditoría gratis.',
+    title: 'Páginas web y chatbot de WhatsApp con IA para negocios | isJuanDev',
+    description:
+      'Webs que hacen que te escriban y asistentes de WhatsApp con IA que responden, cotizan y agendan 24/7 para negocios en Colombia. Precios publicados y auditoría gratis.',
     images: ['/opengraph-image'],
   },
   alternates: {
@@ -87,7 +91,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0B1220',
+  themeColor: '#080A0F',
   colorScheme: 'dark',
 }
 
@@ -99,36 +103,12 @@ export default function RootLayout({
   const jsonLd = getRootJsonLd()
 
   return (
-    <html lang="es-CO" className={`${instrumentSans.variable} ${splineSansMono.variable}`}>
+    <html
+      lang="es-CO"
+      className={`dark ${display.variable} ${instrumentSans.variable} ${splineSansMono.variable}`}
+    >
       <body className="font-sans antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        {/* Google Analytics 4 (Opcional: descomentar y configurar NEXT_PUBLIC_GA_ID en .env.local)
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <>
-            <Script
-              strategy="afterInteractive"
-              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
-            />
-            <Script
-              id="google-analytics"
-              strategy="afterInteractive"
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', {
-                    page_path: window.location.pathname,
-                  });
-                `,
-              }}
-            />
-          </>
-        )}
-        */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <MotionProvider>
           <div>
             {children}
@@ -137,8 +117,12 @@ export default function RootLayout({
         </MotionProvider>
         <WhatsAppFloat />
         <ChatWidgetNexobite />
-        <Analytics />
-        <SpeedInsights />
+        {process.env.VERCEL === '1' && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   )

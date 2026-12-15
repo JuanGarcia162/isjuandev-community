@@ -2,13 +2,13 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'IsJuanDev — Webs de Alta Conversión & Automatizaciones IA',
-    short_name: 'IsJuanDev',
-    description: 'Desarrollo web de alta conversión y automatizaciones con IA para negocios que buscan escalar sin perder ventas.',
+    name: 'isJuanDev — Diseño web y automatización',
+    short_name: 'isJuanDev',
+    description: 'Páginas web y asistentes de WhatsApp para negocios en Colombia.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0B1220',
-    theme_color: '#0B1220',
+    background_color: '#080A0F',
+    theme_color: '#080A0F',
     icons: [
       {
         src: '/icon.ico',

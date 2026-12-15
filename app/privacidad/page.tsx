@@ -5,13 +5,13 @@ import { SITE_CONFIG } from '@/lib/config'
 import { ArrowLeft, ShieldCheck, Mail, AlertTriangle } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Política de Privacidad y Tratamiento de Datos | IsJuanDev',
-  description: 'Política de tratamiento de datos personales conforme a la Ley 1581 de 2012 de Colombia. Transparencia, derechos y canales de atención de IsJuanDev.',
+  title: 'Política de Privacidad y Tratamiento de Datos',
+  description: 'Política de tratamiento de datos personales conforme a la Ley 1581 de 2012 de Colombia. Transparencia, derechos y canales de atención de isJuanDev.',
   alternates: {
     canonical: 'https://www.isjuandev.com/privacidad',
   },
   openGraph: {
-    title: 'Política de Privacidad y Tratamiento de Datos | IsJuanDev',
+    title: 'Política de Privacidad y Tratamiento de Datos | isJuanDev',
     description: 'Política de tratamiento de datos personales conforme a la Ley 1581 de 2012 de Colombia.',
     url: 'https://www.isjuandev.com/privacidad',
   },
@@ -22,7 +22,7 @@ export default function PrivacidadPage() {
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/25">
       <Navigation />
 
-      <main className="container mx-auto px-6 lg:px-8 py-16 max-w-4xl">
+      <main id="contenido" tabIndex={-1} className="container mx-auto px-6 lg:px-8 py-16 max-w-4xl">
         <Link 
           href="/" 
           className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors mb-8"
@@ -50,7 +50,7 @@ export default function PrivacidadPage() {
             Política de Tratamiento de Datos Personales
           </h1>
           <p className="text-sm text-muted-foreground">
-            Última actualización referencial: Octubre 2026 · Versión preliminar
+            Última actualización referencial: Diciembre 2026 · Versión preliminar
           </p>
         </div>
 
@@ -62,12 +62,12 @@ export default function PrivacidadPage() {
             <p>
               El responsable del tratamiento de los datos personales recolectados a través del sitio web{' '}
               <strong className="text-foreground">www.isjuandev.com</strong> y sus canales vinculados es{' '}
-              <strong className="text-foreground">Juan Diego García Castaño (IsJuanDev)</strong>, desarrollador de software y consultor de soluciones digitales en Colombia.
+              <strong className="text-foreground">Juan Diego García Castaño (isJuanDev)</strong>, desarrollador de software y consultor de soluciones digitales en Colombia.
             </p>
-            <p className="flex items-center gap-2 text-foreground text-xs sm:text-sm">
+            <p className="flex flex-wrap items-center gap-2 text-foreground text-xs sm:text-sm">
               <Mail className="h-4 w-4 text-primary" />
               <span>Correo electrónico de contacto y ejercicio de derechos: </span>
-              <a href={`mailto:${SITE_CONFIG.email}`} className="text-primary hover:underline">
+              <a href={`mailto:${SITE_CONFIG.email}`} className="text-primary underline underline-offset-4 hover:text-foreground">
                 {SITE_CONFIG.email}
               </a>
             </p>
@@ -90,6 +90,9 @@ export default function PrivacidadPage() {
               A través de formularios de contacto, mensajes de WhatsApp o correo electrónico, podemos recolectar datos de identificación y contacto como: nombre, dirección de correo electrónico, número de teléfono/WhatsApp, enlace al sitio web o negocio y requerimientos técnicos del proyecto.
             </p>
             <p>
+              Uso Vercel Analytics y Speed Insights para conocer el rendimiento del sitio y las interacciones con las demos, la calculadora y los botones de contacto. Estos eventos personalizados no incluyen el texto de tus mensajes ni los valores de la calculadora. El chat de NexoBite y WhatsApp procesan las conversaciones que envías por esos canales.
+            </p>
+            <p>
               Estos datos se tratan exclusivamente con las siguientes finalidades:
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
@@ -99,7 +102,7 @@ export default function PrivacidadPage() {
               <li>Emitir facturas o soportes contables cuando se perfeccione una relación contractual.</li>
             </ul>
             <p>
-              <strong className="text-foreground">No vendemos, cedemos ni comercializamos</strong> bases de datos con terceros para publicidad masiva ni fines ajenos a los servicios ofrecidos en IsJuanDev.
+              <strong className="text-foreground">No vendemos, cedemos ni comercializamos</strong> bases de datos con terceros para publicidad masiva ni fines ajenos a los servicios ofrecidos en isJuanDev.
             </p>
           </section>
 
@@ -125,7 +128,7 @@ export default function PrivacidadPage() {
             </h2>
             <p>
               Para ejercer tus derechos de consulta, rectificación, actualización o eliminación de datos, puedes enviar una solicitud formal al correo{' '}
-              <a href={`mailto:${SITE_CONFIG.email}`} className="text-primary hover:underline">
+              <a href={`mailto:${SITE_CONFIG.email}`} className="text-primary underline underline-offset-4 hover:text-foreground">
                 {SITE_CONFIG.email}
               </a>{' '}
               con el asunto &ldquo;Tratamiento de Datos Personales&rdquo;, indicando tu nombre completo, documento de identificación, descripción clara de la petición y los datos de contacto para la respuesta.

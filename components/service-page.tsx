@@ -14,8 +14,8 @@ export function serviceMetadata(slug: string): Metadata {
     title: s.seoTitle,
     description: s.seoDescription,
     alternates: { canonical: url },
-    openGraph: { type: 'website', locale: 'es_CO', siteName: 'IsJuanDev', title: s.seoTitle, description: s.seoDescription, url, images: ['/opengraph-image'] },
-    twitter: { card: 'summary_large_image', title: s.seoTitle, description: s.seoDescription, images: ['/opengraph-image'] },
+    openGraph: { type: 'website', locale: 'es_CO', siteName: 'isJuanDev', title: s.seoTitle, description: s.seoDescription, url, images: ['/social/' + s.slug] },
+    twitter: { card: 'summary_large_image', title: s.seoTitle, description: s.seoDescription, images: ['/social/' + s.slug] },
   }
 }
 
@@ -61,7 +61,7 @@ export function ServicePage({ slug }: { slug: string }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(s)) }} />
       <Navigation />
 
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <section className="pb-16 pt-10 md:pb-24 md:pt-16">
           <div className="container mx-auto max-w-5xl">
             <nav aria-label="Migas de pan" className="flex items-center gap-1.5 text-sm text-muted-foreground">
